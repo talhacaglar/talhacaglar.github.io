@@ -29,6 +29,18 @@ export const featuredProjects: Project[] = [
     sketch: "akilli-ekstre",
   },
   {
+    id: "burun-3d",
+    name: "3D Nose Simulation",
+    description:
+      "Built with a 4-person team at the 24-hour Marmara Region AI Hackathon: a textured 3D head from phone photos, with the nose edited in millimetres and degrees. I wrote the multi-view FLAME fit and camera alignment. Demo head: Lee Perry-Smith scan, CC BY 3.0.",
+    stack: ["Python", "PyTorch", "FLAME", "MediaPipe", "FastAPI", "three.js"],
+    url: "https://github.com/talhacaglar/Marmara-Bolgesi-Hackathon",
+    image: {
+      src: "/projects/burun-3d.webp",
+      alt: "Before and after views of a reconstructed 3D head with a reduced nose, profile measurement lines and an anthropometric table",
+    },
+  },
+  {
     id: "mcp-chat-gemini",
     name: "MCP Chat for Gemini",
     description:
