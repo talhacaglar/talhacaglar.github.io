@@ -55,7 +55,7 @@
   .more { margin-top: 1.2mm; color: var(--soft); }
   .more b { color: var(--ink); }
 
-  dl.skills { display: grid; grid-template-columns: 29mm 1fr; row-gap: 0.4mm; }
+  dl.skills { display: grid; grid-template-columns: 28.5mm 1fr; column-gap: 2.5mm; row-gap: 0.45mm; }
   dl.skills dt { font-weight: 700; }
   dl.skills dd { color: var(--soft); }
 
@@ -86,55 +86,57 @@ const T = {
     location: "Bursa, Türkiye",
     h: { profile: "Profil", projects: "AI Projeleri", exp: "Deneyim", edu: "Eğitim", skills: "Teknik Yetkinlikler", certs: "Sertifikalar ve Başarılar" },
     profile:
-      "Python ve FastAPI ile LLM tabanlı uygulamalar geliştiren son sınıf Bilgisayar Mühendisliği öğrencisi; beklenen mezuniyet Haziran 2027. " +
+      "Python ve FastAPI ile LLM tabanlı uygulamalar geliştiren son sınıf Bilgisayar Mühendisliği öğrencisi (beklenen mezuniyet: Haziran 2027). " +
       "Projelerinde yapılandırılmış çıktı, Pydantic doğrulaması ve çok sağlayıcılı entegrasyon kullanıyor. Üç stajda kurumsal yazılım, web güvenliği " +
-      "ve BT altyapısı deneyimi edindi. Dört açık kaynak uygulaması AUR'da paketli.",
+      "ve BT altyapısı deneyimi edindi; dört açık kaynak uygulaması Arch Linux AUR'da paketli.",
     projects: [
-      {
-        title: "Akıllı Ekstre", role: "Python, FastAPI, Pydantic, OpenAI API, Next.js", meta: "Özel depo",
-        points: [
-          "Banka ekstresi analizinde finansal hesapları deterministik servislerde tuttu; isteğe bağlı LLM katmanını onaylı açıklama kataloğundan seçim yapmakla sınırlandırdı.",
-          "Structured Outputs ve Pydantic doğrulamasından geçmeyen yanıtların kullanıcıya ve önbelleğe ulaşmasını engelledi; sağlayıcıya giden alanları sınırlayarak isim, IBAN ve işlem metnini dışarıda tuttu.",
-        ],
-      },
       {
         title: "3D Burun Simülasyonu", role: "Python, PyTorch, FLAME, MediaPipe", link: { label: "github.com/talhacaglar/Marmara-Bolgesi-Hackathon", href: "https://github.com/talhacaglar/Marmara-Bolgesi-Hackathon" },
         points: [
-          "24 saatlik Marmara Bölgesi Yapay Zekâ Hackathonu'nda (Sakarya Üniversitesi, Ara 2026) 4 kişilik ekiple fotoğraftan dokulu 3D kafa üretip burnu mm ve derece cinsinden düzenleten uygulamayı geliştirdi; çok görüntülü FLAME fit'i, iris çapıyla ölçek ve profil siluetiyle kamera hizalamayı yazdı.",
+          "24 saatlik Marmara Bölgesi Yapay Zekâ Hackathonu'nda (Sakarya Üniversitesi, Ara 2026) 4 kişilik ekiple, fotoğraflardan tamamen yerelde dokulu 3D kafa üretip 12 burun aracıyla mm ve derece cinsinden düzenleten uygulamayı geliştirdi.",
+          "105 MediaPipe noktasıyla çok görüntülü FLAME 2023 Open fit'ini, 11,7 mm iris ölçeğini ve profil siluetiyle kamera hizalamayı yazdı; GTX 1650 üzerinde 5 fotoğrafta 5,1–6,0 sn (video dahil 8,1 sn) geometri süresi elde etti.",
         ],
       },
       {
-        title: "Short Video Automation", role: "Python, Gemini, Claude, OpenRouter, faster-whisper, FFmpeg", meta: "Özel depo",
+        title: "Akıllı Ekstre", role: "Python, FastAPI, Pydantic, OpenAI API, Next.js", link: { label: "Özel depo · mimari özeti", href: "https://talhacaglar.github.io/#projects" },
+        points: [
+          "CSV/XLSX banka ekstresi analizinde hesapları deterministik servislerde (SQLite/PostgreSQL) tuttu; isteğe bağlı LLM katmanını onaylı katalog seçimiyle sınırlayıp 700+ backend ve 100+ arayüz testiyle doğruladı.",
+          "Structured Outputs ve Pydantic doğrulamasından geçmeyen yanıtların kullanıcıya ve önbelleğe ulaşmasını engelledi; sağlayıcıya giden alanları daraltarak isim, IBAN ve işlem metnini dışarıda tuttu.",
+        ],
+      },
+      {
+        title: "Short Video Automation", role: "Python, Gemini, Claude, OpenRouter, faster-whisper, FFmpeg", link: { label: "Özel depo · mimari özeti", href: "https://talhacaglar.github.io/#projects" },
         points: [
           "Konudan seslendirmeli ve altyazılı dikey video üreten, uzun videolardan transkript üzerinden LLM ile kısa klipler seçip çıkaran iki iş akışı geliştirdi.",
-          "Dört LLM sağlayıcısını (Gemini, Claude, OpenRouter, Claude Code CLI) ortak bir katmanda birleştirdi; video üretimini, senaryodaki iddiaların ikinci bir LLM tarafından incelenmesine ve insan onayına bağladı.",
+          "Dört LLM sağlayıcısını (Gemini, Claude, OpenRouter, Claude Code CLI) ortak bir arayüzde birleştirdi; video üretimini ikinci bir LLM'in iddia denetimine ve insan onayına bağladı.",
         ],
       },
       {
-        title: "Lexis", role: "Python, PyQt6, Gemini, SQLite", link: { label: "Açık kaynak · github.com/talhacaglar/Lexis", href: "https://github.com/talhacaglar/Lexis" },
+        title: "Lexis", role: "Python, PyQt6, Gemini, SQLite", link: { label: "github.com/talhacaglar/Lexis", href: "https://github.com/talhacaglar/Lexis" },
         points: [
-          "Kelimeleri ve tekrar geçmişini yerel SQLite veritabanında tutan sözlük uygulaması; isteğe bağlı Gemini'ye yalnızca aranan kelimeyi gönderir ve yanıtı Pydantic şemasıyla doğrular. SM-2 ile aralıklı tekrar; AUR'da lexis-git olarak paketli.",
+          "Kelimeleri ve tekrar geçmişini yerel SQLite'ta tutan, SM-2 aralıklı tekrarlı sözlük uygulaması geliştirdi; isteğe bağlı Gemini çağrısını yalnız aranan kelimeyle sınırlayıp yanıtı Pydantic şemasıyla doğruladı (AUR: lexis-git).",
         ],
       },
     ],
-    more: ["Diğer projeler:", "MCP Chat for Gemini (MCP, Gemini API); Notion Dictionary Automation (Gemini API); Certification Coach Skill (Claude Code öğrenme koçu); lugat (TDK terminal sözlüğü); AUR'da paketli Omarchy Focus (çubuk paneli ve aynı SQLite veritabanını kullanan CLI), Pritingo (birden çok dosyayı tek belge olarak yazdırır, her sayfayı önizler), ceviribro."],
+    more: ["Diğer projeler:", "MCP Chat for Gemini (MCP belge düzenleme); Certification Coach Skill (Claude Code koçu); AUR paketleri: Omarchy Focus (çubuk paneli/SQLite CLI), Pritingo (çoklu dosya önizlemeli yazdırma), ceviribro (DeepL CLI)."],
     exp: [
       {
         title: "PTT KULE A.Ş.", role: "Bilgi Teknolojileri Stajyeri · Çamlıca Kulesi, İstanbul", meta: "Ağu 2026 – Eyl 2026",
         points: [
-          "BT altyapısında arıza tespit ve gidermeye destek verdi; VLAN/PoE IP kameraların bağlantı sorunlarını çözdü.",
+          "BT altyapısında donanım/ağ arızalarını giderdi; VLAN/PoE IP kamera bağlantıları ve DHCP/IP çakışmalarını çözdü.",
         ],
       },
       {
         title: "İşbir Sentetik Dokuma Sanayi A.Ş.", role: "Bilgi Teknolojileri Stajyeri · Balıkesir", meta: "Tem 2026 – Ağu 2026",
         points: [
-          "PrintHub adlı yazıcı ve toner yönetim uygulamasını geliştirdi (Electron, Express, SQLite); SNMP ile cihaz keşfi, Active Directory/LDAP entegrasyonu, rol tabanlı yetkilendirme ve denetim kayıtlarını uyguladı.",
+          "PrintHub yazıcı/toner uygulamasını geliştirdi (Electron, Express, SQLite; github.com/talhacaglar/PrintHub); CIDR/SNMP v2c/v3 cihaz keşfi, stok/maliyet takibi ve denetim kayıtlarını kurdu.",
+          "Active Directory/LDAP kimlik doğrulaması, rol tabanlı yetkilendirme ve ISO/IEC 27001 odaklı raporlamayı uyguladı.",
         ],
       },
       {
-        title: "EMA Security LTD", role: "Siber Güvenlik Stajyeri (Red Team) · Uzaktan", meta: "Eki 2025 – Mar 2026",
+        title: "EMA Security LTD", role: "Siber Güvenlik Stajyeri (Red Team) · Uzaktan (6 ay)", meta: "Eki 2025 – Mar 2026",
         points: [
-          "Yetkili web güvenliği testleri ve OWASP Top 10 odaklı zafiyet analizi yürüttü; bulguları doğrulayıp raporladı.",
+          "Yetkili web uygulamalarında OWASP Top 10 zafiyet analizi ve güvenlik testleri yürüttü; bulguları doğrulayıp raporladı.",
         ],
       },
     ],
@@ -142,22 +144,19 @@ const T = {
       { title: "Sakarya Uygulamalı Bilimler Üniversitesi", role: "Bilgisayar Mühendisliği, Lisans", meta: "Eki 2023 – Haz 2027 (Beklenen)" },
     ],
     skills: [
-      ["LLM ve AI", "Claude, OpenAI, Gemini API'leri; Structured Outputs, Pydantic, prompt mühendisliği ve değerlendirme"],
-      ["Yazılım", "Python (FastAPI, PyQt6), TypeScript (Next.js), JavaScript (Electron), C++ (Qt), SQLite, pytest, Git"],
-      ["Kodlama Ajanları", "Claude Code, Codex (günlük geliştirme); özel hook, skill ve MCP; kalıcı hafızalı ajan ortamı (ClarchOS)"],
+      ["LLM ve AI", "Claude, OpenAI, Gemini API; Structured Outputs, Pydantic, PyTorch, MediaPipe, prompt mühendisliği"],
+      ["Yazılım", "Python (FastAPI, PyQt6), TypeScript/Next.js, Electron/Express, C++/Qt, PostgreSQL/SQLite, pytest, Git"],
+      ["AI Ajanları", "Claude Code, Codex; özel hook, skill, MCP sunucuları ve kalıcı hafızalı ajan iş akışları"],
       ["Linux ve Ağ", "Arch Linux, Bash, AUR paketleme, TCP/IP, VLAN, DNS/DHCP, SNMP, LDAP/Active Directory"],
       ["Güvenlik", "OWASP Top 10, web uygulama testleri, zafiyet analizi · Burp Suite, Nmap, Wireshark"],
       ["Dil", "Türkçe (ana dil), İngilizce (B2)"],
     ],
     certs: [
       { title: "Claude Academy (Anthropic)", id: "Claude Code in Action · Introduction to MCP · Building with the Claude API", meta: "Kas 2026" },
-      { title: "Derin Öğrenme ile Görüntü İşleme · Dijital Genç Yapay Zekâ Ekosistemi", id: "Başarı ve Katılım Sertifikaları", meta: "Eki 2024" },
-      { title: "Makine Öğrenmesi · Dijital Genç Yapay Zekâ Ekosistemi", id: "Başarı ve Katılım Sertifikaları", meta: "Eki 2024" },
-      { title: "Türkiye Siber Vatan Programı 2026", id: "Katılım Sertifikası", meta: "Mar 2026" },
       { title: "CWSE — Certified Web Security Expert · Hackviser", id: "HV-CWSE-ZNKC7QAY", meta: "Şub 2026" },
       { title: "CAPT — Certified Associate Penetration Tester · Hackviser", id: "HV-CAPT-2U0W5XSE", meta: "Eki 2025" },
-      { title: "Networking Basics · Cisco Networking Academy", id: "Tamamlama Sertifikası", meta: "Ağu 2025" },
-      { title: "TEKNOFEST 2024 Robolig Yarışması (Üniversite ve Üzeri) — Finalist", id: "AllSpark takımı · arayüz tasarımı", meta: "Eki 2024" },
+      { title: "Dijital Genç Yapay Zekâ Ekosistemi", id: "Derin Öğrenme ile Görüntü İşleme & Makine Öğrenmesi (Başarı)", meta: "Eki 2024" },
+      { title: "TEKNOFEST 2024 Robolig (Üniversite ve Üzeri) — Finalist", id: "AllSpark takımı · arayüz tasarımı", meta: "Eki 2024" },
     ],
   },
   en: {
@@ -165,53 +164,55 @@ const T = {
     location: "Bursa, Türkiye",
     h: { profile: "Profile", projects: "AI Projects", exp: "Experience", edu: "Education", skills: "Technical Skills", certs: "Certifications & Achievements" },
     profile:
-      "Final-year Computer Engineering student building LLM applications with Python and FastAPI; expected graduation June 2027. " +
-      "Uses structured outputs, Pydantic validation and multi-provider integrations in projects. Experience across enterprise software, " +
-      "web security and IT infrastructure through three internships. Four open-source apps are packaged on the AUR.",
+      "Final-year Computer Engineering student building LLM apps with Python and FastAPI (expected graduation: June 2027). " +
+      "Uses structured outputs, Pydantic validation and multi-provider integrations in projects. Experience in enterprise software, " +
+      "web security and IT infrastructure across three internships; four open-source apps on the Arch Linux AUR.",
     projects: [
-      {
-        title: "Akıllı Ekstre (Bank Statement Analyzer)", role: "Python, FastAPI, Pydantic, OpenAI API, Next.js", meta: "Private repository",
-        points: [
-          "Kept bank-statement calculations in deterministic services and restricted the optional LLM layer to selecting explanations from an approved catalog.",
-          "Blocked responses that fail Structured Outputs and Pydantic validation from reaching users or the cache; limited the fields sent to the provider so that names, IBANs and transaction text stay out.",
-        ],
-      },
       {
         title: "3D Nose Simulation", role: "Python, PyTorch, FLAME, MediaPipe", link: { label: "github.com/talhacaglar/Marmara-Bolgesi-Hackathon", href: "https://github.com/talhacaglar/Marmara-Bolgesi-Hackathon" },
         points: [
-          "Built with a 4-person team at the 24-hour Marmara Region AI Hackathon (Sakarya University, Dec 2026): a textured 3D head from photos, nose edited in mm and degrees. Wrote the multi-view FLAME fit, iris scale and camera alignment.",
+          "Built with a 4-person team at the 24-hour Marmara Region AI Hackathon (Sakarya University, Dec 2026): a fully local app reconstructing a textured 3D head from photos with 12 nose-editing tools in mm and degrees.",
+          "Wrote the multi-view FLAME 2023 Open fit from 105 MediaPipe landmarks, 11.7 mm iris scaling and profile-silhouette camera alignment; measured 5.1–6.0 s geometry fit on 5 photos (8.1 s with video) on a GTX 1650.",
         ],
       },
       {
-        title: "Short Video Automation", role: "Python, Gemini, Claude, OpenRouter, faster-whisper, FFmpeg", meta: "Private repository",
+        title: "Akıllı Ekstre (Bank Statement Analyzer)", role: "Python, FastAPI, Pydantic, OpenAI API, Next.js", link: { label: "Private repo · system overview", href: "https://talhacaglar.github.io/#projects" },
         points: [
-          "Built two workflows: generating narrated, captioned vertical videos from a topic, and extracting short clips from longer videos through transcript-based LLM selection.",
-          "Unified four LLM providers (Gemini, Claude, OpenRouter, Claude Code CLI) behind a shared interface; video rendering waits for a second LLM to review the script's claims and for a person to approve it.",
+          "Kept CSV/XLSX bank-statement math in deterministic services (SQLite/PostgreSQL) and limited the optional LLM layer to catalog selection; verified with 700+ backend and 100+ UI tests.",
+          "Blocked responses failing Structured Outputs and Pydantic validation from reaching users or cache; narrowed provider payloads so names, IBANs and transaction text never leave the system.",
         ],
       },
       {
-        title: "Lexis", role: "Python, PyQt6, Gemini, SQLite", link: { label: "Open source · github.com/talhacaglar/Lexis", href: "https://github.com/talhacaglar/Lexis" },
+        title: "Short Video Automation", role: "Python, Gemini, Claude, OpenRouter, faster-whisper, FFmpeg", link: { label: "Private repo · system overview", href: "https://talhacaglar.github.io/#projects" },
         points: [
-          "Dictionary app that stores words and review history in local SQLite; optional Gemini help gets only the looked-up word, and its answers pass Pydantic schema validation. SM-2 spaced repetition; on the AUR as lexis-git.",
+          "Built two pipelines: generating narrated, captioned vertical videos from a topic, and extracting short clips from long videos through transcript-based LLM selection.",
+          "Unified four LLM providers (Gemini, Claude, OpenRouter, Claude Code CLI) behind a shared interface; gated video rendering on a second LLM's claim review and human approval.",
+        ],
+      },
+      {
+        title: "Lexis", role: "Python, PyQt6, Gemini, SQLite", link: { label: "github.com/talhacaglar/Lexis", href: "https://github.com/talhacaglar/Lexis" },
+        points: [
+          "Developed a local-first dictionary app with SQLite storage and SM-2 spaced repetition; restricted optional Gemini lookups to the queried word and validated responses against a Pydantic schema (AUR: lexis-git).",
         ],
       },
     ],
-    more: ["Other projects:", "MCP Chat for Gemini (MCP, Gemini API); Notion Dictionary Automation (Gemini API); Certification Coach Skill (Claude Code learning coach); lugat (TDK terminal dictionary); packaged on the AUR: Omarchy Focus (bar panel and a CLI sharing one SQLite database), Pritingo (prints many files as one document and previews each sheet), ceviribro."],
+    more: ["Other projects:", "MCP Chat for Gemini (MCP document editing); Certification Coach Skill (Claude Code study coach); AUR packages: Omarchy Focus (bar panel & SQLite CLI), Pritingo (multi-file print preview), ceviribro (DeepL terminal translator)."],
     exp: [
       {
         title: "PTT KULE A.Ş.", role: "IT Intern · Çamlıca Tower, İstanbul", meta: "Aug 2026 – Sep 2026",
         points: [
-          "Helped troubleshoot faults across the IT infrastructure; resolved connectivity issues for VLAN/PoE IP cameras.",
+          "Troubleshot hardware and network faults at Çamlıca Tower; resolved VLAN/PoE IP camera and DHCP/IP conflict issues.",
         ],
       },
       {
         title: "İşbir Sentetik Dokuma Sanayi A.Ş.", role: "IT Intern · Balıkesir", meta: "Jul 2026 – Aug 2026",
         points: [
-          "Built PrintHub, a printer and toner management application (Electron, Express, SQLite), with SNMP device discovery, Active Directory/LDAP integration, role-based access control and audit logging.",
+          "Built PrintHub (Electron, Express, SQLite; github.com/talhacaglar/PrintHub) with CIDR/SNMP v2c/v3 device discovery, consumable stock/cost tracking and audit logs.",
+          "Implemented Active Directory/LDAP auth, role-based access control and ISO/IEC 27001-oriented reporting.",
         ],
       },
       {
-        title: "EMA Security LTD", role: "Cyber Security Intern (Red Team) · Remote", meta: "Oct 2025 – Mar 2026",
+        title: "EMA Security LTD", role: "Cyber Security Intern (Red Team) · Remote (6 months)", meta: "Oct 2025 – Mar 2026",
         points: [
           "Performed authorized web security testing and OWASP Top 10 vulnerability analysis; validated and reported findings.",
         ],
@@ -221,27 +222,25 @@ const T = {
       { title: "Sakarya University of Applied Sciences", role: "B.Sc. in Computer Engineering", meta: "Oct 2023 – Jun 2027 (Expected)" },
     ],
     skills: [
-      ["LLM & AI", "Claude, OpenAI, Gemini APIs; Structured Outputs, Pydantic, prompt engineering and evaluation"],
-      ["Software", "Python (FastAPI, PyQt6), TypeScript (Next.js), JavaScript (Electron), C++ (Qt), SQLite, pytest, Git"],
-      ["AI Coding Agents", "Claude Code, Codex (daily use); custom hooks, skills and MCP; persistent-memory setup (ClarchOS)"],
+      ["LLM & AI", "Claude, OpenAI, Gemini APIs; Structured Outputs, Pydantic, PyTorch, MediaPipe, prompt engineering"],
+      ["Software", "Python (FastAPI, PyQt6), TypeScript/Next.js, Electron/Express, C++/Qt, PostgreSQL/SQLite, pytest, Git"],
+      ["AI Agents", "Claude Code, Codex; custom hooks, skills, MCP servers and persistent-memory agent workflows"],
       ["Linux & Network", "Arch Linux, Bash, AUR packaging, TCP/IP, VLAN, DNS/DHCP, SNMP, LDAP/Active Directory"],
       ["Security", "OWASP Top 10, web application testing, vulnerability analysis · Burp Suite, Nmap, Wireshark"],
       ["Languages", "Turkish (native), English (B2)"],
     ],
     certs: [
       { title: "Claude Academy (Anthropic)", id: "Claude Code in Action · Introduction to MCP · Building with the Claude API", meta: "Nov 2026" },
-      { title: "Deep Learning for Image Processing · Dijital Genç AI Ecosystem", id: "Achievement & Participation Certificates", meta: "Oct 2024" },
-      { title: "Machine Learning · Dijital Genç AI Ecosystem", id: "Achievement & Participation Certificates", meta: "Oct 2024" },
-      { title: "Türkiye Siber Vatan Program 2026", id: "Certificate of Participation", meta: "Mar 2026" },
       { title: "CWSE — Certified Web Security Expert · Hackviser", id: "HV-CWSE-ZNKC7QAY", meta: "Feb 2026" },
       { title: "CAPT — Certified Associate Penetration Tester · Hackviser", id: "HV-CAPT-2U0W5XSE", meta: "Oct 2025" },
-      { title: "Networking Basics · Cisco Networking Academy", id: "Certificate of Completion", meta: "Aug 2025" },
-      { title: "TEKNOFEST 2024 Robolig Competition (University level and above) — Finalist", id: "Team AllSpark · interface design", meta: "Oct 2024" },
+      { title: "Dijital Genç AI Ecosystem", id: "Deep Learning for Image Processing & Machine Learning (Achievement)", meta: "Oct 2024" },
+      { title: "TEKNOFEST 2024 Robolig (University Level) — Finalist", id: "Team AllSpark · interface design", meta: "Oct 2024" },
     ],
   },
 }[lang];
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const linkify = (s) => esc(s).replace(/(github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)/g, '<a href="https://$1">$1</a>');
 const meta = (e) => (e.link ? `<a href="${e.link.href}">${esc(e.link.label)}</a>` : esc(e.meta));
 const entry = (e) => `
   <div class="entry">
@@ -250,7 +249,7 @@ const entry = (e) => `
       <div class="entry-meta">${meta(e)}</div>
     </div>
     ${e.text ? `<div class="entry-text">${esc(e.text)}</div>` : ""}
-    ${e.points ? `<ul class="points">${e.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+    ${e.points ? `<ul class="points">${e.points.map((p) => `<li>${linkify(p)}</li>`).join("")}</ul>` : ""}
   </div>`;
 
 document.getElementById("cv").innerHTML = `
