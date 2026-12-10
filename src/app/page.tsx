@@ -58,13 +58,11 @@ export default function Home() {
         {/* Hero Bento */}
         <section className="hero-bento" aria-label="Introduction">
           <div className="tile hero-main">
-            <div className="hero-intro">
-              <h1 className="hero-name rise">Talha Çağlar</h1>
-              <p className="hero-lead rise">
-                I&apos;m a final-year computer engineering student who loves building apps, tools and projects with AI,
-                and I&apos;m always open to learning something new.
-              </p>
-            </div>
+            <h1 className="hero-name rise">Talha Çağlar</h1>
+            <p className="hero-lead rise">
+              I&apos;m a final-year computer engineering student who loves building apps, tools and projects with AI,
+              and I&apos;m always open to learning something new.
+            </p>
 
             <div className="hero-btns rise">
               <a href="#projects" className="btn btn-dark">
