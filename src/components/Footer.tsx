@@ -8,7 +8,7 @@ export function Footer() {
   return (
     <footer className="wrap">
       <div className="site-footer">
-        <p className="m-0">Talha Çağlar</p>
+        <p className="m-0">Talha Çağlar · Bursa, Türkiye</p>
         <nav aria-label="Elsewhere">
           <ul className="-mr-2.5 m-0 flex list-none flex-wrap items-center gap-1 p-0">
             {links.map((link) => {
