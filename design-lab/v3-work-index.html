@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talha Çağlar — V3 Expandable Work Index</title>
+  <link rel="icon" type="image/svg+xml" href="../public/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&subset=latin-ext&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #111316;
+      --surface: #171a1f;
+      --surface-hover: #1d2128;
+      --line: #262b33;
+      --line-strong: #39414d;
+      --ink: #f2f4f7;
+      --body: #c7cdd6;
+      --muted: #8b94a2;
+      --accent: #e09f3e;
+      --accent-soft: #f3c476;
+      --accent-wash: rgba(224, 159, 62, 0.13);
+      --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+      --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --container: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--body);
+      font-family: var(--font-sans);
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--body);
+      line-height: 1.55;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: #111316;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0.75rem;
+      z-index: 100;
+      background: var(--accent);
+      color: #111316;
+      padding: 0.45rem 0.85rem;
+      border-radius: 4px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .skip-link:focus {
+      left: 0.75rem;
+    }
+
+    .wrap {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 3vw, 2.25rem);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+
+    /* Sticky utility header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(17, 19, 22, 0.94);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 3.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      white-space: nowrap;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-loc {
+      display: inline;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      font-size: 0.84375rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      padding-block: 0.35rem;
+      transition: color 140ms;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .cv-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .cv-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.3rem 0.55rem;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      white-space: nowrap;
+      transition: border-color 140ms, color 140ms;
+    }
+
+    .cv-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent-soft);
+    }
+
+    /* Hero dossier band */
+    .hero {
+      padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 1.75rem 2.75rem;
+      align-items: end;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.6vw, 3.5rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .hero-copy {
+      margin: 1rem 0 0;
+      max-width: 58ch;
+      font-size: 0.96875rem;
+      line-height: 1.65;
+      color: var(--body);
+    }
+
+    .status-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .status-line {
+      margin: 0;
+      font-size: 0.84375rem;
+      color: var(--body);
+    }
+
+    .status-line strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .status-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-top: 0.35rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      height: 2.15rem;
+      padding-inline: 0.85rem;
+      border-radius: 4px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 140ms, border-color 140ms, color 140ms;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #111316;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-soft);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent-soft);
+    }
+
+    /* Main content sections */
+    main {
+      padding-block: 2.75rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+    }
+
+    section[id] {
+      scroll-margin-top: 4.5rem;
+    }
+
+    .section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .filter-btn {
+      cursor: pointer;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 0.32rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      transition: border-color 140ms, color 140ms, background-color 140ms;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-wash);
+      color: var(--accent-soft);
+    }
+
+    .toggle-btn {
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 0.32rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--body);
+      transition: border-color 140ms, color 140ms;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-soft);
+    }
+
+    /* Project expandable index table */
+    .index-frame {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .index-head {
+      display: grid;
+      grid-template-columns: 24px minmax(175px, 1.05fr) minmax(0, 1.85fr) minmax(160px, 1fr) 110px;
+      gap: 1rem;
+      padding: 0.65rem 1.15rem;
+      border-bottom: 1px solid var(--line);
+      background: #14171c;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .index-head span:last-child {
+      text-align: right;
+    }
+
+    .idx-row {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .idx-row:last-of-type {
+      border-bottom: 0;
+    }
+
+    .idx-row[hidden] {
+      display: none;
+    }
+
+    .idx-summary {
+      list-style: none;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 24px minmax(175px, 1.05fr) minmax(0, 1.85fr) minmax(160px, 1fr) 110px;
+      gap: 0.5rem 1rem;
+      align-items: center;
+      padding: 0.9rem 1.15rem;
+      transition: background-color 120ms;
+    }
+
+    .idx-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .idx-summary:hover {
+      background: var(--surface-hover);
+    }
+
+    .idx-row[open] > .idx-summary {
+      background: var(--surface-hover);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .idx-caret {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      transition: color 140ms;
+    }
+
+    .idx-row[open] .idx-caret {
+      color: var(--accent);
+    }
+
+    .idx-name {
+      font-family: var(--font-display);
+      font-size: 0.96875rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .idx-snippet {
+      font-size: 0.84375rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .idx-stack-short {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .idx-access {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-soft);
+      white-space: nowrap;
+    }
+
+    .idx-access.is-muted {
+      color: var(--muted);
+    }
+
+    .idx-drawer {
+      padding: 1.35rem 1.15rem 1.5rem 3.25rem;
+      background: #13161a;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: 1.5rem 2rem;
+      align-items: center;
+    }
+
+    .drawer-media {
+      aspect-ratio: 16 / 9;
+      border-radius: 5px;
+      border: 1px solid var(--line-strong);
+      background: #0d0f12;
+      overflow: hidden;
+    }
+
+    .drawer-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .drawer-media svg {
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-mono);
+    }
+
+    .drawer-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      min-width: 0;
+    }
+
+    .drawer-copy p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.62;
+      color: var(--body);
+    }
+
+    .pill-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .pill-list li {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.16rem 0.5rem;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--body);
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .drawer-links a {
+      color: var(--accent-soft);
+      text-decoration: underline;
+      text-decoration-color: rgba(224, 159, 62, 0.45);
+      text-underline-offset: 4px;
+    }
+
+    .drawer-links a:hover {
+      color: var(--ink);
+      text-decoration-color: var(--accent);
+    }
+
+    .index-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.15rem;
+      border-top: 1px solid var(--line);
+      background: #14171c;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .index-footer a {
+      color: var(--accent-soft);
+    }
+
+    .index-footer a:hover {
+      color: var(--ink);
+    }
+
+    /* Side-by-side Experience & Learning Ledgers */
+    .split-ledgers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .ledger-panel {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .ledger-panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      background: #14171c;
+    }
+
+    .ledger-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ledger-item {
+      padding: 1.05rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ledger-item:last-child {
+      border-bottom: 0;
+    }
+
+    .ledger-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 0.75rem;
+    }
+
+    .ledger-title {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .ledger-title a:hover {
+      color: var(--accent-soft);
+    }
+
+    .ledger-sub {
+      margin: 0.2rem 0 0;
+      font-size: 0.8125rem;
+      color: var(--body);
+    }
+
+    .ledger-desc {
+      margin: 0.45rem 0 0;
+      font-size: 0.8125rem;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    .state-chip {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.14rem 0.42rem;
+      border-radius: 3px;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .state-chip.is-focus {
+      border-color: var(--accent);
+      background: var(--accent-wash);
+      color: var(--accent-soft);
+    }
+
+    /* Certificates expandable ledger */
+    .cert-row {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cert-row:last-child {
+      border-bottom: 0;
+    }
+
+    .cert-summary {
+      list-style: none;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 24px 76px minmax(0, 1.3fr) minmax(0, 1.1fr) auto;
+      gap: 0.4rem 1rem;
+      align-items: center;
+      padding: 0.82rem 1.15rem;
+      transition: background-color 120ms;
+    }
+
+    .cert-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .cert-summary:hover,
+    .cert-row[open] > .cert-summary {
+      background: var(--surface-hover);
+    }
+
+    .cert-row[open] > .cert-summary {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cert-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .cert-issuer {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cert-drawer {
+      padding: 1.15rem 1.15rem 1.3rem 3.25rem;
+      background: #13161a;
+      display: grid;
+      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      gap: 1.25rem 1.75rem;
+      align-items: center;
+    }
+
+    .cert-preview {
+      border-radius: 5px;
+      border: 1px solid var(--line-strong);
+      overflow: hidden;
+      background: #0d0f12;
+      aspect-ratio: 10 / 7;
+    }
+
+    .cert-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cert-meta-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+
+    .cert-meta-block p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--body);
+    }
+
+    /* Contact & Footer */
+    .contact-panel {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: clamp(1.35rem, 3vw, 2.25rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 1.5rem 2.5rem;
+      align-items: center;
+    }
+
+    .contact-email {
+      display: inline-block;
+      margin-top: 0.45rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.6vw, 2rem);
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 0.24em;
+      overflow-wrap: anywhere;
+      transition: color 140ms;
+    }
+
+    .contact-email:hover {
+      color: var(--accent-soft);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      margin-top: 0.85rem;
+    }
+
+    .contact-links a {
+      color: var(--body);
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 0.15rem;
+      transition: color 140ms, border-color 140ms;
+    }
+
+    .contact-links a:hover {
+      color: var(--accent-soft);
+      border-bottom-color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding-block: 1.25rem;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+    }
+
+    footer a {
+      color: var(--accent-soft);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .split-ledgers,
+      .contact-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .index-head {
+        display: none;
+      }
+
+      .idx-summary {
+        grid-template-columns: 20px minmax(0, 1fr) auto;
+        gap: 0.35rem 0.75rem;
+      }
+
+      .idx-summary .idx-caret {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .idx-summary .idx-name {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .idx-summary .idx-access {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      .idx-snippet {
+        grid-column: 2 / -1;
+        grid-row: 2;
+        white-space: normal;
+      }
+
+      .idx-stack-short {
+        display: none;
+      }
+
+      .idx-drawer {
+        padding: 1.15rem;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cert-summary {
+        grid-template-columns: 20px minmax(0, 1fr) auto;
+        gap: 0.25rem 0.75rem;
+      }
+
+      .cert-summary .idx-caret {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .cert-summary .cert-title {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .cert-summary .idx-access {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      .cert-summary .cert-date-col {
+        grid-column: 2 / -1;
+        grid-row: 2;
+      }
+
+      .cert-issuer {
+        grid-column: 2 / -1;
+        grid-row: 3;
+        white-space: normal;
+      }
+
+      .cert-drawer {
+        padding: 1.15rem;
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .brand-loc,
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-name">Talha Çağlar</span>
+        <span class="mono brand-loc">Bursa, Türkiye</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#learning">Learning</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="cv-pills" aria-label="Curriculum Vitae downloads">
+        <a href="../public/resume/Talha-Caglar-CV-EN.pdf" download class="cv-pill">CV EN</a>
+        <a href="../public/resume/Talha-Caglar-CV.pdf" download hreflang="tr" class="cv-pill">CV TR</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Introduction">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="hero-title">Talha Çağlar</h1>
+        <p class="hero-copy">
+          I'm a final-year computer engineering student building AI tools in Python. My projects include a bank
+          statement analyzer that validates model responses and a Gemini chat app that uses MCP to work with sample
+          documents from the terminal.
+        </p>
+      </div>
+
+      <aside class="status-box" aria-label="Availability and resume">
+        <p class="status-line">
+          <strong>Sakarya University of Applied Sciences</strong> · B.Sc. Computer Engineering (June 2027 expected)
+        </p>
+        <p class="status-line">
+          Based in Bursa, Türkiye · Open to AI engineering internships and junior roles.
+        </p>
+        <div class="status-actions">
+          <a href="mailto:talhacaglarr@proton.me" class="btn btn-accent">Email me</a>
+          <a href="../public/resume/Talha-Caglar-CV-EN.pdf" download class="btn btn-outline">English CV</a>
+          <a href="../public/resume/Talha-Caglar-CV.pdf" download hreflang="tr" class="btn btn-outline">Turkish CV</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main id="main" class="wrap">
+    <!-- PROJECTS EXPANDABLE INDEX -->
+    <section id="projects">
+      <div class="section-bar">
+        <h2 class="section-title">Projects index</h2>
+        <div class="controls">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (9)</button>
+          <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; LLM (4)</button>
+          <button type="button" class="filter-btn" data-filter="desktop" aria-pressed="false">Linux &amp; Desktop (5)</button>
+          <button type="button" class="toggle-btn" id="toggle-projects">Expand all</button>
+        </div>
+      </div>
+
+      <div class="index-frame">
+        <div class="index-head" aria-hidden="true">
+          <span></span>
+          <span>Project</span>
+          <span>Overview</span>
+          <span>Stack</span>
+          <span>Source</span>
+        </div>
+
+        <!-- 1. Akıllı Ekstre (open by default) -->
+        <details class="idx-row" data-group="ai" open>
+          <summary class="idx-summary">
+            <span class="idx-caret" aria-hidden="true">−</span>
+            <span class="idx-name">Akıllı Ekstre</span>
+            <span class="idx-snippet">Bank statement analyzer with deterministic math and validated LLM copy</span>
+            <span class="idx-stack-short">Python · FastAPI · Pydantic</span>
+            <span class="idx-access is-muted">private repo</span>
+          </summary>
+          <div class="idx-drawer">
+            <div class="drawer-media">
+              <svg viewBox="0 0 640 360" role="img" aria-label="Flow of Akıllı Ekstre. A statement is calculated into a report without a model. Optionally, an allowlist filters data for the LLM, and its response must pass validation to reach the report. Failures are dropped.">
+                <g fill="none" stroke="#646f7e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M196 81 L234 81" />
+                  <path d="M224 76 L234 81 L224 86" />
+                  <path d="M406 81 L444 81" />
+                  <path d="M434 76 L444 81 L434 86" />
+                  <path d="M320 118 L320 154 L110 154 L110 190" />
+                  <path d="M105 180 L110 190 L115 180" />
+                  <path d="M196 227 L234 227" />
+                  <path d="M224 222 L234 227 L224 232" />
+                  <path d="M406 227 L444 227" />
+                  <path d="M434 222 L444 227 L434 232" />
+                  <path d="M530 190 L530 118" />
+                  <path d="M525 128 L530 118 L535 128" />
+                </g>
+                <g>
+                  <rect x="24" y="44" width="172" height="74" rx="5" fill="#171a1f" stroke="#39414d" />
+                  <text x="110" y="81" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#f2f4f7">statement</text>
+                  <rect x="234" y="44" width="172" height="74" rx="5" fill="#171a1f" stroke="#39414d" />
+                  <text x="320" y="81" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#f2f4f7">calculate</text>
+                  <rect x="444" y="44" width="172" height="74" rx="5" fill="#171a1f" stroke="#39414d" />
+                  <text x="530" y="81" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#f2f4f7">report</text>
+                  <rect x="24" y="190" width="172" height="74" rx="5" fill="#171a1f" stroke="#39414d" />
+                  <text x="110" y="227" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#c7cdd6">allowlist</text>
+                  <rect x="234" y="190" width="172" height="74" rx="5" fill="rgba(224,159,62,0.14)" stroke="#e09f3e" />
+                  <text x="320" y="227" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#f3c476">LLM</text>
+                  <rect x="444" y="190" width="172" height="74" rx="5" fill="#171a1f" stroke="#39414d" />
+                  <text x="530" y="227" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#c7cdd6">validate</text>
+                  <text x="24" y="318" font-size="19" fill="#8b94a2">optional · failures are dropped</text>
+                </g>
+              </svg>
+            </div>
+            <div class="drawer-copy">
+              <p>
+                Bank statement analyzer. Calculations stay in deterministic code, and an optional LLM explains them by
+                choosing from approved copy, so it writes no numbers or free text.
+              </p>
+              <ul class="pill-list">
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>Pydantic</li>
+                <li>OpenAI API</li>
+                <li>Next.js</li>
+              </ul>
+              <div class="drawer-links">
+                <span class="mono">Status: private repo (architecture shown above)</span>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 2. 3D Nose Simulation -->
+        <details class="idx-row" data-group="ai">
+          <summary class="idx-summary">
+            <span class="idx-caret" aria-hidden="true">+</span>
+            <span class="idx-name">3D Nose Simulation</span>
+            <span class="idx-snippet">Textured 3D head from phone photos with millimetre/degree nose edits</span>
+            <span class="idx-stack-short">PyTorch · FLAME · MediaPipe</span>
+            <span class="idx-access">github</span>
+          </summary>
+          <div class="idx-drawer">
+            <div class="drawer-media">
+              <img src="../public/projects/burun-3d.webp" alt="Before and after views of a reconstructed 3D head with a reduced nose, profile measurement lines and an anthropometric table" width="1200" height="675">
+            </div>
+            <div class="drawer-copy">
+              <p>
+                Built with a 4-person team at the 24-hour Marmara Region AI Hackathon: a textured 3D head from phone
+                photos, with the nose edited in millimetres and degrees. I wrote the multi-view FLAME fit and camera
+                alignment. Demo head: Lee Perry-Smith scan, CC BY 3.0.
+              </p>
+              <ul class="pill-list">
+                <li>Python</li>
+                <li>PyTorch</li>
+                <li>FLAME</li>
+                <li>MediaPipe</li>
+                <li>FastAPI</li>
+                <li>three.js</li>
+              </ul>
+              <div class="drawer-links">
+                <a href="https://github.com/talhacaglar/Marmara-Bolgesi-Hackathon" target="_blank" rel="noopener noreferrer">Open GitHub repository →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 3. MCP Chat for Gemini -->
+        <details class="idx-row" data-group="ai">
+          <summary class="idx-summary">
+            <span class="idx-caret" aria-hidden="true">+</span>
+            <span class="idx-name">MCP Chat for Gemini</span>
+            <span class="idx-snippet">Terminal chat app reading and editing sample documents via MCP server</span>
+            <span class="idx-stack-short">Python · Gemini API · MCP</span>
+            <span class="idx-access is-muted">learning</span>
+          </summary>
+          <div class="idx-drawer">
+            <div class="drawer-media">
+              <img src="../public/projects/mcp-chat-gemini.webp" alt="Terminal demo of Gemini answering questions about sample documents and handling a missing file" width="1200" height="675">
+            </div>
+            <div class="drawer-copy">
+              <p>
+                A terminal chat app that lets Gemini read and edit sample documents through an MCP server. Adapted
+                from Claude Academy's API course project.
+              </p>
+              <ul class="pill-list">
+                <li>Python</li>
+                <li>Gemini API</li>
+                <li>MCP</li>
+                <li>prompt_toolkit</li>
+              </ul>
+              <div class="drawer-links">
+                <span class="mono">Status: learning project</span>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 4. Short Video Automation -->
+        <details class="idx-row" data-group="ai">
+          <summary class="idx-summary">
+            <span class="idx-caret" aria-hidden="true">+</span>
+            <span class="idx-name">Short Video Automation</span>
+            <span class="idx-snippet">Voiced vertical videos and transcript-selected clips behind one LLM layer</span>
+            <span class="idx-stack-short">Python · Gemini · Claude · FFmpeg</span>
+            <span class="idx-access is-muted">private repo</span>
+          </summary>
+          <div class="idx-drawer">
+            <div class="drawer-media">
+              <svg viewBox="0 0 640 360" role="img" aria-label="Flow of Short Video Automation. A topic and a transcript go through one LLM layer over Gemini, Claude, OpenRouter and the Claude Code CLI, producing a video and clips, with structured JSON, caching, fact-checking and human approval.">
+                <g fill="none" stroke="#646f7e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M196 81 L234 81" />
+                  <path d="M224 76 L234 81 L224 86" />
+                  <path d="M196 227 L234 227" />
+                  <path d="M224 222 L234 227 L224 232" />
+                  <path d="M406 81 L444 81" />
+                  <path d="M434 76 L444 81 L434 86" />
+                  <path d="M406 227 L444 227" />
+                  <path d="M434 222 L444 227 L434 232" />
+                </g>
+                <g>
+                  <rect x="24" y="44" width="172" height="74" rx="5" fill="#171a1f" stroke="#39414d" />
+                  <text x="110" y="81" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#f2f4f7">topic</text>
+                  <rect x="24" y="190" width="172" height="74" rx="5" fill="#171a1f" stroke="#39414d" />
+                  <text x="110" y="227" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#f2f4f7">transcript</text>
+                  <rect x="234" y="44" width="172" height="220" rx="5" fill="rgba(224,159,62,0.14)" stroke="#e09f3e" />
+                  <text x="320" y="90" text-anchor="middle" font-size="21" fill="#f3c476">LLM layer</text>
+                  <text x="320" y="148" text-anchor="middle" font-size="19" fill="#c7cdd6">Gemini</text>
+                  <text x="320" y="184" text-anchor="middle" font-size="19" fill="#c7cdd6">Claude</text>
+                  <text x="320" y="220" text-anchor="middle" font-size="19" fill="#c7cdd6">OpenRouter</text>
+                  <rect x="444" y="44" width="172" height="74" rx="5" fill="#171a1f" stroke="#39414d" />
+                  <text x="530" y="81" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#f2f4f7">video</text>
+                  <rect x="444" y="190" width="172" height="74" rx="5" fill="#171a1f" stroke="#39414d" />
+                  <text x="530" y="227" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#f2f4f7">clips</text>
+                  <text x="24" y="318" font-size="19" fill="#8b94a2">JSON · cache · fact-check · human approval</text>
+                </g>
+              </svg>
+            </div>
+            <div class="drawer-copy">
+              <p>
+                Turns a topic into a voiced, captioned vertical video, and a long video into short clips an LLM
+                selects from the transcript. Four providers sit behind one layer.
+              </p>
+              <ul class="pill-list">
+                <li>Python</li>
+                <li>Gemini</li>
+                <li>Claude</li>
+                <li>OpenRouter</li>
+                <li>faster-whisper</li>
+                <li>FFmpeg</li>
+              </ul>
+              <div class="drawer-links">
+                <span class="mono">Status: private repo (architecture shown above)</span>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 5. Lexis -->
+        <details class="idx-row" data-group="desktop">
+          <summary class="idx-summary">
+            <span class="idx-caret" aria-hidden="true">+</span>
+            <span class="idx-name">Lexis</span>
+            <span class="idx-snippet">Local-first dictionary app with SM-2 spaced repetition and Gemini JSON</span>
+            <span class="idx-stack-short">Python · PyQt6 · SQLite</span>
+            <span class="idx-access">github · aur</span>
+          </summary>
+          <div class="idx-drawer">
+            <div class="drawer-media">
+              <img src="../public/projects/lexis.webp" alt="Lexis vocabulary library with search, filters and nine sample words" width="1200" height="675">
+            </div>
+            <div class="drawer-copy">
+              <p>
+                Local-first dictionary app with SM-2 spaced repetition. Optional Gemini assistance returns JSON against
+                a Pydantic schema, with backoff retries.
+              </p>
+              <ul class="pill-list">
+                <li>Python</li>
+                <li>PyQt6</li>
+                <li>Gemini</li>
+                <li>SQLite</li>
+              </ul>
+              <div class="drawer-links">
+                <a href="https://github.com/talhacaglar/Lexis" target="_blank" rel="noopener noreferrer">GitHub →</a>
+                <a href="https://aur.archlinux.org/packages/lexis-git" target="_blank" rel="noopener noreferrer">AUR (lexis-git) →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 6. Omarchy Focus -->
+        <details class="idx-row" data-group="desktop">
+          <summary class="idx-summary">
+            <span class="idx-caret" aria-hidden="true">+</span>
+            <span class="idx-name">Omarchy Focus</span>
+            <span class="idx-snippet">Pomodoro timer, task queue and site blocker in the Omarchy bar + CLI</span>
+            <span class="idx-stack-short">Python · QML · SQLite</span>
+            <span class="idx-access">github · aur</span>
+          </summary>
+          <div class="idx-drawer">
+            <div class="drawer-media">
+              <img src="../public/projects/omarchy-focus.webp" alt="Omarchy Focus bar panel during a session, with a countdown, session controls and a queue of sample tasks" width="1200" height="675">
+            </div>
+            <div class="drawer-copy">
+              <p>
+                Pomodoro timer, task queue and site blocker that live in the Omarchy bar. Click the pill for focus,
+                tasks, sites and stats; a CLI shares the same SQLite database.
+              </p>
+              <ul class="pill-list">
+                <li>Python</li>
+                <li>QML</li>
+                <li>SQLite</li>
+              </ul>
+              <div class="drawer-links">
+                <a href="https://github.com/talhacaglar/omarchy-focus" target="_blank" rel="noopener noreferrer">GitHub →</a>
+                <a href="https://aur.archlinux.org/packages/omarchy-focus" target="_blank" rel="noopener noreferrer">AUR (omarchy-focus) →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 7. Pritingo -->
+        <details class="idx-row" data-group="desktop">
+          <summary class="idx-summary">
+            <span class="idx-caret" aria-hidden="true">+</span>
+            <span class="idx-name">Pritingo</span>
+            <span class="idx-snippet">Guided two-sided Canon PIXMA E400 printing on Linux with sheet preview</span>
+            <span class="idx-stack-short">C++ · Qt · QML</span>
+            <span class="idx-access">github · aur</span>
+          </summary>
+          <div class="idx-drawer">
+            <div class="drawer-media">
+              <img src="../public/projects/pritingo.webp" alt="Pritingo planning a five-page document onto three two-sided sheets" width="1200" height="675">
+            </div>
+            <div class="drawer-copy">
+              <p>
+                Print on Canon PIXMA E400-series printers from Linux: one page per job so nothing gets dropped, with
+                guided two-sided printing, many files as one document and a preview of each sheet.
+              </p>
+              <ul class="pill-list">
+                <li>C++</li>
+                <li>Qt</li>
+                <li>QML</li>
+              </ul>
+              <div class="drawer-links">
+                <a href="https://github.com/talhacaglar/pritingo" target="_blank" rel="noopener noreferrer">GitHub →</a>
+                <a href="https://aur.archlinux.org/packages/pritingo" target="_blank" rel="noopener noreferrer">AUR (pritingo) →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 8. ceviribro -->
+        <details class="idx-row" data-group="desktop">
+          <summary class="idx-summary">
+            <span class="idx-caret" aria-hidden="true">+</span>
+            <span class="idx-name">ceviribro</span>
+            <span class="idx-snippet">Keyboard-first terminal translator powered by DeepL</span>
+            <span class="idx-stack-short">Python · Textual · DeepL</span>
+            <span class="idx-access">github · aur</span>
+          </summary>
+          <div class="idx-drawer">
+            <div class="drawer-media">
+              <img src="../public/projects/ceviribro.webp" alt="ceviribro translating an English sentence into Turkish in the terminal" width="1200" height="675">
+            </div>
+            <div class="drawer-copy">
+              <p>Keyboard-first terminal translator powered by DeepL.</p>
+              <ul class="pill-list">
+                <li>Python</li>
+                <li>Textual</li>
+                <li>DeepL</li>
+              </ul>
+              <div class="drawer-links">
+                <a href="https://github.com/talhacaglar/ceviribro" target="_blank" rel="noopener noreferrer">GitHub →</a>
+                <a href="https://aur.archlinux.org/packages/ceviribro" target="_blank" rel="noopener noreferrer">AUR (ceviribro) →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 9. Stretch Buddies -->
+        <details class="idx-row" data-group="desktop">
+          <summary class="idx-summary">
+            <span class="idx-caret" aria-hidden="true">+</span>
+            <span class="idx-name">Stretch Buddies</span>
+            <span class="idx-snippet">Stardew-style stretch breaks for Omarchy in eight languages</span>
+            <span class="idx-stack-short">QML</span>
+            <span class="idx-access">github</span>
+          </summary>
+          <div class="idx-drawer">
+            <div class="drawer-media">
+              <img src="../public/projects/stretch-buddies.webp" alt="Stretch Buddies dialog with pixel-art characters leading a seated twist stretch" width="1200" height="675">
+            </div>
+            <div class="drawer-copy">
+              <p>
+                Stardew-style stretch breaks for Omarchy. Twelve pixel-art buddies take turns popping up every 20
+                minutes to lead a one-minute desk stretch, in eight languages.
+              </p>
+              <ul class="pill-list">
+                <li>QML</li>
+              </ul>
+              <div class="drawer-links">
+                <a href="https://github.com/talhacaglar/stretch-buddies" target="_blank" rel="noopener noreferrer">GitHub →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="index-footer">
+          <span class="mono">Select any row to inspect screenshot or architecture</span>
+          <a href="https://talhacaglar.github.io/projects/" target="_blank" rel="noopener noreferrer">See all 17 projects →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIDE-BY-SIDE EXPERIENCE + LEARNING -->
+    <div class="split-ledgers">
+      <section id="experience" class="ledger-panel">
+        <div class="ledger-panel-head">
+          <h2 class="section-title">Experience</h2>
+          <span class="mono">Internships &amp; B.Sc.</span>
+        </div>
+        <ol class="ledger-list">
+          <li class="ledger-item">
+            <div class="ledger-top">
+              <h3 class="ledger-title">PTT KULE A.Ş.</h3>
+              <span class="mono">2026.08 – 2026.09</span>
+            </div>
+            <p class="ledger-sub">IT Intern · Çamlıca Tower, İstanbul</p>
+            <p class="ledger-desc">
+              Helped troubleshoot faults across the IT infrastructure and resolved connectivity issues for VLAN/PoE IP
+              cameras.
+            </p>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-top">
+              <h3 class="ledger-title">İşbir Sentetik Dokuma Sanayi A.Ş.</h3>
+              <span class="mono">2026.07 – 2026.08</span>
+            </div>
+            <p class="ledger-sub">IT Intern · Balıkesir</p>
+            <p class="ledger-desc">
+              Built PrintHub, an Active Directory-integrated printer and toner management tool, with SNMP device
+              discovery, LDAP access, role-based permissions and audit logs.
+            </p>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-top">
+              <h3 class="ledger-title">EMA Security LTD</h3>
+              <span class="mono">2025.10 – 2026.03</span>
+            </div>
+            <p class="ledger-sub">Cyber Security Intern (Red Team) · Remote</p>
+            <p class="ledger-desc">
+              Performed authorized web security testing and OWASP Top 10 vulnerability analysis, then validated and
+              reported the findings.
+            </p>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-top">
+              <h3 class="ledger-title">Sakarya University of Applied Sciences</h3>
+              <span class="mono">2023.10 – 2027.06 expected</span>
+            </div>
+            <p class="ledger-sub">B.Sc. in Computer Engineering, 4th year</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="learning" class="ledger-panel">
+        <div class="ledger-panel-head">
+          <h2 class="section-title">Learning</h2>
+          <span class="mono">5 courses</span>
+        </div>
+        <ul class="ledger-list">
+          <li class="ledger-item">
+            <div class="ledger-top">
+              <h3 class="ledger-title">
+                <a href="https://www.skills.google/paths/1282" target="_blank" rel="noopener noreferrer">Build and Modernize Applications With Generative AI</a>
+              </h3>
+              <span class="state-chip is-focus">current focus</span>
+            </div>
+            <p class="ledger-sub">Google Skills · Google Cloud</p>
+            <p class="ledger-desc">
+              The first course covers prompt design and includes hands-on labs with the Gemini SDK and Agent Studio.
+            </p>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-top">
+              <h3 class="ledger-title">
+                <a href="https://www.coursera.org/learn/machine-learning-with-python?specialization=ai-engineer" target="_blank" rel="noopener noreferrer">Machine Learning with Python</a>
+              </h3>
+              <span class="state-chip">planned</span>
+            </div>
+            <p class="ledger-sub">IBM · Coursera</p>
+            <p class="ledger-desc">
+              Regression, classification, clustering and model evaluation with scikit-learn.
+            </p>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-top">
+              <h3 class="ledger-title">
+                <a href="https://academy.claude.com/verify/73205977afc1ecb35be4f453e96d0dcb" target="_blank" rel="noopener noreferrer">Claude Code in Action</a>
+              </h3>
+              <span class="mono">completed · 2026.11</span>
+            </div>
+            <p class="ledger-sub">Claude Academy (Anthropic)</p>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-top">
+              <h3 class="ledger-title">
+                <a href="https://academy.claude.com/verify/4ce2f86204ad203049617a583bbaa610" target="_blank" rel="noopener noreferrer">Introduction to Model Context Protocol</a>
+              </h3>
+              <span class="mono">completed · 2026.11</span>
+            </div>
+            <p class="ledger-sub">Claude Academy (Anthropic)</p>
+          </li>
+
+          <li class="ledger-item">
+            <div class="ledger-top">
+              <h3 class="ledger-title">
+                <a href="https://academy.claude.com/verify/0eb94a29031810ca89a439666dd7465b" target="_blank" rel="noopener noreferrer">Building with the Claude API</a>
+              </h3>
+              <span class="mono">completed · 2026.11</span>
+            </div>
+            <p class="ledger-sub">Claude Academy (Anthropic)</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- CERTIFICATES EXPANDABLE LEDGER -->
+    <section id="certificates">
+      <div class="section-bar">
+        <h2 class="section-title">Certificates archive</h2>
+        <div class="controls">
+          <span class="mono">10 records</span>
+          <button type="button" class="toggle-btn" id="toggle-certs">Expand previews</button>
+        </div>
+      </div>
+
+      <div class="index-frame">
+        <details class="cert-row" open>
+          <summary class="cert-summary">
+            <span class="idx-caret" aria-hidden="true">−</span>
+            <span class="mono cert-date-col">2026.11</span>
+            <span class="cert-title">Claude Code in Action</span>
+            <span class="cert-issuer">Claude Academy (Anthropic)</span>
+            <span class="idx-access">preview</span>
+          </summary>
+          <div class="cert-drawer">
+            <div class="cert-preview">
+              <img src="../public/certs/claude-code-in-action-preview.jpg" alt="Claude Academy course completion badge for Claude Code in Action" width="1000" height="700">
+            </div>
+            <div class="cert-meta-block">
+              <p>Claude Academy (Anthropic) · Issued 2026.11</p>
+              <div class="drawer-links">
+                <a href="https://academy.claude.com/verify/73205977afc1ecb35be4f453e96d0dcb" target="_blank" rel="noopener noreferrer">Verify credential →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="cert-row">
+          <summary class="cert-summary">
+            <span class="idx-caret" aria-hidden="true">+</span>
+            <span class="mono cert-date-col">2026.11</span>
+            <span class="cert-title">Introduction to Model Context Protocol</span>
+            <span class="cert-issuer">Claude Academy (Anthropic)</span>
+            <span class="idx-access">preview</span>
+          </summary>
+          <div class="cert-drawer">
+            <div class="cert-preview">
+              <img src="../public/certs/introduction-to-model-context-protocol-preview.jpg" alt="Claude Academy course completion badge for Introduction to Model Context Protocol" width="1000" height="700">
+            </div>
+            <div class="cert-meta-block">
+              <p>Claude Academy (Anthropic) · Issued 2026.11</p>
+              <div class="drawer-links">
+                <a href="https://academy.claude.com/verify/4ce2f86204ad203049617a583bbaa610" target="_blank" rel="noopener noreferrer">Verify credential →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="cert-row">
+          <summary class="cert-summary">
+            <span class="idx-caret" aria-hidden="true">+</span>
+            <span class="mono cert-date-col">2026.11</span>
+            <span class="cert-title">Building with the Claude API</span>
+            <span class="cert-issuer">Claude Academy (Anthropic)</span>
+            <span class="idx-access">preview</span>
+          </summary>
+          <div class="cert-drawer">
+            <div class="cert-preview">
+              <img src="../public/certs/claude-api-preview.jpg" alt="Claude Academy course completion badge for Building with the Claude API" width="1000" height="700">
+            </div>
+            <div class="cert-meta-block">
+              <p>Claude Academy (Anthropic) · Issued 2026.11</p>
+              <div class="drawer-links">
+                <a href="https://academy.claude.com/verify/0eb94a29031810ca89a439666dd7465b" target="_blank" rel="noopener noreferrer">Verify credential →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="cert-row">
+          <summary class="cert-summary">
+            <span class="idx-caret" aria-hidden="true">+</span>
+            <span class="mono cert-date-col">2024.10</span>
+            <span class="cert-title">Deep Learning for Image Processing</span>
+            <span class="cert-issuer">Dijital Genç AI Ecosystem, Presidency of Türkiye Digital Transformation Office</span>
+            <span class="idx-access">preview</span>
+          </summary>
+          <div class="cert-drawer">
+            <div class="cert-preview">
+              <img src="../public/certs/dijital-genc-deep-learning-preview.jpg" alt="Dijital Genç certificate of achievement for Deep Learning for Image Processing" width="1000" height="700">
+            </div>
+            <div class="cert-meta-block">
+              <p>Dijital Genç AI Ecosystem, Presidency of Türkiye Digital Transformation Office · 2024.10</p>
+              <div class="drawer-links">
+                <a href="../public/certs/dijital-genc-deep-learning-achievement.pdf" target="_blank" rel="noopener noreferrer">Achievement PDF →</a>
+                <a href="../public/certs/dijital-genc-deep-learning-participation.pdf" target="_blank" rel="noopener noreferrer">Participation PDF →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="cert-row">
+          <summary class="cert-summary">
+            <span class="idx-caret" aria-hidden="true">+</span>
+            <span class="mono cert-date-col">2024.10</span>
+            <span class="cert-title">Machine Learning</span>
+            <span class="cert-issuer">Dijital Genç AI Ecosystem, Presidency of Türkiye Digital Transformation Office</span>
+            <span class="idx-access">preview</span>
+          </summary>
+          <div class="cert-drawer">
+            <div class="cert-preview">
+              <img src="../public/certs/dijital-genc-machine-learning-preview.jpg" alt="Dijital Genç certificate of achievement for Machine Learning" width="1000" height="700">
+            </div>
+            <div class="cert-meta-block">
+              <p>Dijital Genç AI Ecosystem, Presidency of Türkiye Digital Transformation Office · 2024.10</p>
+              <div class="drawer-links">
+                <a href="../public/certs/dijital-genc-machine-learning-achievement.pdf" target="_blank" rel="noopener noreferrer">Achievement PDF →</a>
+                <a href="../public/certs/dijital-genc-machine-learning-participation.pdf" target="_blank" rel="noopener noreferrer">Participation PDF →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="cert-row">
+          <summary class="cert-summary">
+            <span class="idx-caret" aria-hidden="true">+</span>
+            <span class="mono cert-date-col">2026.03</span>
+            <span class="cert-title">Türkiye Siber Vatan Program 2026</span>
+            <span class="cert-issuer">Certificate of participation</span>
+            <span class="idx-access">preview</span>
+          </summary>
+          <div class="cert-drawer">
+            <div class="cert-preview">
+              <img src="../public/certs/siber-vatan-preview.jpg" alt="Türkiye Siber Vatan Program 2026 certificate of participation" width="1000" height="700">
+            </div>
+            <div class="cert-meta-block">
+              <p>Certificate of participation · 2026.03</p>
+              <div class="drawer-links">
+                <a href="https://drdogrulama.sanayi.gov.tr/tr/verify/32735234861993/" target="_blank" rel="noopener noreferrer">Verify credential →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="cert-row">
+          <summary class="cert-summary">
+            <span class="idx-caret" aria-hidden="true">+</span>
+            <span class="mono cert-date-col">2026.02</span>
+            <span class="cert-title">CWSE, Certified Web Security Expert</span>
+            <span class="cert-issuer">Hackviser · HV-CWSE-ZNKC7QAY</span>
+            <span class="idx-access">preview</span>
+          </summary>
+          <div class="cert-drawer">
+            <div class="cert-preview">
+              <img src="../public/certs/cwse-preview.jpg" alt="Hackviser CWSE certificate" width="1000" height="700">
+            </div>
+            <div class="cert-meta-block">
+              <p>Hackviser · HV-CWSE-ZNKC7QAY · 2026.02</p>
+              <div class="drawer-links">
+                <a href="https://hackviser.com/verify?id=HV-CWSE-ZNKC7QAY" target="_blank" rel="noopener noreferrer">Verify credential →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="cert-row">
+          <summary class="cert-summary">
+            <span class="idx-caret" aria-hidden="true">+</span>
+            <span class="mono cert-date-col">2025.10</span>
+            <span class="cert-title">CAPT, Certified Associate Penetration Tester</span>
+            <span class="cert-issuer">Hackviser · HV-CAPT-2U0W5XSE</span>
+            <span class="idx-access">preview</span>
+          </summary>
+          <div class="cert-drawer">
+            <div class="cert-preview">
+              <img src="../public/certs/capt-preview.jpg" alt="Hackviser CAPT certificate" width="1000" height="700">
+            </div>
+            <div class="cert-meta-block">
+              <p>Hackviser · HV-CAPT-2U0W5XSE · 2025.10</p>
+              <div class="drawer-links">
+                <a href="https://hackviser.com/verify?id=HV-CAPT-2U0W5XSE" target="_blank" rel="noopener noreferrer">Verify credential →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="cert-row">
+          <summary class="cert-summary">
+            <span class="idx-caret" aria-hidden="true">+</span>
+            <span class="mono cert-date-col">2025.08</span>
+            <span class="cert-title">Networking Basics</span>
+            <span class="cert-issuer">Cisco Networking Academy · certificate of completion</span>
+            <span class="idx-access">preview</span>
+          </summary>
+          <div class="cert-drawer">
+            <div class="cert-preview">
+              <img src="../public/certs/cisco-networking-preview.jpg" alt="Cisco Networking Academy Networking Basics certificate" width="1000" height="700">
+            </div>
+            <div class="cert-meta-block">
+              <p>Cisco Networking Academy · certificate of completion · 2025.08</p>
+              <div class="drawer-links">
+                <a href="https://www.credly.com/badges/282ce09e-2a2f-4b44-9e28-52516f78225d" target="_blank" rel="noopener noreferrer">Verify badge →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="cert-row">
+          <summary class="cert-summary">
+            <span class="idx-caret" aria-hidden="true">+</span>
+            <span class="mono cert-date-col">2024.10</span>
+            <span class="cert-title">TEKNOFEST 2024 Robolig, Finalist</span>
+            <span class="cert-issuer">University level · Team AllSpark · interface design</span>
+            <span class="idx-access">preview</span>
+          </summary>
+          <div class="cert-drawer">
+            <div class="cert-preview">
+              <img src="../public/certs/teknofest-preview.jpg" alt="TEKNOFEST 2024 Robolig finalist certificate" width="1000" height="700">
+            </div>
+            <div class="cert-meta-block">
+              <p>University level · Team AllSpark · interface design · 2024.10</p>
+              <div class="drawer-links">
+                <a href="https://drdogrulama.sanayi.gov.tr/tr/verify/88821725841029/" target="_blank" rel="noopener noreferrer">Verify credential →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-panel">
+      <div>
+        <h2 class="section-title">Contact</h2>
+        <a href="mailto:talhacaglarr@proton.me" class="contact-email">talhacaglarr@proton.me</a>
+      </div>
+      <div>
+        <p style="margin: 0; font-size: 0.9rem; color: var(--body);">
+          Based in Bursa, Türkiye. I expect to graduate in June 2027, and I'm open to AI engineering internships and
+          junior roles.
+        </p>
+        <div class="contact-links">
+          <a href="../public/resume/Talha-Caglar-CV-EN.pdf" download>CV in English</a>
+          <a href="../public/resume/Talha-Caglar-CV.pdf" download hreflang="tr">CV in Turkish</a>
+          <a href="https://github.com/talhacaglar" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/talhacaglarr/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://t.me/Cgllar" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Talha Çağlar</span>
+      <span><a href="index.html">Design Lab</a> · V3 Expandable Work Index</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const updateCaret = (d) => {
+        const c = d.querySelector(".idx-caret");
+        if (c) c.textContent = d.open ? "−" : "+";
+      };
+
+      document.querySelectorAll("details.idx-row, details.cert-row").forEach((d) => {
+        updateCaret(d);
+        d.addEventListener("toggle", () => updateCaret(d));
+      });
+
+      const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+      const projectRows = Array.from(document.querySelectorAll("details.idx-row"));
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const group = btn.dataset.filter;
+          filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          projectRows.forEach((row) => {
+            row.hidden = group !== "all" && row.dataset.group !== group;
+          });
+        });
+      });
+
+      const toggleProjects = document.getElementById("toggle-projects");
+      if (toggleProjects) {
+        toggleProjects.addEventListener("click", () => {
+          const visible = projectRows.filter((r) => !r.hidden);
+          const anyClosed = visible.some((r) => !r.open);
+          visible.forEach((r) => { r.open = anyClosed; });
+          toggleProjects.textContent = anyClosed ? "Collapse all" : "Expand all";
+        });
+      }
+
+      const certRows = Array.from(document.querySelectorAll("details.cert-row"));
+      const toggleCerts = document.getElementById("toggle-certs");
+      if (toggleCerts) {
+        toggleCerts.addEventListener("click", () => {
+          const anyClosed = certRows.some((r) => !r.open);
+          certRows.forEach((r) => { r.open = anyClosed; });
+          toggleCerts.textContent = anyClosed ? "Collapse previews" : "Expand previews";
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talha Çağlar — V4 Modular Bento</title>
+  <link rel="icon" type="image/svg+xml" href="../public/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600&family=DM+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&subset=latin-ext&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #eceeeb;
+      --tile: #ffffff;
+      --tile-soft: #f4f6f3;
+      --tile-dark: #14171a;
+      --tile-dark-well: #1b2024;
+      --border: #d7dcd6;
+      --border-dark: #272e34;
+      --ink: #14171a;
+      --body: #343d38;
+      --muted: #5d6862;
+      --ink-inv: #f4f6f5;
+      --body-inv: #c3ccc7;
+      --muted-inv: #8a9690;
+      --accent: #0d7a5f;
+      --accent-soft: #e6f3ef;
+      --accent-dark: #3cc49f;
+      --accent-dark-wash: rgba(60, 196, 159, 0.14);
+      --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+      --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --gap: 1rem;
+      --max: 1280px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--canvas);
+      color: var(--body);
+      font-family: var(--font-sans);
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--canvas);
+      color: var(--body);
+      line-height: 1.58;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .tile-dark :focus-visible {
+      outline-color: var(--accent-dark);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0.75rem;
+      z-index: 100;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .skip-link:focus {
+      left: 0.75rem;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: clamp(0.9rem, 2.5vw, 1.75rem);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+
+    .tile-dark .mono {
+      color: var(--muted-inv);
+    }
+
+    /* Floating header bar */
+    .header-wrap {
+      padding-top: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .pill-bar {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.55rem 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 4px 18px rgba(20, 23, 26, 0.04);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand img {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+    }
+
+    .pill-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .pill-nav a {
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.84375rem;
+      color: var(--muted);
+      transition: background-color 140ms, color 140ms;
+    }
+
+    .pill-nav a:hover {
+      background: var(--tile-soft);
+      color: var(--ink);
+    }
+
+    .pill-cv {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .pill-cv a {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--tile-soft);
+      color: var(--ink);
+      white-space: nowrap;
+      transition: border-color 140ms, color 140ms, background-color 140ms;
+    }
+
+    .pill-cv a:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Main rhythm */
+    main {
+      padding-block: 1.25rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    section[id] {
+      scroll-margin-top: 5.25rem;
+    }
+
+    /* Base tile styles */
+    .tile {
+      background: var(--tile);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      min-width: 0;
+      transition: border-color 160ms;
+    }
+
+    .tile-dark {
+      background: var(--tile-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      color: var(--body-inv);
+      min-width: 0;
+      transition: border-color 160ms;
+    }
+
+    .tile-link-hover:hover {
+      border-color: var(--accent);
+    }
+
+    .tile-dark.tile-link-hover:hover {
+      border-color: var(--accent-dark);
+    }
+
+    /* Hero Bento Mosaic */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--gap);
+    }
+
+    .hero-main {
+      grid-column: span 8;
+      padding: clamp(1.75rem, 3.8vw, 2.75rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.75rem;
+    }
+
+    .hero-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.85rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      margin: 1.15rem 0 0;
+      max-width: 54ch;
+      font-size: 1.03125rem;
+      line-height: 1.66;
+      color: var(--body);
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      height: 2.5rem;
+      padding-inline: 1.1rem;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 150ms, border-color 150ms, color 150ms;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover {
+      background: var(--accent);
+    }
+
+    .btn-light {
+      background: var(--tile-soft);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .btn-light:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-side {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap);
+    }
+
+    .profile-tile {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .profile-facts {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.875rem;
+    }
+
+    .profile-facts li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .profile-facts li:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .profile-facts strong {
+      color: var(--ink-inv);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .profile-avail {
+      margin: 0;
+      font-size: 0.84375rem;
+      color: var(--accent-dark);
+    }
+
+    .focus-tile {
+      border-color: rgba(13, 122, 95, 0.35);
+      background: var(--tile);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .focus-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.16rem 0.48rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--tile-soft);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .badge.is-teal {
+      border-color: rgba(13, 122, 95, 0.35);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tile-dark .badge {
+      border-color: var(--border-dark);
+      background: var(--tile-dark-well);
+      color: var(--muted-inv);
+    }
+
+    .focus-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .focus-title a:hover {
+      color: var(--accent);
+    }
+
+    .focus-desc {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 1rem;
+      padding-inline: 0.25rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .accent-link {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .accent-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Projects Bento Mosaic */
+    .project-bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--gap);
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-6 { grid-column: span 6; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-12 { grid-column: span 12; }
+
+    .p-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .p-card-horiz {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 1.15rem;
+      align-items: center;
+    }
+
+    .p-media {
+      display: block;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--tile-soft);
+    }
+
+    .tile-dark .p-media {
+      border-color: var(--border-dark);
+      background: #0d1012;
+    }
+
+    .p-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tile:hover .p-media img {
+      transform: scale(1.02);
+    }
+
+    .p-media svg {
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-mono);
+    }
+
+    .p-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .p-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .tile-dark .p-title {
+      color: var(--ink-inv);
+    }
+
+    .p-title a:hover {
+      color: var(--accent);
+    }
+
+    .p-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.58;
+      color: var(--body);
+    }
+
+    .tile-dark .p-desc {
+      color: var(--body-inv);
+    }
+
+    .p-stack {
+      list-style: none;
+      margin: auto 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .tile-dark .p-stack {
+      color: var(--muted-inv);
+    }
+
+    .p-links {
+      display: flex;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .p-links a:hover {
+      text-decoration: underline;
+    }
+
+    .archive-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding: 1rem 1.35rem;
+    }
+
+    /* Experience — 4-Column Horizontal Chronological Track */
+    .career-track {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--gap);
+    }
+
+    .career-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .career-date-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .career-tick {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .career-tick.is-edu {
+      background: var(--ink);
+    }
+
+    .career-company {
+      margin: 0.15rem 0 0;
+      font-family: var(--font-display);
+      font-size: 1.03125rem;
+      font-weight: 600;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    .career-role {
+      margin: 0;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .career-summary {
+      margin: 0.25rem 0 0;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* Learning Bento */
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--gap);
+    }
+
+    .learning-left {
+      grid-column: span 6;
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap);
+    }
+
+    .learning-right {
+      grid-column: span 6;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .done-list {
+      list-style: none;
+      margin: 0.75rem 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .done-list li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+      padding: 0.85rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .done-list li:last-child {
+      padding-bottom: 0;
+    }
+
+    .done-name {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .done-name a:hover {
+      color: var(--accent);
+    }
+
+    /* Certificates Wall */
+    .cert-wall {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--gap);
+    }
+
+    .cert-card {
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .cert-img {
+      display: block;
+      aspect-ratio: 10 / 7;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--tile-soft);
+    }
+
+    .cert-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cert-name {
+      margin: 0;
+      font-size: 0.84375rem;
+      font-weight: 500;
+      line-height: 1.34;
+      color: var(--ink);
+    }
+
+    .cert-name a:hover {
+      color: var(--accent);
+    }
+
+    .cert-detail {
+      margin: 0;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .cert-bottom {
+      margin-top: auto;
+      padding-top: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .cert-bottom a {
+      color: var(--accent);
+    }
+
+    .cert-bottom a:hover {
+      text-decoration: underline;
+    }
+
+    /* Contact Dark Anchor */
+    .contact-bento {
+      padding: clamp(1.75rem, 4vw, 3rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 1.75rem 3rem;
+      align-items: center;
+    }
+
+    .contact-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 600;
+      color: var(--ink-inv);
+    }
+
+    .contact-email {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.8vw, 2.2rem);
+      font-weight: 500;
+      color: var(--ink-inv);
+      text-decoration: underline;
+      text-decoration-color: var(--accent-dark);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.22em;
+      overflow-wrap: anywhere;
+      transition: color 140ms;
+    }
+
+    .contact-email:hover {
+      color: var(--accent-dark);
+    }
+
+    .contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.1rem;
+    }
+
+    .contact-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-dark);
+      background: var(--tile-dark-well);
+      color: var(--ink-inv);
+      transition: border-color 140ms, color 140ms;
+    }
+
+    .contact-pill:hover {
+      border-color: var(--accent-dark);
+      color: var(--accent-dark);
+    }
+
+    footer {
+      padding: 0.5rem 0.25rem 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .career-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cert-wall {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 920px) {
+      .hero-main,
+      .hero-side,
+      .span-7,
+      .span-6,
+      .span-5,
+      .span-4,
+      .learning-left,
+      .learning-right {
+        grid-column: span 12;
+      }
+
+      .p-card-horiz,
+      .contact-bento {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pill-nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .career-track {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cert-wall {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+
+      .profile-facts li {
+        flex-direction: column;
+        gap: 0.1rem;
+      }
+
+      .profile-facts strong {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="header-wrap">
+    <div class="wrap">
+      <header class="pill-bar">
+        <a href="#" class="brand">
+          <img src="../public/favicon.svg" alt="" width="22" height="22">
+          <span>Talha Çağlar</span>
+        </a>
+
+        <nav class="pill-nav" aria-label="Primary">
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#learning">Learning</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="pill-cv" aria-label="Curriculum Vitae downloads">
+          <a href="../public/resume/Talha-Caglar-CV-EN.pdf" download>CV · EN</a>
+          <a href="../public/resume/Talha-Caglar-CV.pdf" download hreflang="tr">CV · TR</a>
+        </div>
+      </header>
+    </div>
+  </div>
+
+  <main id="main" class="wrap">
+    <!-- HERO BENTO -->
+    <section class="hero-bento" aria-label="Introduction">
+      <div class="tile hero-main">
+        <div>
+          <h1 class="hero-name">Talha Çağlar</h1>
+          <p class="hero-lead">
+            I'm a final-year computer engineering student building AI tools in Python. My projects include a bank
+            statement analyzer that validates model responses and a Gemini chat app that uses MCP to work with sample
+            documents from the terminal.
+          </p>
+        </div>
+
+        <div class="hero-btns">
+          <a href="#projects" class="btn btn-dark">See the projects</a>
+          <a href="../public/resume/Talha-Caglar-CV-EN.pdf" download class="btn btn-light">English CV</a>
+          <a href="../public/resume/Talha-Caglar-CV.pdf" download hreflang="tr" class="btn btn-light">Turkish CV</a>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <aside class="tile-dark profile-tile" aria-label="Status and location">
+          <ul class="profile-facts">
+            <li><span class="mono">Location</span><strong>Bursa, Türkiye</strong></li>
+            <li><span class="mono">Degree</span><strong>B.Sc. Computer Eng.</strong></li>
+            <li><span class="mono">Graduation</span><strong>June 2027 expected</strong></li>
+          </ul>
+          <p class="profile-avail">Open to AI engineering internships &amp; junior roles.</p>
+        </aside>
+
+        <aside class="tile focus-tile tile-link-hover" aria-label="Current learning focus">
+          <div class="focus-head">
+            <span class="badge is-teal">current focus</span>
+            <span class="mono">Google Cloud</span>
+          </div>
+          <h2 class="focus-title">
+            <a href="https://www.skills.google/paths/1282" target="_blank" rel="noopener noreferrer">
+              Build and Modernize Applications With Generative AI
+            </a>
+          </h2>
+          <p class="focus-desc">Prompt design &amp; hands-on labs with Gemini SDK and Agent Studio.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROJECTS BENTO -->
+    <section id="projects">
+      <div class="section-head">
+        <h2 class="section-title">Projects</h2>
+        <a href="https://talhacaglar.github.io/projects/" target="_blank" rel="noopener noreferrer" class="accent-link">
+          See all 17 projects →
+        </a>
+      </div>
+
+      <div class="project-bento">
+        <!-- Row 1: 7 + 5 -->
+        <article class="tile-dark tile-link-hover p-card span-7">
+          <div class="p-media">
+            <svg viewBox="0 0 640 360" role="img" aria-label="Flow of Akıllı Ekstre. A statement is calculated into a report without a model. Optionally, an allowlist filters data for the LLM, and its response must pass validation to reach the report. Failures are dropped.">
+              <g fill="none" stroke="#5d6b66" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M196 81 L234 81" />
+                <path d="M224 76 L234 81 L224 86" />
+                <path d="M406 81 L444 81" />
+                <path d="M434 76 L444 81 L434 86" />
+                <path d="M320 118 L320 154 L110 154 L110 190" />
+                <path d="M105 180 L110 190 L115 180" />
+                <path d="M196 227 L234 227" />
+                <path d="M224 222 L234 227 L224 232" />
+                <path d="M406 227 L444 227" />
+                <path d="M434 222 L444 227 L434 232" />
+                <path d="M530 190 L530 118" />
+                <path d="M525 128 L530 118 L535 128" />
+              </g>
+              <g>
+                <rect x="24" y="44" width="172" height="74" rx="7" fill="#14171a" stroke="#313b3e" />
+                <text x="110" y="81" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#f4f6f5">statement</text>
+                <rect x="234" y="44" width="172" height="74" rx="7" fill="#14171a" stroke="#313b3e" />
+                <text x="320" y="81" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#f4f6f5">calculate</text>
+                <rect x="444" y="44" width="172" height="74" rx="7" fill="#14171a" stroke="#313b3e" />
+                <text x="530" y="81" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#f4f6f5">report</text>
+                <rect x="24" y="190" width="172" height="74" rx="7" fill="#14171a" stroke="#313b3e" />
+                <text x="110" y="227" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#c3ccc7">allowlist</text>
+                <rect x="234" y="190" width="172" height="74" rx="7" fill="rgba(60,196,159,0.14)" stroke="#3cc49f" />
+                <text x="320" y="227" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#3cc49f">LLM</text>
+                <rect x="444" y="190" width="172" height="74" rx="7" fill="#14171a" stroke="#313b3e" />
+                <text x="530" y="227" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#c3ccc7">validate</text>
+                <text x="24" y="318" font-size="19" fill="#8a9690">optional · failures are dropped</text>
+              </g>
+            </svg>
+          </div>
+          <div class="p-head">
+            <h3 class="p-title">Akıllı Ekstre</h3>
+            <span class="badge">private repo</span>
+          </div>
+          <p class="p-desc">
+            Bank statement analyzer. Calculations stay in deterministic code, and an optional LLM explains them by
+            choosing from approved copy, so it writes no numbers or free text.
+          </p>
+          <ul class="p-stack">
+            <li>Python</li>
+            <li>FastAPI</li>
+            <li>Pydantic</li>
+            <li>OpenAI API</li>
+            <li>Next.js</li>
+          </ul>
+        </article>
+
+        <article class="tile tile-link-hover p-card span-5">
+          <a href="https://github.com/talhacaglar/Marmara-Bolgesi-Hackathon" target="_blank" rel="noopener noreferrer" tabindex="-1" class="p-media">
+            <img src="../public/projects/burun-3d.webp" alt="Before and after views of a reconstructed 3D head with a reduced nose, profile measurement lines and an anthropometric table" width="1200" height="675">
+          </a>
+          <div class="p-head">
+            <h3 class="p-title">
+              <a href="https://github.com/talhacaglar/Marmara-Bolgesi-Hackathon" target="_blank" rel="noopener noreferrer">3D Nose Simulation</a>
+            </h3>
+            <div class="p-links">
+              <a href="https://github.com/talhacaglar/Marmara-Bolgesi-Hackathon" target="_blank" rel="noopener noreferrer">github</a>
+            </div>
+          </div>
+          <p class="p-desc">
+            Built with a 4-person team at the 24-hour Marmara Region AI Hackathon: a textured 3D head from phone photos,
+            with the nose edited in millimetres and degrees. I wrote the multi-view FLAME fit and camera alignment. Demo
+            head: Lee Perry-Smith scan, CC BY 3.0.
+          </p>
+          <ul class="p-stack">
+            <li>Python</li>
+            <li>PyTorch</li>
+            <li>FLAME</li>
+            <li>MediaPipe</li>
+            <li>FastAPI</li>
+            <li>three.js</li>
+          </ul>
+        </article>
+
+        <!-- Row 2: 5 + 7 -->
+        <article class="tile tile-link-hover p-card span-5">
+          <div class="p-media">
+            <img src="../public/projects/mcp-chat-gemini.webp" alt="Terminal demo of Gemini answering questions about sample documents and handling a missing file" width="1200" height="675">
+          </div>
+          <div class="p-head">
+            <h3 class="p-title">MCP Chat for Gemini</h3>
+            <span class="badge">learning project</span>
+          </div>
+          <p class="p-desc">
+            A terminal chat app that lets Gemini read and edit sample documents through an MCP server. Adapted from
+            Claude Academy's API course project.
+          </p>
+          <ul class="p-stack">
+            <li>Python</li>
+            <li>Gemini API</li>
+            <li>MCP</li>
+            <li>prompt_toolkit</li>
+          </ul>
+        </article>
+
+        <article class="tile-dark tile-link-hover p-card span-7">
+          <div class="p-media">
+            <svg viewBox="0 0 640 360" role="img" aria-label="Flow of Short Video Automation. A topic and a transcript go through one LLM layer over Gemini, Claude, OpenRouter and the Claude Code CLI, producing a video and clips, with structured JSON, caching, fact-checking and human approval.">
+              <g fill="none" stroke="#5d6b66" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M196 81 L234 81" />
+                <path d="M224 76 L234 81 L224 86" />
+                <path d="M196 227 L234 227" />
+                <path d="M224 222 L234 227 L224 232" />
+                <path d="M406 81 L444 81" />
+                <path d="M434 76 L444 81 L434 86" />
+                <path d="M406 227 L444 227" />
+                <path d="M434 222 L444 227 L434 232" />
+              </g>
+              <g>
+                <rect x="24" y="44" width="172" height="74" rx="7" fill="#14171a" stroke="#313b3e" />
+                <text x="110" y="81" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#f4f6f5">topic</text>
+                <rect x="24" y="190" width="172" height="74" rx="7" fill="#14171a" stroke="#313b3e" />
+                <text x="110" y="227" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#f4f6f5">transcript</text>
+                <rect x="234" y="44" width="172" height="220" rx="7" fill="rgba(60,196,159,0.14)" stroke="#3cc49f" />
+                <text x="320" y="90" text-anchor="middle" font-size="21" fill="#3cc49f">LLM layer</text>
+                <text x="320" y="148" text-anchor="middle" font-size="19" fill="#c3ccc7">Gemini</text>
+                <text x="320" y="184" text-anchor="middle" font-size="19" fill="#c3ccc7">Claude</text>
+                <text x="320" y="220" text-anchor="middle" font-size="19" fill="#c3ccc7">OpenRouter</text>
+                <rect x="444" y="44" width="172" height="74" rx="7" fill="#14171a" stroke="#313b3e" />
+                <text x="530" y="81" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#f4f6f5">video</text>
+                <rect x="444" y="190" width="172" height="74" rx="7" fill="#14171a" stroke="#313b3e" />
+                <text x="530" y="227" text-anchor="middle" dominant-baseline="central" font-size="21" fill="#f4f6f5">clips</text>
+                <text x="24" y="318" font-size="19" fill="#8a9690">JSON · cache · fact-check · human approval</text>
+              </g>
+            </svg>
+          </div>
+          <div class="p-head">
+            <h3 class="p-title">Short Video Automation</h3>
+            <span class="badge">private repo</span>
+          </div>
+          <p class="p-desc">
+            Turns a topic into a voiced, captioned vertical video, and a long video into short clips an LLM selects
+            from the transcript. Four providers sit behind one layer.
+          </p>
+          <ul class="p-stack">
+            <li>Python</li>
+            <li>Gemini</li>
+            <li>Claude</li>
+            <li>OpenRouter</li>
+            <li>faster-whisper</li>
+            <li>FFmpeg</li>
+          </ul>
+        </article>
+
+        <!-- Row 3: 4 + 4 + 4 -->
+        <article class="tile tile-link-hover p-card span-4">
+          <a href="https://github.com/talhacaglar/Lexis" target="_blank" rel="noopener noreferrer" tabindex="-1" class="p-media">
+            <img src="../public/projects/lexis.webp" alt="Lexis vocabulary library with search, filters and nine sample words" width="1200" height="675">
+          </a>
+          <div class="p-head">
+            <h3 class="p-title"><a href="https://github.com/talhacaglar/Lexis" target="_blank" rel="noopener noreferrer">Lexis</a></h3>
+            <div class="p-links">
+              <a href="https://aur.archlinux.org/packages/lexis-git" target="_blank" rel="noopener noreferrer">aur</a>
+            </div>
+          </div>
+          <p class="p-desc">
+            Local-first dictionary app with SM-2 spaced repetition. Optional Gemini assistance returns JSON against a
+            Pydantic schema, with backoff retries.
+          </p>
+          <ul class="p-stack">
+            <li>Python</li>
+            <li>PyQt6</li>
+            <li>Gemini</li>
+            <li>SQLite</li>
+          </ul>
+        </article>
+
+        <article class="tile tile-link-hover p-card span-4">
+          <a href="https://github.com/talhacaglar/omarchy-focus" target="_blank" rel="noopener noreferrer" tabindex="-1" class="p-media">
+            <img src="../public/projects/omarchy-focus.webp" alt="Omarchy Focus bar panel during a session, with a countdown, session controls and a queue of sample tasks" width="1200" height="675">
+          </a>
+          <div class="p-head">
+            <h3 class="p-title"><a href="https://github.com/talhacaglar/omarchy-focus" target="_blank" rel="noopener noreferrer">Omarchy Focus</a></h3>
+            <div class="p-links">
+              <a href="https://aur.archlinux.org/packages/omarchy-focus" target="_blank" rel="noopener noreferrer">aur</a>
+            </div>
+          </div>
+          <p class="p-desc">
+            Pomodoro timer, task queue and site blocker that live in the Omarchy bar. Click the pill for focus, tasks,
+            sites and stats; a CLI shares the same SQLite database.
+          </p>
+          <ul class="p-stack">
+            <li>Python</li>
+            <li>QML</li>
+            <li>SQLite</li>
+          </ul>
+        </article>
+
+        <article class="tile tile-link-hover p-card span-4">
+          <a href="https://github.com/talhacaglar/pritingo" target="_blank" rel="noopener noreferrer" tabindex="-1" class="p-media">
+            <img src="../public/projects/pritingo.webp" alt="Pritingo planning a five-page document onto three two-sided sheets" width="1200" height="675">
+          </a>
+          <div class="p-head">
+            <h3 class="p-title"><a href="https://github.com/talhacaglar/pritingo" target="_blank" rel="noopener noreferrer">Pritingo</a></h3>
+            <div class="p-links">
+              <a href="https://aur.archlinux.org/packages/pritingo" target="_blank" rel="noopener noreferrer">aur</a>
+            </div>
+          </div>
+          <p class="p-desc">
+            Print on Canon PIXMA E400-series printers from Linux: one page per job so nothing gets dropped, with
+            guided two-sided printing, many files as one document and a preview of each sheet.
+          </p>
+          <ul class="p-stack">
+            <li>C++</li>
+            <li>Qt</li>
+            <li>QML</li>
+          </ul>
+        </article>
+
+        <!-- Row 4: 6 + 6 horizontal split cards -->
+        <article class="tile tile-link-hover p-card-horiz span-6">
+          <a href="https://github.com/talhacaglar/ceviribro" target="_blank" rel="noopener noreferrer" tabindex="-1" class="p-media">
+            <img src="../public/projects/ceviribro.webp" alt="ceviribro translating an English sentence into Turkish in the terminal" width="1200" height="675">
+          </a>
+          <div class="p-card" style="gap: 0.55rem;">
+            <div class="p-head">
+              <h3 class="p-title"><a href="https://github.com/talhacaglar/ceviribro" target="_blank" rel="noopener noreferrer">ceviribro</a></h3>
+              <div class="p-links">
+                <a href="https://aur.archlinux.org/packages/ceviribro" target="_blank" rel="noopener noreferrer">aur</a>
+              </div>
+            </div>
+            <p class="p-desc">Keyboard-first terminal translator powered by DeepL.</p>
+            <ul class="p-stack">
+              <li>Python</li>
+              <li>Textual</li>
+              <li>DeepL</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tile tile-link-hover p-card-horiz span-6">
+          <a href="https://github.com/talhacaglar/stretch-buddies" target="_blank" rel="noopener noreferrer" tabindex="-1" class="p-media">
+            <img src="../public/projects/stretch-buddies.webp" alt="Stretch Buddies dialog with pixel-art characters leading a seated twist stretch" width="1200" height="675">
+          </a>
+          <div class="p-card" style="gap: 0.55rem;">
+            <div class="p-head">
+              <h3 class="p-title"><a href="https://github.com/talhacaglar/stretch-buddies" target="_blank" rel="noopener noreferrer">Stretch Buddies</a></h3>
+              <div class="p-links">
+                <a href="https://github.com/talhacaglar/stretch-buddies" target="_blank" rel="noopener noreferrer">github</a>
+              </div>
+            </div>
+            <p class="p-desc">
+              Stardew-style stretch breaks for Omarchy. Twelve pixel-art buddies take turns popping up every 20 minutes
+              to lead a one-minute desk stretch, in eight languages.
+            </p>
+            <ul class="p-stack">
+              <li>QML</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Archive bar -->
+        <div class="tile archive-bar span-12">
+          <span class="mono">Showing 9 featured projects · 8 more tools in the full archive</span>
+          <a href="https://talhacaglar.github.io/projects/" target="_blank" rel="noopener noreferrer" class="accent-link">
+            See all 17 projects →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE 4-COLUMN HORIZONTAL TRACK -->
+    <section id="experience">
+      <div class="section-head">
+        <h2 class="section-title">Experience</h2>
+        <span class="mono">Internships &amp; Education</span>
+      </div>
+
+      <ol class="career-track">
+        <li class="tile career-card">
+          <div class="career-date-bar">
+            <span class="career-tick" aria-hidden="true"></span>
+            <span class="mono">2026.08 – 2026.09</span>
+          </div>
+          <h3 class="career-company">PTT KULE A.Ş.</h3>
+          <p class="career-role">IT Intern · Çamlıca Tower, İstanbul</p>
+          <p class="career-summary">
+            Helped troubleshoot faults across the IT infrastructure and resolved connectivity issues for VLAN/PoE IP
+            cameras.
+          </p>
+        </li>
+
+        <li class="tile career-card">
+          <div class="career-date-bar">
+            <span class="career-tick" aria-hidden="true"></span>
+            <span class="mono">2026.07 – 2026.08</span>
+          </div>
+          <h3 class="career-company">İşbir Sentetik Dokuma Sanayi A.Ş.</h3>
+          <p class="career-role">IT Intern · Balıkesir</p>
+          <p class="career-summary">
+            Built PrintHub, an Active Directory-integrated printer and toner management tool, with SNMP device
+            discovery, LDAP access, role-based permissions and audit logs.
+          </p>
+        </li>
+
+        <li class="tile career-card">
+          <div class="career-date-bar">
+            <span class="career-tick" aria-hidden="true"></span>
+            <span class="mono">2025.10 – 2026.03</span>
+          </div>
+          <h3 class="career-company">EMA Security LTD</h3>
+          <p class="career-role">Cyber Security Intern (Red Team) · Remote</p>
+          <p class="career-summary">
+            Performed authorized web security testing and OWASP Top 10 vulnerability analysis, then validated and
+            reported the findings.
+          </p>
+        </li>
+
+        <li class="tile career-card">
+          <div class="career-date-bar">
+            <span class="career-tick is-edu" aria-hidden="true"></span>
+            <span class="mono">2023.10 – 2027.06 expected</span>
+          </div>
+          <h3 class="career-company">Sakarya University of Applied Sciences</h3>
+          <p class="career-role">B.Sc. in Computer Engineering, 4th year</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- LEARNING BENTO -->
+    <section id="learning">
+      <div class="section-head">
+        <h2 class="section-title">Learning</h2>
+        <span class="mono">Active, planned &amp; completed</span>
+      </div>
+
+      <div class="learning-grid">
+        <div class="learning-left">
+          <article class="tile tile-link-hover" style="border-color: rgba(13, 122, 95, 0.4);">
+            <div class="p-head">
+              <span class="badge is-teal">current focus</span>
+              <span class="mono">Google Skills · Google Cloud</span>
+            </div>
+            <h3 class="p-title" style="margin-top: 0.65rem;">
+              <a href="https://www.skills.google/paths/1282" target="_blank" rel="noopener noreferrer">
+                Build and Modernize Applications With Generative AI
+              </a>
+            </h3>
+            <p class="p-desc" style="margin-top: 0.4rem;">
+              The first course covers prompt design and includes hands-on labs with the Gemini SDK and Agent Studio.
+            </p>
+          </article>
+
+          <article class="tile tile-link-hover">
+            <div class="p-head">
+              <span class="badge">planned</span>
+              <span class="mono">IBM · Coursera</span>
+            </div>
+            <h3 class="p-title" style="margin-top: 0.65rem;">
+              <a href="https://www.coursera.org/learn/machine-learning-with-python?specialization=ai-engineer" target="_blank" rel="noopener noreferrer">
+                Machine Learning with Python
+              </a>
+            </h3>
+            <p class="p-desc" style="margin-top: 0.4rem;">
+              Regression, classification, clustering and model evaluation with scikit-learn.
+            </p>
+          </article>
+        </div>
+
+        <div class="tile learning-right">
+          <div class="p-head">
+            <h3 class="p-title">Completed courses</h3>
+            <span class="mono">Claude Academy (Anthropic)</span>
+          </div>
+          <ul class="done-list">
+            <li>
+              <h4 class="done-name">
+                <a href="https://academy.claude.com/verify/73205977afc1ecb35be4f453e96d0dcb" target="_blank" rel="noopener noreferrer">Claude Code in Action</a>
+              </h4>
+              <span class="mono">completed · 2026.11</span>
+            </li>
+            <li>
+              <h4 class="done-name">
+                <a href="https://academy.claude.com/verify/4ce2f86204ad203049617a583bbaa610" target="_blank" rel="noopener noreferrer">Introduction to Model Context Protocol</a>
+              </h4>
+              <span class="mono">completed · 2026.11</span>
+            </li>
+            <li>
+              <h4 class="done-name">
+                <a href="https://academy.claude.com/verify/0eb94a29031810ca89a439666dd7465b" target="_blank" rel="noopener noreferrer">Building with the Claude API</a>
+              </h4>
+              <span class="mono">completed · 2026.11</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES WALL -->
+    <section id="certificates">
+      <div class="section-head">
+        <h2 class="section-title">Certificates</h2>
+        <span class="mono">10 verified credentials</span>
+      </div>
+
+      <ul class="cert-wall">
+        <li class="tile tile-link-hover cert-card">
+          <a href="https://academy.claude.com/verify/73205977afc1ecb35be4f453e96d0dcb" target="_blank" rel="noopener noreferrer" tabindex="-1" class="cert-img">
+            <img src="../public/certs/claude-code-in-action-preview.jpg" alt="Claude Academy course completion badge for Claude Code in Action" width="1000" height="700">
+          </a>
+          <h3 class="cert-name"><a href="https://academy.claude.com/verify/73205977afc1ecb35be4f453e96d0dcb" target="_blank" rel="noopener noreferrer">Claude Code in Action</a></h3>
+          <p class="cert-detail">Claude Academy (Anthropic)</p>
+          <div class="cert-bottom">
+            <span>2026.11</span>
+            <a href="https://academy.claude.com/verify/73205977afc1ecb35be4f453e96d0dcb" target="_blank" rel="noopener noreferrer">verify</a>
+          </div>
+        </li>
+
+        <li class="tile tile-link-hover cert-card">
+          <a href="https://academy.claude.com/verify/4ce2f86204ad203049617a583bbaa610" target="_blank" rel="noopener noreferrer" tabindex="-1" class="cert-img">
+            <img src="../public/certs/introduction-to-model-context-protocol-preview.jpg" alt="Claude Academy course completion badge for Introduction to Model Context Protocol" width="1000" height="700">
+          </a>
+          <h3 class="cert-name"><a href="https://academy.claude.com/verify/4ce2f86204ad203049617a583bbaa610" target="_blank" rel="noopener noreferrer">Introduction to Model Context Protocol</a></h3>
+          <p class="cert-detail">Claude Academy (Anthropic)</p>
+          <div class="cert-bottom">
+            <span>2026.11</span>
+            <a href="https://academy.claude.com/verify/4ce2f86204ad203049617a583bbaa610" target="_blank" rel="noopener noreferrer">verify</a>
+          </div>
+        </li>
+
+        <li class="tile tile-link-hover cert-card">
+          <a href="https://academy.claude.com/verify/0eb94a29031810ca89a439666dd7465b" target="_blank" rel="noopener noreferrer" tabindex="-1" class="cert-img">
+            <img src="../public/certs/claude-api-preview.jpg" alt="Claude Academy course completion badge for Building with the Claude API" width="1000" height="700">
+          </a>
+          <h3 class="cert-name"><a href="https://academy.claude.com/verify/0eb94a29031810ca89a439666dd7465b" target="_blank" rel="noopener noreferrer">Building with the Claude API</a></h3>
+          <p class="cert-detail">Claude Academy (Anthropic)</p>
+          <div class="cert-bottom">
+            <span>2026.11</span>
+            <a href="https://academy.claude.com/verify/0eb94a29031810ca89a439666dd7465b" target="_blank" rel="noopener noreferrer">verify</a>
+          </div>
+        </li>
+
+        <li class="tile tile-link-hover cert-card">
+          <a href="../public/certs/dijital-genc-deep-learning-achievement.pdf" target="_blank" rel="noopener noreferrer" tabindex="-1" class="cert-img">
+            <img src="../public/certs/dijital-genc-deep-learning-preview.jpg" alt="Dijital Genç certificate of achievement for Deep Learning for Image Processing" width="1000" height="700">
+          </a>
+          <h3 class="cert-name"><a href="../public/certs/dijital-genc-deep-learning-achievement.pdf" target="_blank" rel="noopener noreferrer">Deep Learning for Image Processing</a></h3>
+          <p class="cert-detail">Dijital Genç AI Ecosystem, Presidency of Türkiye Digital Transformation Office</p>
+          <div class="cert-bottom">
+            <span>2024.10</span>
+            <span>
+              <a href="../public/certs/dijital-genc-deep-learning-achievement.pdf" target="_blank" rel="noopener noreferrer">pdf</a> ·
+              <a href="../public/certs/dijital-genc-deep-learning-participation.pdf" target="_blank" rel="noopener noreferrer">part.</a>
+            </span>
+          </div>
+        </li>
+
+        <li class="tile tile-link-hover cert-card">
+          <a href="../public/certs/dijital-genc-machine-learning-achievement.pdf" target="_blank" rel="noopener noreferrer" tabindex="-1" class="cert-img">
+            <img src="../public/certs/dijital-genc-machine-learning-preview.jpg" alt="Dijital Genç certificate of achievement for Machine Learning" width="1000" height="700">
+          </a>
+          <h3 class="cert-name"><a href="../public/certs/dijital-genc-machine-learning-achievement.pdf" target="_blank" rel="noopener noreferrer">Machine Learning</a></h3>
+          <p class="cert-detail">Dijital Genç AI Ecosystem, Presidency of Türkiye Digital Transformation Office</p>
+          <div class="cert-bottom">
+            <span>2024.10</span>
+            <span>
+              <a href="../public/certs/dijital-genc-machine-learning-achievement.pdf" target="_blank" rel="noopener noreferrer">pdf</a> ·
+              <a href="../public/certs/dijital-genc-machine-learning-participation.pdf" target="_blank" rel="noopener noreferrer">part.</a>
+            </span>
+          </div>
+        </li>
+
+        <li class="tile tile-link-hover cert-card">
+          <a href="https://drdogrulama.sanayi.gov.tr/tr/verify/32735234861993/" target="_blank" rel="noopener noreferrer" tabindex="-1" class="cert-img">
+            <img src="../public/certs/siber-vatan-preview.jpg" alt="Türkiye Siber Vatan Program 2026 certificate of participation" width="1000" height="700">
+          </a>
+          <h3 class="cert-name"><a href="https://drdogrulama.sanayi.gov.tr/tr/verify/32735234861993/" target="_blank" rel="noopener noreferrer">Türkiye Siber Vatan Program 2026</a></h3>
+          <p class="cert-detail">Certificate of participation</p>
+          <div class="cert-bottom">
+            <span>2026.03</span>
+            <a href="https://drdogrulama.sanayi.gov.tr/tr/verify/32735234861993/" target="_blank" rel="noopener noreferrer">verify</a>
+          </div>
+        </li>
+
+        <li class="tile tile-link-hover cert-card">
+          <a href="https://hackviser.com/verify?id=HV-CWSE-ZNKC7QAY" target="_blank" rel="noopener noreferrer" tabindex="-1" class="cert-img">
+            <img src="../public/certs/cwse-preview.jpg" alt="Hackviser CWSE certificate" width="1000" height="700">
+          </a>
+          <h3 class="cert-name"><a href="https://hackviser.com/verify?id=HV-CWSE-ZNKC7QAY" target="_blank" rel="noopener noreferrer">CWSE, Certified Web Security Expert</a></h3>
+          <p class="cert-detail">Hackviser · HV-CWSE-ZNKC7QAY</p>
+          <div class="cert-bottom">
+            <span>2026.02</span>
+            <a href="https://hackviser.com/verify?id=HV-CWSE-ZNKC7QAY" target="_blank" rel="noopener noreferrer">verify</a>
+          </div>
+        </li>
+
+        <li class="tile tile-link-hover cert-card">
+          <a href="https://hackviser.com/verify?id=HV-CAPT-2U0W5XSE" target="_blank" rel="noopener noreferrer" tabindex="-1" class="cert-img">
+            <img src="../public/certs/capt-preview.jpg" alt="Hackviser CAPT certificate" width="1000" height="700">
+          </a>
+          <h3 class="cert-name"><a href="https://hackviser.com/verify?id=HV-CAPT-2U0W5XSE" target="_blank" rel="noopener noreferrer">CAPT, Certified Associate Penetration Tester</a></h3>
+          <p class="cert-detail">Hackviser · HV-CAPT-2U0W5XSE</p>
+          <div class="cert-bottom">
+            <span>2025.10</span>
+            <a href="https://hackviser.com/verify?id=HV-CAPT-2U0W5XSE" target="_blank" rel="noopener noreferrer">verify</a>
+          </div>
+        </li>
+
+        <li class="tile tile-link-hover cert-card">
+          <a href="https://www.credly.com/badges/282ce09e-2a2f-4b44-9e28-52516f78225d" target="_blank" rel="noopener noreferrer" tabindex="-1" class="cert-img">
+            <img src="../public/certs/cisco-networking-preview.jpg" alt="Cisco Networking Academy Networking Basics certificate" width="1000" height="700">
+          </a>
+          <h3 class="cert-name"><a href="https://www.credly.com/badges/282ce09e-2a2f-4b44-9e28-52516f78225d" target="_blank" rel="noopener noreferrer">Networking Basics</a></h3>
+          <p class="cert-detail">Cisco Networking Academy · certificate of completion</p>
+          <div class="cert-bottom">
+            <span>2025.08</span>
+            <a href="https://www.credly.com/badges/282ce09e-2a2f-4b44-9e28-52516f78225d" target="_blank" rel="noopener noreferrer">verify</a>
+          </div>
+        </li>
+
+        <li class="tile tile-link-hover cert-card">
+          <a href="https://drdogrulama.sanayi.gov.tr/tr/verify/88821725841029/" target="_blank" rel="noopener noreferrer" tabindex="-1" class="cert-img">
+            <img src="../public/certs/teknofest-preview.jpg" alt="TEKNOFEST 2024 Robolig finalist certificate" width="1000" height="700">
+          </a>
+          <h3 class="cert-name"><a href="https://drdogrulama.sanayi.gov.tr/tr/verify/88821725841029/" target="_blank" rel="noopener noreferrer">TEKNOFEST 2024 Robolig, Finalist</a></h3>
+          <p class="cert-detail">University level · Team AllSpark · interface design</p>
+          <div class="cert-bottom">
+            <span>2024.10</span>
+            <a href="https://drdogrulama.sanayi.gov.tr/tr/verify/88821725841029/" target="_blank" rel="noopener noreferrer">verify</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CONTACT DARK ANCHOR -->
+    <section id="contact" class="tile-dark contact-bento">
+      <div>
+        <h2 class="contact-title">Contact</h2>
+        <a href="mailto:talhacaglarr@proton.me" class="contact-email">talhacaglarr@proton.me</a>
+      </div>
+      <div>
+        <p style="margin: 0; font-size: 0.9375rem; color: var(--body-inv);">
+          Based in Bursa, Türkiye. I expect to graduate in June 2027, and I'm open to AI engineering internships and
+          junior roles.
+        </p>
+        <div class="contact-pills">
+          <a href="../public/resume/Talha-Caglar-CV-EN.pdf" download class="contact-pill">CV in English</a>
+          <a href="../public/resume/Talha-Caglar-CV.pdf" download hreflang="tr" class="contact-pill">CV in Turkish</a>
+          <a href="https://github.com/talhacaglar" target="_blank" rel="noopener noreferrer" class="contact-pill">GitHub</a>
+          <a href="https://www.linkedin.com/in/talhacaglarr/" target="_blank" rel="noopener noreferrer" class="contact-pill">LinkedIn</a>
+          <a href="https://t.me/Cgllar" target="_blank" rel="noopener noreferrer" class="contact-pill">Telegram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Talha Çağlar · Bursa, Türkiye</span>
+    <span><a href="index.html">Design Lab</a> · V4 Modular Bento</span>
+  </footer>
+</body>
+</html>

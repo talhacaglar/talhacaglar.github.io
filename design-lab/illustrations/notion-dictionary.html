@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600, initial-scale=1">
+  <title>Notion Dictionary Automation — Illustration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&subset=latin-ext&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Left Terminal Surface */
+      --term-bar: #0f1218;
+      --term-bg: #141820;
+      --term-card: #1b212c;
+      --term-border: #2a3242;
+      --term-ink: #eef2f7;
+      --term-body: #cbd4e1;
+      --term-muted: #8895aa;
+      --term-faint: #647084;
+
+      /* Syntax & Pipeline Accents */
+      --cobalt: #4b87f5;
+      --cobalt-soft: rgba(75, 135, 245, 0.14);
+      --cobalt-border: rgba(75, 135, 245, 0.40);
+      --emerald: #2ea879;
+      --emerald-bright: #5ad0a1;
+      --emerald-soft: rgba(46, 168, 121, 0.15);
+      --emerald-border: rgba(90, 208, 161, 0.38);
+      --amber: #e2ad54;
+
+      /* Right Paper Database Surface */
+      --paper-bg: #ffffff;
+      --paper-bar: #f7f7f5;
+      --paper-well: #f2f2ee;
+      --paper-row-new: #edf8f3;
+      --paper-border: #e3e3de;
+      --paper-border-strong: #d2d2cb;
+      --paper-ink: #1e201d;
+      --paper-body: #373a35;
+      --paper-muted: #6c6f68;
+      --paper-green-ink: #166849;
+      --paper-green-border: #b4dfc9;
+
+      --font-mono: "Fira Code", "DejaVu Sans Mono", ui-monospace, monospace;
+      --font-sans: "Inter", "DejaVu Sans", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1600px;
+      height: 900px;
+      overflow: hidden;
+      background: var(--term-bg);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .layout {
+      width: 1600px;
+      height: 900px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── Top Pipeline Header Spanning Split Seam ── */
+    .pipeline-bar {
+      height: 58px;
+      display: grid;
+      grid-template-columns: 730px 870px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .bar-left {
+      background: var(--term-bar);
+      border-bottom: 1px solid var(--term-border);
+      border-right: 1px solid #262d3b;
+      padding: 0 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .repo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .win-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .win-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #2c3342;
+      border: 1px solid #3c4558;
+    }
+
+    .repo-name {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--term-ink);
+    }
+
+    .env-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--term-card);
+      border: 1px solid var(--term-border);
+      color: var(--term-muted);
+    }
+
+    .env-badge strong {
+      color: var(--term-ink);
+      font-weight: 500;
+    }
+
+    .bar-right {
+      background: var(--paper-bar);
+      border-bottom: 1px solid var(--paper-border);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--paper-muted);
+    }
+
+    .breadcrumb strong {
+      color: var(--paper-ink);
+      font-weight: 600;
+    }
+
+    .sync-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--paper-row-new);
+      border: 1px solid var(--paper-green-border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--paper-green-ink);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    /* ── Main Split Content ── */
+    .split {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 730px 870px;
+      position: relative;
+    }
+
+    /* ── Left Half: Python Terminal Workflow ── */
+    .term-pane {
+      background: var(--term-bg);
+      border-right: 1px solid #262d3b;
+      padding: 26px 46px 22px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      min-height: 0;
+    }
+
+    .term-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Flow Step Indicator Strip */
+    .flow-steps {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--term-bar);
+      border: 1px solid var(--term-border);
+      font-size: 12.5px;
+      color: var(--term-muted);
+    }
+
+    .step-chip {
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--term-card);
+      border: 1px solid var(--term-border);
+      color: var(--term-ink);
+      font-weight: 600;
+    }
+
+    .step-chip.is-gemini {
+      background: var(--cobalt-soft);
+      border-color: var(--cobalt-border);
+      color: #8cb8ff;
+    }
+
+    .step-chip.is-hook {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald-bright);
+    }
+
+    .step-arrow {
+      color: var(--term-faint);
+      font-weight: 700;
+    }
+
+    /* Command Header */
+    .cmd-line {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--term-ink);
+    }
+
+    .cmd-venv {
+      color: var(--emerald-bright);
+    }
+
+    .cmd-prompt {
+      color: var(--cobalt);
+      font-weight: 700;
+    }
+
+    .cmd-note {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--term-muted);
+    }
+
+    /* Previous Completed Word (Compact) */
+    .prev-entry {
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #181d27;
+      border: 1px solid var(--term-border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13.5px;
+    }
+
+    .prev-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--term-ink);
+    }
+
+    .prev-status {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--emerald-bright);
+    }
+
+    .prev-sub {
+      color: var(--term-muted);
+      font-size: 13px;
+    }
+
+    /* Active Word Trace */
+    .active-trace {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 8px;
+      background: var(--term-card);
+      border: 1px solid var(--cobalt-border);
+      font-size: 16.5px;
+      color: var(--term-ink);
+    }
+
+    .input-label {
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .input-word {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Gemini JSON Response Block */
+    .json-box {
+      border-radius: 9px;
+      background: #10141c;
+      border: 1px solid var(--term-border);
+      overflow: hidden;
+    }
+
+    .json-head {
+      padding: 9px 16px;
+      background: #171c26;
+      border-bottom: 1px solid var(--term-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+
+    .json-head-label {
+      color: #8cb8ff;
+      font-weight: 600;
+    }
+
+    .json-head-meta {
+      color: var(--term-muted);
+    }
+
+    .json-pre {
+      margin: 0;
+      padding: 18px 20px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--term-body);
+      white-space: pre-wrap;
+    }
+
+    .j-brace {
+      color: var(--term-muted);
+    }
+
+    .j-key {
+      color: #8cb8ff;
+      font-weight: 600;
+    }
+
+    .j-str {
+      color: #a9e4c5;
+    }
+
+    /* Webhook Dispatch Card */
+    .webhook-box {
+      padding: 14px 16px;
+      border-radius: 9px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .webhook-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--emerald-bright);
+    }
+
+    .status-200 {
+      padding: 2px 9px;
+      border-radius: 5px;
+      background: #142b23;
+      border: 1px solid var(--emerald-border);
+      font-size: 12.5px;
+      color: #7ee3b8;
+    }
+
+    .webhook-detail {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--term-ink);
+    }
+
+    .webhook-detail span {
+      color: var(--term-muted);
+    }
+
+    /* Waiting Next Prompt */
+    .next-prompt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15.5px;
+      color: var(--term-muted);
+      padding-left: 4px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 9px;
+      height: 18px;
+      background: var(--amber);
+      vertical-align: -3px;
+    }
+
+    /* Terminal Footer */
+    .term-foot {
+      padding-top: 14px;
+      border-top: 1px solid var(--term-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--term-muted);
+    }
+
+    .term-foot code {
+      color: var(--term-ink);
+      background: var(--term-card);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--term-border);
+    }
+
+    /* ── Center Seam Handoff Arrow Badge ── */
+    .seam-bridge {
+      position: absolute;
+      left: 730px;
+      top: 572px;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #166849;
+      color: #ffffff;
+      border: 3px solid #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 6px rgba(15, 18, 24, 0.2);
+    }
+
+    /* ── Right Half: Generic Notion-like Database View ── */
+    .notion-pane {
+      background: var(--paper-bg);
+      padding: 28px 34px 22px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .notion-top {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 0;
+      flex: 1;
+    }
+
+    .db-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .db-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--paper-muted);
+    }
+
+    .db-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .db-title {
+      margin: 0;
+      font-size: 31px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--paper-ink);
+    }
+
+    .db-count {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--paper-muted);
+    }
+
+    .db-desc {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--paper-muted);
+    }
+
+    /* Database View Tabs */
+    .db-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--paper-border);
+      padding-bottom: 10px;
+    }
+
+    .db-tabs {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .db-tab {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--paper-ink);
+      padding-bottom: 10px;
+      margin-bottom: -11px;
+      border-bottom: 2px solid var(--paper-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .db-fields-pill {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--paper-muted);
+    }
+
+    .db-fields-pill strong {
+      color: var(--paper-ink);
+      font-weight: 600;
+    }
+
+    /* Database Table */
+    .db-table-wrap {
+      border: 1px solid var(--paper-border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--paper-bg);
+    }
+
+    .db-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .db-table th {
+      background: var(--paper-bar);
+      border-bottom: 1px solid var(--paper-border);
+      border-right: 1px solid var(--paper-border);
+      padding: 12px 15px;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--paper-muted);
+    }
+
+    .db-table th:last-child {
+      border-right: 0;
+    }
+
+    .col-kelime { width: 22%; }
+    .col-anlam  { width: 34%; }
+    .col-cumle  { width: 44%; }
+
+    .th-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .db-table td {
+      padding: 15px 15px;
+      border-bottom: 1px solid var(--paper-border);
+      border-right: 1px solid var(--paper-border);
+      font-size: 15px;
+      line-height: 1.46;
+      color: var(--paper-body);
+      vertical-align: top;
+    }
+
+    .db-table td:last-child {
+      border-right: 0;
+    }
+
+    .db-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .db-table tr.is-new td {
+      background: var(--paper-row-new);
+      color: var(--paper-ink);
+    }
+
+    .db-table tr.is-new td:first-child {
+      box-shadow: inset 4px 0 0 var(--emerald);
+    }
+
+    .word-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .word-main {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--paper-ink);
+    }
+
+    .new-pill {
+      align-self: flex-start;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #166849;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* External Integration Boundary Note */
+    .boundary-note {
+      padding: 14px 18px;
+      border-radius: 9px;
+      background: var(--paper-bar);
+      border: 1px solid var(--paper-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .boundary-copy {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--paper-body);
+    }
+
+    .boundary-copy strong {
+      color: var(--paper-ink);
+    }
+
+    .boundary-copy code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #ffffff;
+      border: 1px solid var(--paper-border-strong);
+      color: var(--paper-ink);
+    }
+
+    .boundary-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid var(--paper-border-strong);
+      color: var(--paper-ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- Unified Top Bar Across the Split -->
+    <header class="pipeline-bar">
+      <div class="bar-left">
+        <div class="repo-lockup">
+          <div class="win-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="repo-name">python main.py — notion-dictionary-automation</span>
+        </div>
+        <span class="env-badge">.env: <strong>API_KEY</strong> · <strong>WEBHOOK_URL</strong></span>
+      </div>
+      <div class="bar-right">
+        <div class="breadcrumb">
+          <span>Workspace</span>
+          <span>/</span>
+          <span>Notion Database</span>
+          <span>/</span>
+          <strong>Vocabulary</strong>
+        </div>
+        <div class="sync-tag">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span>ActivePieces Webhook Synced</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split Screen -->
+    <main class="split">
+      <!-- Left: Python Terminal Workflow -->
+      <section class="term-pane" aria-label="Python terminal workflow">
+        <div class="term-flow">
+          <!-- Pipeline Stages -->
+          <div class="flow-steps">
+            <span class="step-chip">Word</span>
+            <span class="step-arrow">-&gt;</span>
+            <span class="step-chip is-gemini">Gemini JSON</span>
+            <span class="step-arrow">-&gt;</span>
+            <span class="step-chip is-hook">ActivePieces Webhook</span>
+            <span class="step-arrow">-&gt;</span>
+            <span class="step-chip">Notion</span>
+          </div>
+
+          <!-- Launch Command -->
+          <div class="cmd-line">
+            <span class="cmd-venv">(.venv)</span> <span class="cmd-prompt">$</span> python main.py
+            <div class="cmd-note">Interactive dictionary workflow · enter a word or type q / exit / çık to stop</div>
+          </div>
+
+          <!-- Completed Previous Word -->
+          <div class="prev-entry">
+            <div class="prev-top">
+              <span>Word &gt; <strong>ephemeral</strong></span>
+              <span class="prev-status">POST 200 OK · forwarded</span>
+            </div>
+            <div class="prev-sub">kelime: "ephemeral" · anlam: "Kısa ömürlü, geçici."</div>
+          </div>
+
+          <!-- Active Word Run -->
+          <div class="active-trace">
+            <div class="input-row">
+              <span class="input-label">Word &gt;</span>
+              <span class="input-word">ubiquitous</span>
+            </div>
+
+            <!-- Gemini JSON Output -->
+            <div class="json-box">
+              <div class="json-head">
+                <span class="json-head-label">Gemini JSON response</span>
+                <span class="json-head-meta">fields: kelime, anlam, cumle</span>
+              </div>
+              <pre class="json-pre"><span class="j-brace">{</span>
+  <span class="j-key">"kelime"</span>: <span class="j-str">"ubiquitous"</span>,
+  <span class="j-key">"anlam"</span>:  <span class="j-str">"Her yerde bulunan, çok yaygın."</span>,
+  <span class="j-key">"cumle"</span>:  <span class="j-str">"Automated scripts are ubiquitous in daily work."</span>
+<span class="j-brace">}</span></pre>
+            </div>
+
+            <!-- Webhook Send Result -->
+            <div class="webhook-box">
+              <div class="webhook-top">
+                <span>POST $WEBHOOK_URL (ActivePieces flow)</span>
+                <span class="status-200">200 OK</span>
+              </div>
+              <div class="webhook-detail">
+                Sent payload keys: <strong>kelime</strong>, <strong>anlam</strong>, <strong>cumle</strong>
+                <span>· external Notion flow triggered</span>
+              </div>
+            </div>
+
+            <!-- Next Prompt Ready -->
+            <div class="next-prompt">
+              <span class="input-label">Word &gt;</span>
+              <span class="cursor" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="term-foot">
+          <span>Quit: <code>q</code> <code>exit</code> <code>çık</code></span>
+          <span>No direct Notion API calls in script</span>
+        </footer>
+      </section>
+
+      <!-- Bridge Indicator Over Center Seam -->
+      <div class="seam-bridge" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </div>
+
+      <!-- Right: Resulting Notion-like Database View (Text-Only Label, No Logo) -->
+      <section class="notion-pane" aria-label="Notion database view">
+        <div class="notion-top">
+          <div class="db-header">
+            <span class="db-kicker">NOTION DATABASE · TABLE VIEW</span>
+            <div class="db-title-row">
+              <h1 class="db-title">Vocabulary Dictionary</h1>
+              <span class="db-count">6 records</span>
+            </div>
+            <p class="db-desc">
+              Rows created by the external ActivePieces automation receiving webhook fields from the terminal script.
+            </p>
+          </div>
+
+          <div class="db-toolbar">
+            <div class="db-tabs">
+              <span class="db-tab">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M3 10h18M9 4v16" />
+                </svg>
+                All Words
+              </span>
+            </div>
+            <span class="db-fields-pill">Columns: <strong>kelime</strong> · <strong>anlam</strong> · <strong>cumle</strong></span>
+          </div>
+
+          <div class="db-table-wrap">
+            <table class="db-table" aria-label="Vocabulary database rows">
+              <thead>
+                <tr>
+                  <th class="col-kelime">
+                    <span class="th-inner">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 7V4h16v3M9 20h6M12 4v16" />
+                      </svg>
+                      kelime
+                    </span>
+                  </th>
+                  <th class="col-anlam">
+                    <span class="th-inner">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 6h16M4 12h16M4 18h10" />
+                      </svg>
+                      anlam
+                    </span>
+                  </th>
+                  <th class="col-cumle">
+                    <span class="th-inner">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 6h16M4 12h16M4 18h10" />
+                      </svg>
+                      cumle
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-new">
+                  <td>
+                    <div class="word-cell">
+                      <span class="word-main">ubiquitous</span>
+                      <span class="new-pill">JUST ADDED</span>
+                    </div>
+                  </td>
+                  <td>Her yerde bulunan, çok yaygın.</td>
+                  <td>Automated scripts are ubiquitous in daily work.</td>
+                </tr>
+                <tr>
+                  <td><span class="word-main">ephemeral</span></td>
+                  <td>Kısa ömürlü, geçici.</td>
+                  <td>Temporary build caches are ephemeral by design.</td>
+                </tr>
+                <tr>
+                  <td><span class="word-main">pragmatic</span></td>
+                  <td>Pratik çözümlere odaklanan, faydacı.</td>
+                  <td>The team chose a pragmatic setup over a complex pipeline.</td>
+                </tr>
+                <tr>
+                  <td><span class="word-main">coherent</span></td>
+                  <td>Tutarlı, kendi içinde bütünlüklü.</td>
+                  <td>Clear notes keep the study plan coherent across weeks.</td>
+                </tr>
+                <tr>
+                  <td><span class="word-main">resilient</span></td>
+                  <td>Zorluklara dayanıklı, çabuk toparlanan.</td>
+                  <td>A resilient service recovers cleanly after a network drop.</td>
+                </tr>
+                <tr>
+                  <td><span class="word-main">concise</span></td>
+                  <td>Özlü, gereksiz sözden arınmış.</td>
+                  <td>Write concise commit messages that explain intent.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="boundary-note" aria-label="Integration boundary">
+          <p class="boundary-copy">
+            <strong>External integration boundary:</strong> <code>main.py</code> starts from terminal input and sends
+            <code>kelime</code>, <code>anlam</code>, and <code>cumle</code> to <code>WEBHOOK_URL</code>. ActivePieces handles writing to this Notion database.
+          </p>
+          <span class="boundary-badge">ActivePieces -&gt; Notion</span>
+        </aside>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

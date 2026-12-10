@@ -2,52 +2,49 @@ import Image from "next/image";
 import { external } from "@/components/Section";
 import type { Certification } from "@/data/certifications";
 
-/** The certificate image on top, name and issuer below, like the project grid. */
+/** 5-column V4 rounded certificate card wall. */
 export function CertificateGrid({ certifications }: { certifications: Certification[] }) {
   return (
-    <ul className="grid grid-cols-1 gap-x-6 gap-y-9 py-4 sm:grid-cols-2">
+    <ul className="cert-wall">
       {certifications.map((cert) => {
         const href = cert.url ?? cert.files?.[0]?.href;
         return (
-          <li key={cert.id} className="group min-w-0">
-            <a
-              href={href}
-              {...external}
-              tabIndex={-1}
-              className="relative block aspect-[10/7] overflow-hidden rounded-[10px] border border-line bg-card transition-colors duration-200 group-hover:border-accent"
-            >
+          <li key={cert.id} className="tile tile-link-hover cert-card">
+            <a href={href} {...external} tabIndex={-1} className="cert-img">
               <Image
                 src={cert.image.src}
                 alt={cert.image.alt}
                 width={1000}
                 height={700}
-                sizes="(min-width: 1024px) 26rem, (min-width: 640px) 45vw, 90vw"
-                className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                sizes="(min-width: 1101px) 18vw, (min-width: 601px) 30vw, 46vw"
+                className="h-full w-full object-cover"
               />
             </a>
-            <div className="mt-3 flex items-baseline gap-x-3">
-              <h3 className="type-item min-w-0 transition-colors duration-150 group-hover:text-accent">
-                <a href={href} {...external}>
-                  {cert.name}
-                </a>
-              </h3>
-              <p className="type-meta ml-auto flex shrink-0 gap-x-3">
+            <h3 className="cert-name">
+              <a href={href} {...external}>
+                {cert.name}
+              </a>
+            </h3>
+            <p className="cert-detail">{cert.detail}</p>
+            <div className="cert-bottom">
+              <span>{cert.date}</span>
+              <span className="flex flex-wrap justify-end gap-x-1.5">
                 {cert.url ? (
-                  <a href={cert.url} {...external} className="link-quiet">
+                  <a href={cert.url} {...external}>
                     verify
                   </a>
                 ) : (
-                  cert.files?.map((file) => (
-                    <a key={file.href} href={file.href} {...external} className="link-quiet">
-                      {file.label}
-                    </a>
+                  cert.files?.map((file, index) => (
+                    <span key={file.href}>
+                      {index > 0 && <span aria-hidden="true"> · </span>}
+                      <a href={file.href} {...external}>
+                        {file.label}
+                      </a>
+                    </span>
                   ))
                 )}
-              </p>
+              </span>
             </div>
-            <p className="type-small mt-1.5 text-muted">
-              {cert.detail} <span className="type-meta ml-1">{cert.date}</span>
-            </p>
           </li>
         );
       })}
