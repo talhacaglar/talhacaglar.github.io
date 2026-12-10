@@ -271,6 +271,11 @@
     gap: 1.75rem;
   }
 
+  /* Sits midway in the space above the buttons when the side column is taller. */
+  .hero-intro {
+    margin-block: auto;
+  }
+
   .hero-name {
     margin: 0;
     font-family: var(--font-display);
