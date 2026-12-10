@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600, initial-scale=1">
+  <title>PrintHub — Illustration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&subset=latin-ext&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-titlebar: #0f1722;
+      --bg-rail: #16202e;
+      --bg-rail-active: #223247;
+      --bg-canvas: #f2f5f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f7f9fb;
+      --border: #dce3ec;
+      --border-strong: #c7d1de;
+      --rail-border: #253449;
+
+      --ink: #131c27;
+      --body: #324052;
+      --muted: #5d6b7d;
+      --faint: #7c8a9b;
+      --rail-ink: #eef3f8;
+      --rail-muted: #9aa9bc;
+
+      --cobalt: #1d5ca3;
+      --cobalt-soft: #e8f1fb;
+      --cobalt-border: #b8d3f2;
+      --teal: #157a67;
+      --teal-soft: #e6f5f1;
+      --teal-border: #b2dfd4;
+      --amber: #ad6c12;
+      --amber-soft: #fcf3e3;
+      --amber-border: #ebd1a0;
+      --crimson: #b53434;
+      --crimson-soft: #fceaea;
+      --crimson-border: #ecbaba;
+
+      /* CMYK Consumable Swatches */
+      --toner-k: #1f2937;
+      --toner-c: #0284c7;
+      --toner-m: #c0266e;
+      --toner-y: #ca8a04;
+
+      --font-sans: "IBM Plex Sans", "DejaVu Sans", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1600px;
+      height: 900px;
+      overflow: hidden;
+      background: var(--bg-canvas);
+      color: var(--body);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .desktop-app {
+      width: 1600px;
+      height: 900px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── Electron Window Chrome ── */
+    .titlebar {
+      height: 40px;
+      padding: 0 18px;
+      background: var(--bg-titlebar);
+      border-bottom: 1px solid #223044;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      color: var(--rail-ink);
+    }
+
+    .tb-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tb-appname {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .tb-sep {
+      color: #465870;
+    }
+
+    .tb-stack {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--rail-muted);
+    }
+
+    .tb-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .tb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 10px;
+      border-radius: 5px;
+      background: #1a2738;
+      border: 1px solid #2b3d54;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #d6e2ef;
+    }
+
+    .dot-ok {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #36b599;
+      flex-shrink: 0;
+    }
+
+    .win-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 8px;
+      border-left: 1px solid #253449;
+      color: var(--rail-muted);
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    /* ── Main Shell: Sidebar + Workspace ── */
+    .shell {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 242px 1358px;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-rail);
+      border-right: 1px solid var(--rail-border);
+      padding: 20px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--rail-ink);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 8px 18px;
+      border-bottom: 1px solid var(--rail-border);
+      margin-bottom: 14px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: var(--cobalt);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: var(--rail-muted);
+    }
+
+    .nav-group-label {
+      margin: 12px 10px 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #708299;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #c2cfde;
+    }
+
+    .nav-item.is-active {
+      background: var(--bg-rail-active);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: inset 3px 0 0 #4d90df;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-icon {
+      width: 16px;
+      height: 16px;
+      color: #8ba0b8;
+      flex-shrink: 0;
+    }
+
+    .nav-item.is-active .nav-icon {
+      color: #7ab3f2;
+    }
+
+    .nav-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #d6e2ef;
+    }
+
+    .nav-badge.is-warn {
+      background: rgba(181, 52, 52, 0.25);
+      color: #f4a4a4;
+    }
+
+    .rail-foot {
+      padding: 12px 11px;
+      border-radius: 8px;
+      background: #121a26;
+      border: 1px solid var(--rail-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--rail-muted);
+    }
+
+    .rail-foot-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rail-foot-row strong {
+      color: #e2ebf4;
+      font-weight: 500;
+    }
+
+    /* ── Main Workspace ── */
+    .workspace {
+      padding: 20px 26px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+      background: var(--bg-canvas);
+    }
+
+    /* Page Header */
+    .page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .page-sub {
+      margin: 3px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      background: var(--cobalt);
+      border: 1px solid #164b87;
+      color: #ffffff;
+    }
+
+    /* KPI Strip */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .kpi-tag.is-ok {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+
+    .kpi-tag.is-warn {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid var(--crimson-border);
+    }
+
+    .kpi-tag.is-blue {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      border: 1px solid var(--cobalt-border);
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 27px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.12;
+    }
+
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Content 2-Column Split */
+    .content-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 822px 468px;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .panel-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Printer Table */
+    .fleet-table-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fleet-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .fleet-table th {
+      padding: 11px 14px;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      background: #fafbfd;
+      white-space: nowrap;
+    }
+
+    .fleet-table td {
+      padding: 13.5px 14px;
+      border-bottom: 1px solid #ebf0f5;
+      vertical-align: middle;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .fleet-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .printer-name {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .printer-sub {
+      margin-top: 3px;
+      font-size: 12.2px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .ip-cell {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--body);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .snmp-pill {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* CMYK / K Toner Gauge Bars */
+    .toner-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 210px;
+    }
+
+    .toner-grid-cmyk {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      width: 210px;
+    }
+
+    .toner-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toner-ch {
+      width: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .toner-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 4px;
+      background: #e6ecf2;
+      overflow: hidden;
+    }
+
+    .toner-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    .toner-pct {
+      width: 32px;
+      text-align: right;
+      font-weight: 600;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .toner-pct.is-low {
+      color: var(--crimson);
+    }
+
+    .pages-cell {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--body);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .state-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .state-pill.is-online {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+
+    .state-pill.is-warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .state-pill.is-crit {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid var(--crimson-border);
+    }
+
+    .panel-foot {
+      margin-top: auto;
+      padding: 11px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .panel-foot strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Right Column Stacked Cards */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .ad-card {
+      flex-shrink: 0;
+    }
+
+    .ad-body {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ldap-bar {
+      padding: 10px 12px;
+      border-radius: 7px;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .ldap-dn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #0e584a;
+    }
+
+    .ldap-state {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--teal);
+      white-space: nowrap;
+    }
+
+    .role-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .role-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .role-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .role-perms {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .role-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+      border: 1px solid var(--cobalt-border);
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    /* Audit Log Panel */
+    .audit-card {
+      flex: 1;
+      min-height: 0;
+    }
+
+    .audit-list {
+      list-style: none;
+      margin: 0;
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .audit-row {
+      display: grid;
+      grid-template-columns: 50px 84px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding-bottom: 9px;
+      border-bottom: 1px solid #edf1f5;
+      font-size: 13px;
+      line-height: 1.38;
+    }
+
+    .audit-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .audit-time {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .audit-actor {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cobalt);
+    }
+
+    .audit-msg {
+      color: var(--ink);
+    }
+
+    .iso-note {
+      padding: 10px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 11.8px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .iso-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="desktop-app">
+    <!-- Electron Title Bar -->
+    <header class="titlebar">
+      <div class="tb-left">
+        <span class="tb-appname">PrintHub</span>
+        <span class="tb-sep">|</span>
+        <span class="tb-stack">Electron · Express 127.0.0.1 · SQLite</span>
+      </div>
+      <div class="tb-right">
+        <span class="tb-pill"><span class="dot-ok" aria-hidden="true"></span>LDAP: Connected (Active Directory)</span>
+        <span class="tb-pill">admin · Role: Administrator</span>
+        <div class="win-controls" aria-hidden="true">
+          <span>_</span>
+          <span>[]</span>
+          <span>x</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Desktop Workspace -->
+    <div class="shell">
+      <!-- Left Navigation Rail -->
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <div>
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9V3h12v6" />
+                <rect x="3" y="9" width="18" height="9" rx="2" />
+                <path d="M7 14h10v7H7z" />
+              </svg>
+            </div>
+            <div>
+              <p class="brand-name">PrintHub</p>
+              <p class="brand-sub">Fleet &amp; AD Operations</p>
+            </div>
+          </div>
+
+          <div class="nav-group-label">Fleet &amp; Stock</div>
+          <ul class="nav-list">
+            <li class="nav-item is-active">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="12" rx="2" />
+                  <path d="M7 20h10M12 16v4" />
+                </svg>
+                Printers &amp; SNMP
+              </span>
+              <span class="nav-badge">12</span>
+            </li>
+            <li class="nav-item">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 7h16v12H4zM8 7V4h8v3" />
+                </svg>
+                Toner Inventory
+              </span>
+              <span class="nav-badge is-warn">2 low</span>
+            </li>
+            <li class="nav-item">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 20h16M7 16v-5M12 16V8M17 16v-3" />
+                </svg>
+                Costs &amp; Reports
+              </span>
+            </li>
+          </ul>
+
+          <div class="nav-group-label">Directory &amp; Audit</div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="9" cy="8" r="3" />
+                  <path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 11h5M18.5 8.5v5" />
+                </svg>
+                Active Directory / LDAP
+              </span>
+            </li>
+            <li class="nav-item">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z" />
+                </svg>
+                Roles &amp; Share ACLs
+              </span>
+            </li>
+            <li class="nav-item">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h4" />
+                </svg>
+                Audit Log &amp; ISO 27001
+              </span>
+            </li>
+            <li class="nav-item">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+                </svg>
+                Settings
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="rail-foot">
+          <div class="rail-foot-row"><span>Subnet</span><strong>10.20.4.0/24</strong></div>
+          <div class="rail-foot-row"><span>SNMP</span><strong>v3 / v2c</strong></div>
+          <div class="rail-foot-row"><span>WinRM</span><strong>Optional On</strong></div>
+        </div>
+      </aside>
+
+      <!-- Main Dashboard Content -->
+      <main class="workspace">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Network Printer &amp; Toner Operations</h1>
+            <p class="page-sub">SNMP v2c/v3 discovery, consumable readings, cost tracking, LDAP directory access and audit evidence</p>
+          </div>
+          <div class="head-actions">
+            <span class="btn btn-outline">Export ISO 27001 Report</span>
+            <span class="btn btn-primary">Run SNMP Discovery</span>
+          </div>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <section class="kpi-row" aria-label="Operational summary">
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Discovered Printers</span>
+              <span class="kpi-tag is-ok">SNMP v3/v2c</span>
+            </div>
+            <div class="kpi-val">12</div>
+            <div class="kpi-sub">12 reachable · subnet 10.20.4.0/24</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Toner Stock</span>
+              <span class="kpi-tag is-warn">2 low alerts</span>
+            </div>
+            <div class="kpi-val">19 units</div>
+            <div class="kpi-sub">Black: 11 · Cyan/Magenta/Yellow: 8</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Monthly Print Cost</span>
+              <span class="kpi-tag is-blue">Export ready</span>
+            </div>
+            <div class="kpi-val">$418.40</div>
+            <div class="kpi-sub">176,549 total pages · mono &amp; color</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Directory &amp; Audit</span>
+              <span class="kpi-tag is-ok">LDAP Bound</span>
+            </div>
+            <div class="kpi-val">3 roles</div>
+            <div class="kpi-sub">8 AD accounts · 48 audit records</div>
+          </article>
+        </section>
+
+        <!-- Primary Fleet Table + AD / Audit Column -->
+        <section class="content-grid" aria-label="Fleet monitoring and directory audit">
+          <!-- Left: Discovered Printers & Toner Gauges -->
+          <article class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">SNMP Discovered Printers &amp; Consumables</h2>
+              <span class="panel-meta">Last poll: 14:22 · SQLite local store</span>
+            </div>
+
+            <div class="fleet-table-wrap">
+              <table class="fleet-table" aria-label="Network printers">
+                <thead>
+                  <tr>
+                    <th style="width: 266px;">Printer &amp; Model</th>
+                    <th style="width: 116px;">IP / SNMP</th>
+                    <th style="width: 228px;">Toner Reading</th>
+                    <th style="text-align: right; width: 92px;">Pages</th>
+                    <th style="width: 118px;">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="printer-name">Floor 2 · Laser A4</div>
+                      <div class="printer-sub">Mono Workgroup · \\PRN\FL2-A4</div>
+                    </td>
+                    <td>
+                      <div class="ip-cell">10.20.4.14</div>
+                      <span class="snmp-pill">SNMP v3</span>
+                    </td>
+                    <td>
+                      <div class="toner-stack">
+                        <div class="toner-row">
+                          <span class="toner-ch">K</span>
+                          <div class="toner-track"><div class="toner-fill" style="width: 14%; background: var(--crimson);"></div></div>
+                          <span class="toner-pct is-low">14%</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="pages-cell">48,210</td>
+                    <td><span class="state-pill is-crit">Replace K</span></td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="printer-name">Finance · Color Laser A3</div>
+                      <div class="printer-sub">Color Office · \\PRN\FIN-A3</div>
+                    </td>
+                    <td>
+                      <div class="ip-cell">10.20.4.22</div>
+                      <span class="snmp-pill">SNMP v3</span>
+                    </td>
+                    <td>
+                      <div class="toner-grid-cmyk">
+                        <div class="toner-row">
+                          <span class="toner-ch">K</span>
+                          <div class="toner-track"><div class="toner-fill" style="width: 76%; background: var(--toner-k);"></div></div>
+                          <span class="toner-pct">76%</span>
+                        </div>
+                        <div class="toner-row">
+                          <span class="toner-ch">C</span>
+                          <div class="toner-track"><div class="toner-fill" style="width: 62%; background: var(--toner-c);"></div></div>
+                          <span class="toner-pct">62%</span>
+                        </div>
+                        <div class="toner-row">
+                          <span class="toner-ch">M</span>
+                          <div class="toner-track"><div class="toner-fill" style="width: 18%; background: var(--toner-m);"></div></div>
+                          <span class="toner-pct is-low">18%</span>
+                        </div>
+                        <div class="toner-row">
+                          <span class="toner-ch">Y</span>
+                          <div class="toner-track"><div class="toner-fill" style="width: 54%; background: var(--toner-y);"></div></div>
+                          <span class="toner-pct">54%</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="pages-cell">31,904</td>
+                    <td><span class="state-pill is-warn">M Low</span></td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="printer-name">Lobby · Mono Duplex A4</div>
+                      <div class="printer-sub">Duplex Laser · \\PRN\LOB-A4</div>
+                    </td>
+                    <td>
+                      <div class="ip-cell">10.20.4.31</div>
+                      <span class="snmp-pill">SNMP v2c</span>
+                    </td>
+                    <td>
+                      <div class="toner-stack">
+                        <div class="toner-row">
+                          <span class="toner-ch">K</span>
+                          <div class="toner-track"><div class="toner-fill" style="width: 84%; background: var(--toner-k);"></div></div>
+                          <span class="toner-pct">84%</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="pages-cell">19,440</td>
+                    <td><span class="state-pill is-online">Online</span></td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="printer-name">Engineering · Workgroup A3</div>
+                      <div class="printer-sub">A4/A3 Mono · \\PRN\ENG-WG</div>
+                    </td>
+                    <td>
+                      <div class="ip-cell">10.20.4.45</div>
+                      <span class="snmp-pill">SNMP v3</span>
+                    </td>
+                    <td>
+                      <div class="toner-stack">
+                        <div class="toner-row">
+                          <span class="toner-ch">K</span>
+                          <div class="toner-track"><div class="toner-fill" style="width: 61%; background: var(--toner-k);"></div></div>
+                          <span class="toner-pct">61%</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="pages-cell">64,120</td>
+                    <td><span class="state-pill is-online">Online</span></td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="printer-name">Warehouse · Compact A4</div>
+                      <div class="printer-sub">Shipping Desk · \\PRN\WH-A4</div>
+                    </td>
+                    <td>
+                      <div class="ip-cell">10.20.4.58</div>
+                      <span class="snmp-pill">SNMP v2c</span>
+                    </td>
+                    <td>
+                      <div class="toner-stack">
+                        <div class="toner-row">
+                          <span class="toner-ch">K</span>
+                          <div class="toner-track"><div class="toner-fill" style="width: 49%; background: var(--toner-k);"></div></div>
+                          <span class="toner-pct">49%</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="pages-cell">12,875</td>
+                    <td><span class="state-pill is-online">Online</span></td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="printer-name">Operations · Color Duplex A4</div>
+                      <div class="printer-sub">Color Shared · \\PRN\OPS-A4</div>
+                    </td>
+                    <td>
+                      <div class="ip-cell">10.20.4.63</div>
+                      <span class="snmp-pill">SNMP v3</span>
+                    </td>
+                    <td>
+                      <div class="toner-grid-cmyk">
+                        <div class="toner-row">
+                          <span class="toner-ch">K</span>
+                          <div class="toner-track"><div class="toner-fill" style="width: 88%; background: var(--toner-k);"></div></div>
+                          <span class="toner-pct">88%</span>
+                        </div>
+                        <div class="toner-row">
+                          <span class="toner-ch">C</span>
+                          <div class="toner-track"><div class="toner-fill" style="width: 74%; background: var(--toner-c);"></div></div>
+                          <span class="toner-pct">74%</span>
+                        </div>
+                        <div class="toner-row">
+                          <span class="toner-ch">M</span>
+                          <div class="toner-track"><div class="toner-fill" style="width: 81%; background: var(--toner-m);"></div></div>
+                          <span class="toner-pct">81%</span>
+                        </div>
+                        <div class="toner-row">
+                          <span class="toner-ch">Y</span>
+                          <div class="toner-track"><div class="toner-fill" style="width: 67%; background: var(--toner-y);"></div></div>
+                          <span class="toner-pct">67%</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="pages-cell">22,315</td>
+                    <td><span class="state-pill is-online">Online</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel-foot">
+              <span>Showing <strong>6 of 12</strong> devices · Toner cost calculation active</span>
+              <span>WinRM shares: <strong>6 verified</strong></span>
+            </div>
+          </article>
+
+          <!-- Right Column: AD/LDAP Roles + Audit Log -->
+          <div class="right-col">
+            <!-- Active Directory & Role Permissions -->
+            <article class="panel ad-card">
+              <div class="panel-head">
+                <h2 class="panel-title">Active Directory / LDAP &amp; Roles</h2>
+                <span class="panel-meta">Role-based access</span>
+              </div>
+              <div class="ad-body">
+                <div class="ldap-bar">
+                  <span class="ldap-dn">OU=Printers,DC=corp,DC=local</span>
+                  <span class="ldap-state">LDAP OK · Shares Synced</span>
+                </div>
+                <div class="role-list">
+                  <div class="role-row">
+                    <div>
+                      <div class="role-title">Administrator</div>
+                      <div class="role-perms">SNMP settings, LDAP bind, Windows share permissions</div>
+                    </div>
+                    <span class="role-count">2 users</span>
+                  </div>
+                  <div class="role-row">
+                    <div>
+                      <div class="role-title">IT Operator</div>
+                      <div class="role-perms">SNMP discovery, consumable readings, toner stock</div>
+                    </div>
+                    <span class="role-count">4 users</span>
+                  </div>
+                  <div class="role-row">
+                    <div>
+                      <div class="role-title">Auditor (Read-Only)</div>
+                      <div class="role-perms">Audit records, operational &amp; ISO 27001 exports</div>
+                    </div>
+                    <span class="role-count">2 users</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Audit Log & ISO/IEC 27001 Evidence -->
+            <article class="panel audit-card">
+              <div class="panel-head">
+                <h2 class="panel-title">Audit Log</h2>
+                <span class="panel-meta">ISO/IEC 27001 evidence</span>
+              </div>
+              <ul class="audit-list">
+                <li class="audit-row">
+                  <span class="audit-time">14:22</span>
+                  <span class="audit-actor">admin</span>
+                  <span class="audit-msg">SNMP v3 discovery finished for 10.20.4.0/24 (12 printers)</span>
+                </li>
+                <li class="audit-row">
+                  <span class="audit-time">13:48</span>
+                  <span class="audit-actor">it-ops</span>
+                  <span class="audit-msg">Logged toner stock issue: Floor 2 · Laser A4 (-1 K)</span>
+                </li>
+                <li class="audit-row">
+                  <span class="audit-time">12:15</span>
+                  <span class="audit-actor">admin</span>
+                  <span class="audit-msg">Verified Windows share permissions via WinRM inventory</span>
+                </li>
+                <li class="audit-row">
+                  <span class="audit-time">11:04</span>
+                  <span class="audit-actor">auditor</span>
+                  <span class="audit-msg">Exported operational cost &amp; ISO/IEC 27001 evidence pack</span>
+                </li>
+              </ul>
+              <div class="iso-note">
+                <span>Reporting support does not itself constitute ISO certification.</span>
+                <span class="iso-tag">127.0.0.1</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

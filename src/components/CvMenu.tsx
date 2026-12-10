@@ -5,15 +5,15 @@ import { ChevronDownIcon, DownloadIcon } from "@/components/ui/icons";
 import { cv } from "@/data/site";
 
 const files = [
-  { href: cv.tr, label: "Turkish CV", lang: "tr" },
   { href: cv.en, label: "English CV", lang: "en" },
+  { href: cv.tr, label: "Turkish CV", lang: "tr" },
 ];
 
 const variants = {
-  /** The header item. Opens toward the left, since it sits near the page edge. */
-  nav: { label: "CV", trigger: "nav-link gap-1", menu: "top-[calc(100%+0.5rem)] right-0" },
+  /** The header pill trigger. Opens toward the left, since it sits near the right edge. */
+  nav: { label: "CV", trigger: "topbar-link", menu: "top-[calc(100%+0.5rem)] right-0" },
   /** The hero button. */
-  button: { label: "Download CV", trigger: "btn btn-line gap-1.5", menu: "top-[calc(100%+0.5rem)] left-0" },
+  button: { label: "Download CV", trigger: "btn btn-light gap-1.5", menu: "top-[calc(100%+0.5rem)] left-0" },
 };
 
 export function CvMenu({ variant }: { variant: keyof typeof variants }) {
@@ -65,7 +65,7 @@ export function CvMenu({ variant }: { variant: keyof typeof variants }) {
         <ChevronDownIcon className={`h-3.5 w-3.5 transition-transform duration-150 ${open ? "rotate-180" : ""}`} />
       </button>
 
-      <ul id={menuId} hidden={!open} className={`nav-menu absolute z-20 w-40 ${menu}`}>
+      <ul id={menuId} hidden={!open} className={`nav-menu absolute z-30 w-44 ${menu}`}>
         {files.map((file) => (
           <li key={file.href}>
             <a
@@ -73,10 +73,10 @@ export function CvMenu({ variant }: { variant: keyof typeof variants }) {
               download
               hrefLang={file.lang}
               onClick={() => setOpen(false)}
-              className="group flex items-center justify-between gap-4 rounded-md px-3 py-2.5 text-sm leading-5 font-normal text-nav transition-colors duration-150 hover:bg-white/10 hover:text-ink"
+              className="group flex items-center justify-between gap-4 rounded-lg px-3 py-2 text-sm leading-5 font-medium text-ink transition-colors duration-150 hover:bg-accent-soft hover:text-accent"
             >
               {file.label}
-              <DownloadIcon className="h-4 w-4 shrink-0 text-muted transition-colors duration-150 group-hover:text-accent-text" />
+              <DownloadIcon className="h-4 w-4 shrink-0 text-muted transition-colors duration-150 group-hover:text-accent" />
             </a>
           </li>
         ))}

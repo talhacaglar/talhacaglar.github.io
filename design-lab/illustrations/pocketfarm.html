@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600, initial-scale=1">
+  <title>PocketFarm — Illustration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&subset=latin-ext&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --stage-bg: #e8ede6;
+      --stage-border: #d1dacd;
+      --stage-ink: #1b241d;
+      --stage-muted: #526155;
+
+      /* Android Hardware Frame */
+      --bezel: #1d231f;
+      --bezel-edge: #354038;
+
+      /* Material 3 Surface Tokens */
+      --m3-bg: #f9faf7;
+      --m3-surface: #ffffff;
+      --m3-tonal: #edf3ea;
+      --m3-tonal-strong: #dfebd9;
+      --m3-outline: #d2dcd0;
+      --m3-ink: #191e1a;
+      --m3-body: #374039;
+      --m3-muted: #5e6b60;
+
+      --orchard: #29663e;
+      --orchard-dark: #1d4d2e;
+      --orchard-container: #cde8d5;
+      --orchard-on-container: #11361e;
+      --harvest: #b35a2b;
+      --harvest-soft: #faece4;
+      --harvest-border: #e7c2ae;
+
+      --font-display: "Plus Jakarta Sans", "DejaVu Sans", system-ui, sans-serif;
+      --font-sans: "DM Sans", "DejaVu Sans", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1600px;
+      height: 900px;
+      overflow: hidden;
+      background: var(--stage-bg);
+      color: var(--stage-ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .stage {
+      width: 1600px;
+      height: 900px;
+      padding: 24px 68px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--stage-bg);
+    }
+
+    /* ── Calm Studio Top Header ── */
+    .stage-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--stage-border);
+      flex-shrink: 0;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--stage-ink);
+    }
+
+    .brand-sub {
+      font-size: 15px;
+      color: var(--stage-muted);
+    }
+
+    .stage-meta {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--stage-muted);
+    }
+
+    /* ── Three Android Phones Row ── */
+    .triptych {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 444px);
+      justify-content: space-between;
+      align-items: end;
+      padding-top: 14px;
+    }
+
+    .phone-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-caption {
+      width: 444px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+    }
+
+    .step-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--orchard);
+      color: #ffffff;
+    }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--stage-ink);
+    }
+
+    .step-sub {
+      font-size: 13px;
+      color: var(--stage-muted);
+    }
+
+    /* Android Phone Hardware Frame */
+    .android-frame {
+      width: 444px;
+      height: 742px;
+      border-radius: 36px;
+      padding: 10px;
+      background: var(--bezel);
+      border: 2px solid var(--bezel-edge);
+      box-shadow: 0 14px 28px rgba(24, 34, 27, 0.14);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .android-screen {
+      width: 420px;
+      height: 718px;
+      border-radius: 27px;
+      background: var(--m3-bg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Android Status Bar + Punch-Hole Camera */
+    .status-bar {
+      height: 34px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--m3-ink);
+      background: var(--m3-bg);
+      position: relative;
+      flex-shrink: 0;
+      z-index: 4;
+    }
+
+    .punch-hole {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #171c18;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--m3-ink);
+    }
+
+    /* Android Gesture Nav Bar */
+    .gesture-bar {
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--m3-surface);
+      flex-shrink: 0;
+    }
+
+    .gesture-pill {
+      width: 104px;
+      height: 4px;
+      border-radius: 999px;
+      background: #bcc6bc;
+    }
+
+    /* ── SCREEN 1: Map-Based Listings ── */
+    .map-viewport {
+      position: relative;
+      height: 332px;
+      background: #ecefe6;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .map-svg {
+      position: absolute;
+      inset: 0;
+      width: 420px;
+      height: 332px;
+      display: block;
+    }
+
+    .map-search-stack {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      z-index: 3;
+    }
+
+    .m3-search {
+      height: 44px;
+      padding: 0 15px;
+      border-radius: 999px;
+      background: var(--m3-surface);
+      border: 1px solid var(--m3-outline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14.5px;
+      color: var(--m3-muted);
+      box-shadow: 0 2px 6px rgba(25, 30, 26, 0.08);
+    }
+
+    .m3-search-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .m3-search strong {
+      color: var(--m3-ink);
+      font-weight: 600;
+    }
+
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .f-chip {
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--m3-surface);
+      border: 1px solid var(--m3-outline);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--m3-body);
+    }
+
+    .f-chip.is-active {
+      background: var(--orchard);
+      border-color: var(--orchard);
+      color: #ffffff;
+    }
+
+    /* Map Price Pins */
+    .map-pin {
+      position: absolute;
+      z-index: 2;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--m3-surface);
+      border: 1.5px solid var(--orchard);
+      color: var(--m3-ink);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 2px 5px rgba(20, 32, 24, 0.14);
+      white-space: nowrap;
+    }
+
+    .map-pin.is-selected {
+      background: var(--orchard);
+      border-color: var(--orchard-dark);
+      color: #ffffff;
+      padding: 6px 13px;
+      font-size: 14px;
+    }
+
+    .map-pin.is-selected::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      transform: translateX(-50%) rotate(45deg);
+      width: 10px;
+      height: 10px;
+      background: var(--orchard);
+    }
+
+    /* Map Bottom Sheet */
+    .map-sheet {
+      flex: 1;
+      min-height: 0;
+      background: var(--m3-surface);
+      border-top: 1px solid var(--m3-outline);
+      border-radius: 22px 22px 0 0;
+      margin-top: -18px;
+      position: relative;
+      z-index: 4;
+      padding: 10px 18px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: #cfd8ce;
+      margin: 0 auto 8px;
+    }
+
+    .listing-hero {
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: var(--m3-tonal);
+      border: 1px solid var(--m3-outline);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .listing-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .listing-name {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--m3-ink);
+      line-height: 1.2;
+    }
+
+    .listing-farm {
+      margin: 3px 0 0;
+      font-size: 13.5px;
+      color: var(--m3-muted);
+    }
+
+    .price-pill {
+      font-family: var(--font-mono);
+      font-size: 15.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: var(--orchard-container);
+      color: var(--orchard-on-container);
+      white-space: nowrap;
+    }
+
+    .listing-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--m3-body);
+    }
+
+    .qty-badge {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--m3-surface);
+      border: 1px solid var(--m3-outline);
+      color: var(--m3-ink);
+    }
+
+    .listing-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .m3-btn {
+      height: 38px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .m3-btn-tonal {
+      background: var(--m3-surface);
+      border: 1px solid var(--m3-outline);
+      color: var(--orchard);
+    }
+
+    .m3-btn-filled {
+      background: var(--orchard);
+      color: #ffffff;
+    }
+
+    .nearby-mini {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--m3-bg);
+      border: 1px solid var(--m3-outline);
+    }
+
+    .nearby-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--m3-ink);
+    }
+
+    .nearby-sub {
+      font-size: 12.5px;
+      color: var(--m3-muted);
+    }
+
+    .nearby-price {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--orchard);
+    }
+
+    /* Material 3 Bottom Navigation Bar */
+    .m3-bottom-nav {
+      height: 62px;
+      background: var(--m3-surface);
+      border-top: 1px solid var(--m3-outline);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 10px 4px;
+      flex-shrink: 0;
+    }
+
+    .bnav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--m3-muted);
+    }
+
+    .bnav-pill {
+      width: 52px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+    }
+
+    .bnav-item.is-active {
+      color: var(--orchard-on-container);
+    }
+
+    .bnav-item.is-active .bnav-pill {
+      background: var(--orchard-container);
+      color: var(--orchard-on-container);
+    }
+
+    /* ── SCREEN 2: Real-Time Chat ── */
+    .m3-topbar {
+      height: 62px;
+      padding: 0 16px;
+      background: var(--m3-surface);
+      border-bottom: 1px solid var(--m3-outline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .avatar-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--orchard-container);
+      color: var(--orchard-on-container);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .tb-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--m3-ink);
+      line-height: 1.2;
+    }
+
+    .tb-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--orchard);
+      font-weight: 600;
+    }
+
+    .role-chip {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--m3-tonal);
+      border: 1px solid var(--m3-outline);
+      color: var(--m3-body);
+    }
+
+    .context-strip {
+      padding: 11px 16px;
+      background: var(--m3-tonal);
+      border-bottom: 1px solid var(--m3-outline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .context-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--m3-ink);
+    }
+
+    .context-meta {
+      font-size: 12.5px;
+      color: var(--m3-muted);
+    }
+
+    .context-price {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--orchard);
+      white-space: nowrap;
+    }
+
+    .chat-body {
+      flex: 1;
+      min-height: 0;
+      padding: 16px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--m3-bg);
+    }
+
+    .day-divider {
+      align-self: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--m3-muted);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--m3-tonal);
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 14.5px;
+      line-height: 1.44;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .msg.is-buyer {
+      align-self: flex-end;
+      background: var(--orchard);
+      color: #ffffff;
+      border-bottom-right-radius: 5px;
+    }
+
+    .msg.is-farmer {
+      align-self: flex-start;
+      background: var(--m3-surface);
+      border: 1px solid var(--m3-outline);
+      color: var(--m3-ink);
+      border-bottom-left-radius: 5px;
+    }
+
+    .msg-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      align-self: flex-end;
+      opacity: 0.78;
+    }
+
+    .offer-bubble {
+      align-self: flex-end;
+      width: 90%;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: var(--m3-surface);
+      border: 1.5px solid var(--orchard);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .offer-bubble-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--orchard);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pending-tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--harvest-soft);
+      border: 1px solid var(--harvest-border);
+      color: var(--harvest);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .offer-bubble-math {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--m3-ink);
+    }
+
+    .offer-bubble-sub {
+      font-size: 13px;
+      color: var(--m3-muted);
+    }
+
+    .chat-composer {
+      padding: 10px 14px 12px;
+      background: var(--m3-surface);
+      border-top: 1px solid var(--m3-outline);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .composer-pill {
+      flex: 1;
+      height: 42px;
+      padding: 0 15px;
+      border-radius: 999px;
+      background: var(--m3-tonal);
+      border: 1px solid var(--m3-outline);
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      color: var(--m3-muted);
+    }
+
+    .offer-quick {
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--orchard-container);
+      color: var(--orchard-on-container);
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .send-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--orchard);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* ── SCREEN 3: Per-kg Price Offer ── */
+    .offer-body {
+      flex: 1;
+      min-height: 0;
+      padding: 16px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 13px;
+      background: var(--m3-bg);
+    }
+
+    .offer-listing-card {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--m3-tonal);
+      border: 1px solid var(--m3-outline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ol-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--m3-ink);
+    }
+
+    .ol-sub {
+      margin-top: 3px;
+      font-size: 13.5px;
+      color: var(--m3-muted);
+    }
+
+    .ol-ask {
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+
+    .ol-ask-label {
+      font-size: 11px;
+      color: var(--m3-muted);
+      text-transform: uppercase;
+    }
+
+    .ol-ask-val {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--m3-ink);
+    }
+
+    /* Material Outlined Field Groups */
+    .m3-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--m3-body);
+    }
+
+    .field-hint {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--harvest);
+      font-weight: 600;
+    }
+
+    .m3-input-box {
+      height: 54px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--m3-surface);
+      border: 1.5px solid var(--orchard);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .m3-input-val {
+      font-family: var(--font-mono);
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--m3-ink);
+    }
+
+    .m3-input-unit {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--m3-muted);
+    }
+
+    .quick-qty-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .qty-chip {
+      height: 34px;
+      border-radius: 8px;
+      background: var(--m3-surface);
+      border: 1px solid var(--m3-outline);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--m3-body);
+    }
+
+    .qty-chip.is-selected {
+      background: var(--orchard-container);
+      border-color: var(--orchard);
+      color: var(--orchard-on-container);
+    }
+
+    /* Live Summary Card */
+    .summary-card {
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: var(--m3-surface);
+      border: 1.5px solid var(--m3-outline);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .sum-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14.5px;
+      color: var(--m3-body);
+    }
+
+    .sum-row strong {
+      font-family: var(--font-mono);
+      color: var(--m3-ink);
+      font-weight: 600;
+    }
+
+    .sum-divider {
+      border: 0;
+      border-top: 1px solid var(--m3-outline);
+      margin: 2px 0;
+    }
+
+    .sum-total {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .sum-total-label {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--m3-ink);
+    }
+
+    .sum-total-val {
+      font-family: var(--font-mono);
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--orchard);
+    }
+
+    .sync-note {
+      font-size: 12.5px;
+      color: var(--m3-muted);
+      text-align: center;
+    }
+
+    .offer-cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cta-primary {
+      height: 48px;
+      border-radius: 999px;
+      background: var(--orchard);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .cta-secondary {
+      height: 36px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--m3-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <!-- Calm Top Studio Header -->
+    <header class="stage-header">
+      <div class="brand-row">
+        <h1 class="brand-title">PocketFarm</h1>
+        <span class="brand-sub">Direct farmer-to-buyer Android marketplace</span>
+      </div>
+      <span class="stage-meta">Maps Discovery · Firebase Real-Time Chat · Per-kg Purchase Offers</span>
+    </header>
+
+    <!-- Three Android Phones Side by Side -->
+    <main class="triptych">
+      <!-- PHONE 1: Map-Based Listings -->
+      <div class="phone-column">
+        <div class="step-caption">
+          <div class="step-left">
+            <span class="step-num">01</span>
+            <span class="step-title">Map Listings</span>
+          </div>
+          <span class="step-sub">Location-based discovery</span>
+        </div>
+
+        <div class="android-frame">
+          <div class="android-screen">
+            <div class="status-bar">
+              <span>10:14</span>
+              <span class="punch-hole" aria-hidden="true"></span>
+              <div class="status-icons" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M2 18h2M7 14h2M12 10h2M17 6h2" stroke-linecap="round" />
+                </svg>
+                <svg width="16" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="6" width="18" height="12" rx="2" />
+                  <rect x="5" y="9" width="10" height="6" fill="currentColor" stroke="none" />
+                  <path d="M22 10v4" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Vector Map Area (Generic Map UI, No Google Logo) -->
+            <div class="map-viewport">
+              <svg class="map-svg" viewBox="0 0 420 332" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Base Land -->
+                <rect width="420" height="332" fill="#eef1e7" />
+                <!-- Agricultural Field Parcels -->
+                <polygon points="18,92 146,84 156,192 22,198" fill="#dce7d4" />
+                <polygon points="170,118 294,104 308,214 176,222" fill="#e1ead9" />
+                <polygon points="316,90 408,82 414,226 322,220" fill="#d7e4ce" />
+                <polygon points="24,218 164,210 172,318 18,324" fill="#e3ebdc" />
+                <polygon points="246,232 396,238 388,322 238,318" fill="#dae6d2" />
+                <!-- River Curve -->
+                <path d="M-10 264 C 85 246, 134 282, 224 252 C 304 226, 354 248, 434 224" stroke="#c8dce6" stroke-width="18" stroke-linecap="round" />
+                <!-- Regional Roads -->
+                <path d="M-8 142 L 428 118" stroke="#ffffff" stroke-width="7" />
+                <path d="M-8 142 L 428 118" stroke="#d5dcd0" stroke-width="1.2" />
+                <path d="M158 0 L 184 336" stroke="#ffffff" stroke-width="8" />
+                <path d="M158 0 L 184 336" stroke="#d5dcd0" stroke-width="1.2" />
+                <path d="M306 20 L 328 336" stroke="#ffffff" stroke-width="5.5" />
+                <path d="M40 206 L 318 194" stroke="#ffffff" stroke-width="4.5" />
+                <!-- Subtle District Label -->
+                <text x="26" y="302" fill="#7c8a7b" font-family="DM Sans, sans-serif" font-size="11" font-weight="600" letter-spacing="1.2">VALLEY FARMS</text>
+              </svg>
+
+              <!-- Floating Material Search & Produce Filters -->
+              <div class="map-search-stack">
+                <div class="m3-search">
+                  <div class="m3-search-left">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="m20 20-3.5-3.5" />
+                    </svg>
+                    <span><strong>Produce near Valley</strong> · 15 km</span>
+                  </div>
+                  <span style="font-family: var(--font-mono); font-size: 12px; color: var(--orchard); font-weight: 600;">4 farms</span>
+                </div>
+                <div class="filter-chips">
+                  <span class="f-chip is-active">All</span>
+                  <span class="f-chip">Tomatoes</span>
+                  <span class="f-chip">Apples</span>
+                  <span class="f-chip">Olives</span>
+                </div>
+              </div>
+
+              <!-- Location Price Pins -->
+              <div class="map-pin" style="top: 132px; left: 42px;">$1.20/kg</div>
+              <div class="map-pin is-selected" style="top: 172px; left: 176px;">$1.45/kg</div>
+              <div class="map-pin" style="top: 138px; right: 24px;">$2.80/kg</div>
+              <div class="map-pin" style="top: 246px; right: 56px;">$0.95/kg</div>
+            </div>
+
+            <!-- Selected Listing Bottom Sheet -->
+            <div class="map-sheet">
+              <div>
+                <div class="sheet-handle" aria-hidden="true"></div>
+                <div class="listing-hero">
+                  <div class="listing-top">
+                    <div>
+                      <h2 class="listing-name">Field Tomatoes</h2>
+                      <p class="listing-farm">South Valley Farm · Farmer · 6.4 km</p>
+                    </div>
+                    <span class="price-pill">$1.45/kg</span>
+                  </div>
+                  <div class="listing-meta-row">
+                    <span class="qty-badge">420 kg available</span>
+                    <span>Picked today · 20 kg crates</span>
+                  </div>
+                  <div class="listing-actions">
+                    <span class="m3-btn m3-btn-tonal">Message</span>
+                    <span class="m3-btn m3-btn-filled">Make Offer</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="nearby-mini">
+                <div>
+                  <div class="nearby-title">Red Apples · 300 kg</div>
+                  <div class="nearby-sub">North Orchard · Farmer · 8.1 km</div>
+                </div>
+                <span class="nearby-price">$1.20/kg</span>
+              </div>
+            </div>
+
+            <!-- Material Bottom Navigation -->
+            <nav class="m3-bottom-nav" aria-label="App tabs">
+              <div class="bnav-item is-active">
+                <div class="bnav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 21s-6-5.6-6-11a6 6 0 1 1 12 0c0 5.4-6 11-6 11Z" />
+                    <circle cx="12" cy="10" r="2.2" />
+                  </svg>
+                </div>
+                <span>Map</span>
+              </div>
+              <div class="bnav-item">
+                <div class="bnav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <path d="M8 9h8M8 13h8M8 17h5" />
+                  </svg>
+                </div>
+                <span>Listings</span>
+              </div>
+              <div class="bnav-item">
+                <div class="bnav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 1 1 18 0Z" />
+                  </svg>
+                </div>
+                <span>Chat</span>
+              </div>
+              <div class="bnav-item">
+                <div class="bnav-pill">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6" />
+                  </svg>
+                </div>
+                <span>Profile</span>
+              </div>
+            </nav>
+
+            <div class="gesture-bar"><span class="gesture-pill" aria-hidden="true"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHONE 2: Real-Time Chat -->
+      <div class="phone-column">
+        <div class="step-caption">
+          <div class="step-left">
+            <span class="step-num">02</span>
+            <span class="step-title">Real-Time Chat</span>
+          </div>
+          <span class="step-sub">Firestore messaging</span>
+        </div>
+
+        <div class="android-frame">
+          <div class="android-screen">
+            <div class="status-bar">
+              <span>10:18</span>
+              <span class="punch-hole" aria-hidden="true"></span>
+              <div class="status-icons" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M2 18h2M7 14h2M12 10h2M17 6h2" stroke-linecap="round" />
+                </svg>
+                <svg width="16" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="6" width="18" height="12" rx="2" />
+                  <rect x="5" y="9" width="10" height="6" fill="currentColor" stroke="none" />
+                  <path d="M22 10v4" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Chat Top App Bar -->
+            <header class="m3-topbar">
+              <div class="topbar-left">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+                <div class="avatar-circle">SV</div>
+                <div>
+                  <h2 class="tb-title">South Valley Farm</h2>
+                  <p class="tb-sub">Active now</p>
+                </div>
+              </div>
+              <span class="role-chip">Farmer</span>
+            </header>
+
+            <!-- Active Listing Context Strip -->
+            <div class="context-strip">
+              <div>
+                <div class="context-name">Field Tomatoes</div>
+                <div class="context-meta">420 kg available · South Valley</div>
+              </div>
+              <span class="context-price">$1.45 / kg</span>
+            </div>
+
+            <!-- Messages Stream -->
+            <div class="chat-body">
+              <span class="day-divider">Today</span>
+
+              <div class="msg is-buyer">
+                <span>Hello, are the Field Tomatoes harvested today? I need 250 kg for morning pickup.</span>
+                <span class="msg-time">10:15</span>
+              </div>
+
+              <div class="msg is-farmer">
+                <span>Yes, picked this morning and packed in 20 kg crates. 250 kg is ready at the farm gate.</span>
+                <span class="msg-time">10:16</span>
+              </div>
+
+              <div class="msg is-buyer">
+                <span>Great. Sending a per-kg offer at $1.35/kg for 250 kg now.</span>
+                <span class="msg-time">10:17</span>
+              </div>
+
+              <!-- Embedded Real-Time Offer Event Card -->
+              <div class="offer-bubble">
+                <div class="offer-bubble-head">
+                  <span>Purchase Offer</span>
+                  <span class="pending-tag">Pending</span>
+                </div>
+                <div class="offer-bubble-math">250 kg × $1.35 / kg = $337.50</div>
+                <div class="offer-bubble-sub">Field Tomatoes · Waiting for farmer response</div>
+              </div>
+            </div>
+
+            <!-- Message Composer -->
+            <div class="chat-composer">
+              <div class="composer-pill">Write a message...</div>
+              <span class="offer-quick">Offer</span>
+              <div class="send-circle" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="gesture-bar"><span class="gesture-pill" aria-hidden="true"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHONE 3: Per-kg Price Offer -->
+      <div class="phone-column">
+        <div class="step-caption">
+          <div class="step-left">
+            <span class="step-num">03</span>
+            <span class="step-title">Per-kg Price Offer</span>
+          </div>
+          <span class="step-sub">Direct purchase proposal</span>
+        </div>
+
+        <div class="android-frame">
+          <div class="android-screen">
+            <div class="status-bar">
+              <span>10:19</span>
+              <span class="punch-hole" aria-hidden="true"></span>
+              <div class="status-icons" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M2 18h2M7 14h2M12 10h2M17 6h2" stroke-linecap="round" />
+                </svg>
+                <svg width="16" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="6" width="18" height="12" rx="2" />
+                  <rect x="5" y="9" width="10" height="6" fill="currentColor" stroke="none" />
+                  <path d="M22 10v4" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Offer Top App Bar -->
+            <header class="m3-topbar">
+              <div class="topbar-left">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+                <div>
+                  <h2 class="tb-title">Make Per-kg Offer</h2>
+                  <p class="tb-sub" style="color: var(--m3-muted); font-weight: 500;">Buyer to Farmer</p>
+                </div>
+              </div>
+              <span class="role-chip">Buyer</span>
+            </header>
+
+            <!-- Offer Form -->
+            <div class="offer-body">
+              <div class="offer-listing-card">
+                <div>
+                  <div class="ol-title">Field Tomatoes</div>
+                  <div class="ol-sub">South Valley Farm · 420 kg listed</div>
+                </div>
+                <div class="ol-ask">
+                  <div class="ol-ask-label">Listed</div>
+                  <div class="ol-ask-val">$1.45/kg</div>
+                </div>
+              </div>
+
+              <!-- Quantity Field -->
+              <div class="m3-field">
+                <div class="field-label-row">
+                  <span>Quantity</span>
+                  <span style="font-family: var(--font-mono); font-size: 12px; color: var(--m3-muted);">Max 420 kg</span>
+                </div>
+                <div class="m3-input-box">
+                  <span class="m3-input-val">250</span>
+                  <span class="m3-input-unit">kg</span>
+                </div>
+                <div class="quick-qty-row">
+                  <span class="qty-chip">100 kg</span>
+                  <span class="qty-chip is-selected">250 kg</span>
+                  <span class="qty-chip">420 kg</span>
+                </div>
+              </div>
+
+              <!-- Price Per kg Field -->
+              <div class="m3-field">
+                <div class="field-label-row">
+                  <span>Offer price per kilogram</span>
+                  <span class="field-hint">-$0.10 / kg</span>
+                </div>
+                <div class="m3-input-box">
+                  <span class="m3-input-val">$1.35</span>
+                  <span class="m3-input-unit">per kg</span>
+                </div>
+              </div>
+
+              <!-- Total Calculation Card -->
+              <div class="summary-card">
+                <div class="sum-row">
+                  <span>Requested weight</span>
+                  <strong>250 kg</strong>
+                </div>
+                <div class="sum-row">
+                  <span>Offered rate</span>
+                  <strong>$1.35 / kg</strong>
+                </div>
+                <hr class="sum-divider">
+                <div class="sum-total">
+                  <span class="sum-total-label">Offer Total</span>
+                  <span class="sum-total-val">$337.50</span>
+                </div>
+              </div>
+
+              <div class="offer-cta-stack">
+                <div class="sync-note">Posted directly into your chat thread with South Valley Farm</div>
+                <span class="cta-primary">Send Purchase Offer</span>
+                <span class="cta-secondary">Cancel</span>
+              </div>
+            </div>
+
+            <div class="gesture-bar"><span class="gesture-pill" aria-hidden="true"></span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

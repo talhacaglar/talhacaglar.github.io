@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600, initial-scale=1">
+  <title>Short Video Automation — Desktop Review Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&subset=latin-ext&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-stage: #101317;
+      --bg-shell: #151920;
+      --bg-panel: #1a1f27;
+      --bg-surface: #212731;
+      --bg-well: #12151b;
+      --border: #29303c;
+      --border-strong: #394354;
+      --ink: #f2f5f9;
+      --body: #c9d1dc;
+      --muted: #8a96a7;
+      --faint: #677384;
+
+      --amber: #d99b26;
+      --amber-bright: #ebb647;
+      --amber-soft: rgba(217, 155, 38, 0.13);
+      --amber-border: rgba(217, 155, 38, 0.38);
+
+      --sage: #238865;
+      --sage-bright: #49b890;
+      --sage-soft: rgba(35, 136, 101, 0.14);
+      --sage-border: rgba(73, 184, 144, 0.36);
+
+      --steel: #6b99b8;
+      --steel-soft: rgba(107, 153, 184, 0.14);
+      --steel-border: rgba(107, 153, 184, 0.32);
+
+      --rose: #cc665e;
+      --rose-soft: rgba(204, 102, 94, 0.13);
+      --rose-border: rgba(204, 102, 94, 0.40);
+
+      --font-sans: "Instrument Sans", "DejaVu Sans", system-ui, sans-serif;
+      --font-caption: "Barlow Condensed", "DejaVu Sans Condensed", "Liberation Sans Narrow", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1600px;
+      height: 900px;
+      overflow: hidden;
+      background: var(--bg-stage);
+      color: var(--body);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .app {
+      width: 1600px;
+      height: 900px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--bg-stage);
+    }
+
+    /* ── Top Application Bar ── */
+    .topbar {
+      height: 54px;
+      padding: 0 22px;
+      background: var(--bg-shell);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .app-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--amber);
+      color: #111419;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .app-title-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .app-name {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .app-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .output-path {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .output-path strong {
+      color: var(--body);
+      font-weight: 500;
+    }
+
+    /* Unified LLM Layer Provider Selector (3 Named Providers) */
+    .provider-bar {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .provider-label {
+      padding: 0 10px 0 8px;
+      margin-right: 2px;
+      border-right: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .provider-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 27px;
+      padding: 0 11px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .provider-opt.is-active {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .dot-amber {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber-bright);
+      flex-shrink: 0;
+    }
+
+    .dot-sage {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage-bright);
+      flex-shrink: 0;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .manual-guard-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 31px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: #84dbb9;
+      white-space: nowrap;
+    }
+
+    .cli-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 31px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ── Main 3-Column Workbench ── */
+    .workbench {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 326px 460px 814px;
+      overflow: hidden;
+    }
+
+    /* ── Left Rail: Pipeline Switch & Review Queue ── */
+    .rail {
+      height: 846px;
+      background: var(--bg-shell);
+      border-right: 1px solid var(--border);
+      padding: 18px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .kicker-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kicker-meta {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+
+    .pipeline-box {
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pipeline-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+
+    .pipe-tab {
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pipe-tab.is-active {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+    }
+
+    .pipe-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .pipe-tab-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .pipe-tab.is-active .pipe-tab-name {
+      color: var(--ink);
+    }
+
+    .pipe-tab-count {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+    }
+
+    .pipe-tab.is-active .pipe-tab-count {
+      background: var(--amber-soft);
+      color: var(--amber-bright);
+    }
+
+    .pipe-tab-sub {
+      font-size: 11.5px;
+      color: var(--faint);
+    }
+
+    .pipe-tab.is-active .pipe-tab-sub {
+      color: var(--muted);
+    }
+
+    /* Integrated Pipeline Stage Summary */
+    .pipeline-routes {
+      padding: 6px 8px 6px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .route-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .route-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .route-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--amber-bright);
+    }
+
+    .route-tag.is-faceless {
+      color: #8ebad6;
+    }
+
+    .route-state {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--faint);
+    }
+
+    .route-chain {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 10.2px;
+      line-height: 1.44;
+      color: var(--muted);
+    }
+
+    .route-row.is-active .route-chain {
+      color: var(--body);
+    }
+
+    /* Review Queue */
+    .queue-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .queue-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pending-chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-bright);
+      white-space: nowrap;
+    }
+
+    .queue-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .q-item {
+      padding: 12px 12px 11px;
+      border-radius: 10px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .q-item.is-selected {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+      border-left-color: var(--amber-bright);
+    }
+
+    .q-item.is-rejected {
+      opacity: 0.78;
+    }
+
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .q-tags {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mode-badge {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--amber-soft);
+      color: var(--amber-bright);
+    }
+
+    .mode-badge.is-faceless {
+      background: var(--steel-soft);
+      color: #97c3de;
+    }
+
+    .q-dur {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-pill.is-pending {
+      background: var(--amber-soft);
+      color: var(--amber-bright);
+      border: 1px solid var(--amber-border);
+    }
+
+    .status-pill.is-approved {
+      background: var(--sage-soft);
+      color: #79d8b5;
+      border: 1px solid var(--sage-border);
+    }
+
+    .status-pill.is-rejected {
+      background: var(--rose-soft);
+      color: #e6938c;
+      border: 1px solid var(--rose-border);
+    }
+
+    .q-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    .q-meta {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rail-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .rail-foot-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .rail-foot-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--body);
+    }
+
+    /* ── Center Stage: 9:16 Program Monitor ── */
+    .stage {
+      height: 846px;
+      background: var(--bg-stage);
+      border-right: 1px solid var(--border);
+      padding: 18px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .monitor-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .monitor-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--body);
+      white-space: nowrap;
+    }
+
+    .rec-square {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--amber-bright);
+    }
+
+    .monitor-spec {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-shell);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* 9:16 Phone Bezel */
+    .phone-bezel {
+      width: 348px;
+      height: 604px;
+      border-radius: 30px;
+      padding: 9px;
+      background: #1b2029;
+      border: 1px solid #353e4e;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .phone-screen {
+      width: 330px;
+      height: 586px;
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      background: #0c1722;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 14px;
+      border-radius: 999px;
+      background: #0a0d11;
+      z-index: 6;
+    }
+
+    .scene-svg {
+      position: absolute;
+      inset: 0;
+      width: 330px;
+      height: 586px;
+      display: block;
+    }
+
+    /* Viewfinder Safe-Zone Brackets */
+    .safe-corner {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: rgba(242, 245, 249, 0.24);
+      border-style: solid;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .safe-tl { top: 20px; left: 16px; border-width: 1.5px 0 0 1.5px; }
+    .safe-tr { top: 20px; right: 16px; border-width: 1.5px 1.5px 0 0; }
+    .safe-bl { bottom: 26px; left: 16px; border-width: 0 0 1.5px 1.5px; }
+    .safe-br { bottom: 26px; right: 16px; border-width: 0 1.5px 1.5px 0; }
+
+    /* On-Screen Video Editorial Header */
+    .vid-top-hud {
+      position: absolute;
+      top: 38px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 5;
+    }
+
+    .vid-zone-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(11, 19, 28, 0.88);
+      border: 1px solid rgba(132, 166, 190, 0.30);
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #dbe9f2;
+    }
+
+    .vid-stat-tag {
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(217, 155, 38, 0.20);
+      border: 1px solid rgba(235, 182, 71, 0.46);
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      font-weight: 600;
+      color: #f5cd70;
+    }
+
+    /* Bold Karaoke Caption Block (Mid-Word Sweep) */
+    .karaoke-stage {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 62px;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .karaoke-lines {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-align: center;
+    }
+
+    .k-line {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-caption);
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .kw-done {
+      color: #f4f7fa;
+      text-shadow: 0 2px 0 #070e16;
+    }
+
+    .kw-next {
+      color: rgba(244, 247, 250, 0.44);
+      text-shadow: 0 2px 0 rgba(7, 14, 22, 0.72);
+    }
+
+    .kw-active-wrap {
+      position: relative;
+      display: inline-block;
+      padding: 0 2px 5px;
+    }
+
+    .kw-base {
+      color: #f4f7fa;
+      text-shadow: 0 2px 0 #070e16;
+    }
+
+    .kw-sweep {
+      position: absolute;
+      left: 2px;
+      top: 0;
+      color: var(--amber-bright);
+      clip-path: inset(0 38% 0 0);
+      pointer-events: none;
+    }
+
+    .kw-sweep-cursor {
+      position: absolute;
+      top: 3px;
+      bottom: 6px;
+      left: 62%;
+      width: 1.5px;
+      background: #fae2a5;
+    }
+
+    .kw-progress-bar {
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      bottom: 0;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(244, 247, 250, 0.24);
+      overflow: hidden;
+    }
+
+    .kw-progress-fill {
+      width: 62%;
+      height: 100%;
+      background: var(--amber-bright);
+    }
+
+    .karaoke-cue-pill {
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: rgba(11, 16, 23, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.04em;
+      color: #bcc9d8;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .karaoke-cue-pill strong {
+      color: var(--amber-bright);
+      font-weight: 600;
+    }
+
+    /* Bottom Progress Line Inside 9:16 Preview */
+    .vid-bottom-bar {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vid-scrub-track {
+      flex: 1;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(241, 244, 248, 0.20);
+      overflow: hidden;
+    }
+
+    .vid-scrub-fill {
+      width: 50%;
+      height: 100%;
+      background: var(--amber-bright);
+    }
+
+    .vid-tc-mini {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #c8d4e0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Transport + Audio Waveform Console */
+    .transport-card {
+      width: 100%;
+      margin-top: auto;
+      background: var(--bg-shell);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .transport-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .transport-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .t-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--body);
+      display: grid;
+      place-items: center;
+    }
+
+    .t-btn.is-play {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .timecode {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--amber-bright);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .timecode span {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 12px;
+    }
+
+    .lufs-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #82dab8;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .waveform-box {
+      position: relative;
+      height: 44px;
+      border-radius: 8px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .waveform-svg {
+      width: 100%;
+      height: 44px;
+      display: block;
+    }
+
+    .transport-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .transport-foot strong {
+      color: var(--body);
+      font-weight: 500;
+    }
+
+    /* ── Right Column: Clipper Inspector & Human Approval Gate ── */
+    .inspector {
+      height: 846px;
+      background: var(--bg-stage);
+      padding: 18px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .inspector-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .insp-eyebrow {
+      margin: 0 0 3px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber-bright);
+    }
+
+    .insp-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .source-chips {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .src-chip {
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: var(--bg-shell);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--body);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Step Timeline */
+    .stepper-card {
+      background: var(--bg-shell);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      flex-shrink: 0;
+    }
+
+    .stepper-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: stretch;
+      gap: 5px;
+    }
+
+    .step {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+    }
+
+    .step.is-done {
+      border-color: rgba(73, 184, 144, 0.28);
+    }
+
+    .step.is-current {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .step-arrow {
+      display: grid;
+      place-items: center;
+      color: var(--faint);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .step-name {
+      font-size: 12.2px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .step-icon {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-icon.is-done {
+      background: var(--sage-soft);
+      color: var(--sage-bright);
+    }
+
+    .step-icon.is-gate {
+      background: rgba(217, 155, 38, 0.22);
+      color: var(--amber-bright);
+    }
+
+    .step-sub {
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .step.is-current .step-sub {
+      color: #ebd08d;
+    }
+
+    /* Transcript & LLM Selection Panel */
+    .transcript-panel {
+      flex: 1;
+      min-height: 0;
+      background: var(--bg-shell);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .transcript-head {
+      height: 42px;
+      padding: 0 15px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .th-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .th-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .th-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .th-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--amber-bright);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .transcript-body {
+      flex: 1;
+      min-height: 0;
+      padding: 12px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Unselected transcript context lines */
+    .t-context {
+      display: grid;
+      grid-template-columns: 50px 1fr auto;
+      align-items: baseline;
+      gap: 12px;
+      padding: 3px 9px;
+    }
+
+    .t-time {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .t-text-muted {
+      margin: 0;
+      font-size: 12.6px;
+      line-height: 1.4;
+      color: #7c899b;
+    }
+
+    .t-skip-note {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+
+    /* Highlighted LLM-Selected Segment Card */
+    .segment-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-left: 3.5px solid var(--amber-bright);
+      border-radius: 10px;
+      padding: 10px 13px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .segment-card.is-secondary {
+      background: #171c23;
+      border-color: var(--border);
+      border-left-color: var(--steel);
+      padding: 9px 13px;
+      gap: 6px;
+    }
+
+    .seg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .seg-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .seg-id {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-bright);
+    }
+
+    .seg-id.is-sec {
+      background: var(--steel-soft);
+      border-color: var(--steel-border);
+      color: #a0c8e2;
+    }
+
+    .seg-range {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .seg-dur {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .seg-head-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .reason-pill {
+      font-size: 11.2px;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .score-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--amber);
+      color: #111419;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-badge.is-sec {
+      background: var(--bg-surface);
+      border: 1px solid var(--steel-border);
+      color: #a8cfe8;
+    }
+
+    .seg-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .seg-row {
+      display: grid;
+      grid-template-columns: 50px 1fr;
+      align-items: baseline;
+      gap: 11px;
+      padding: 4px 8px;
+      border-radius: 7px;
+    }
+
+    .seg-row.is-playing {
+      background: rgba(217, 155, 38, 0.11);
+      border: 1px solid rgba(217, 155, 38, 0.28);
+      grid-template-columns: 50px 1fr auto;
+      padding: 5px 8px;
+    }
+
+    .seg-time {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .seg-row.is-playing .seg-time {
+      color: var(--amber-bright);
+      font-weight: 600;
+    }
+
+    .seg-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.42;
+      color: var(--body);
+    }
+
+    .seg-row.is-playing .seg-text {
+      color: var(--ink);
+    }
+
+    .active-phrase {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(235, 182, 71, 0.22);
+      color: #fae09b;
+      font-weight: 600;
+    }
+
+    .playing-pill {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--amber-bright);
+      align-self: center;
+      white-space: nowrap;
+    }
+
+    .seg-rationale {
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 11.8px;
+      line-height: 1.38;
+      color: var(--muted);
+    }
+
+    .seg-rationale strong {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--body);
+      white-space: nowrap;
+    }
+
+    /* ── Prominent Human Approval Gate Dock ── */
+    .approval-dock {
+      background: var(--bg-panel);
+      border: 1.5px solid var(--sage-border);
+      border-radius: 13px;
+      padding: 13px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .approval-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .approval-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .approval-eyebrow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .approval-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--sage-bright);
+      white-space: nowrap;
+    }
+
+    .no-auto-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .approval-note {
+      margin: 0;
+      font-size: 12.6px;
+      line-height: 1.38;
+      color: var(--body);
+    }
+
+    .qa-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .qa-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--body);
+      white-space: nowrap;
+    }
+
+    .qa-pill svg {
+      color: var(--sage-bright);
+      flex-shrink: 0;
+    }
+
+    .approval-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+    }
+
+    .export-target {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .export-target strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .export-sub {
+      font-size: 10.5px;
+      color: var(--faint);
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 9px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+    }
+
+    .btn-reject {
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      color: #ee9f98;
+    }
+
+    .btn-approve {
+      background: var(--sage);
+      border: 1px solid #35aa80;
+      color: #f6fcf9;
+      padding: 0 22px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Application Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="app-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="3" width="12" height="18" rx="2" />
+            <polygon points="10.5,9 15.5,12 10.5,15" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div class="app-title-group">
+          <h1 class="app-name">Short Video Studio</h1>
+          <span class="app-sep" aria-hidden="true"></span>
+          <span class="output-path">output/review/<strong>clip_02_cold_light.mp4</strong></span>
+        </div>
+      </div>
+
+      <!-- Unified LLM Layer Selector (Three Named Providers) -->
+      <div class="provider-bar" role="group" aria-label="LLM provider layer">
+        <span class="provider-label">LLM Layer</span>
+        <span class="provider-opt is-active">
+          <span class="dot-amber" aria-hidden="true"></span>
+          Claude
+        </span>
+        <span class="provider-opt">Gemini</span>
+        <span class="provider-opt">OpenRouter</span>
+      </div>
+
+      <div class="topbar-right">
+        <span class="cli-pill">FFmpeg 1080×1920</span>
+        <span class="manual-guard-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3 5 6v6c0 4.6 3 7.8 7 9 4-1.2 7-4.4 7-9V6l-7-3Z" />
+            <path d="m9.5 12 1.8 1.8 3.5-3.8" />
+          </svg>
+          Auto-Upload Off · Manual Post Only
+        </span>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Review Workbench -->
+    <div class="workbench">
+      <!-- Left Rail: Pipeline Switch & Review Queue -->
+      <aside class="rail" aria-label="Pipeline and review queue">
+        <div>
+          <div class="section-kicker">
+            <span class="kicker-label">Pipeline</span>
+            <span class="kicker-meta">2 local workflows</span>
+          </div>
+
+          <div class="pipeline-box">
+            <div class="pipeline-switch" role="tablist" aria-label="Pipeline mode">
+              <div class="pipe-tab is-active" role="tab" aria-selected="true">
+                <div class="pipe-tab-top">
+                  <span class="pipe-tab-name">
+                    <span class="dot-amber" aria-hidden="true"></span>
+                    Clipper
+                  </span>
+                  <span class="pipe-tab-count">2</span>
+                </div>
+                <span class="pipe-tab-sub">Long video → clips</span>
+              </div>
+
+              <div class="pipe-tab" role="tab" aria-selected="false">
+                <div class="pipe-tab-top">
+                  <span class="pipe-tab-name">Faceless</span>
+                  <span class="pipe-tab-count">2</span>
+                </div>
+                <span class="pipe-tab-sub">Topic → vertical</span>
+              </div>
+            </div>
+
+            <div class="pipeline-routes" aria-label="Pipeline stages">
+              <div class="route-row is-active">
+                <div class="route-head">
+                  <span class="route-tag">Clipper · Active</span>
+                  <span class="route-state">source extract</span>
+                </div>
+                <p class="route-chain">yt-dlp → faster-whisper → LLM pick → FFmpeg cut, 9:16 crop, captions</p>
+              </div>
+              <div class="route-row">
+                <div class="route-head">
+                  <span class="route-tag is-faceless">Faceless · Standby</span>
+                  <span class="route-state">script-to-short</span>
+                </div>
+                <p class="route-chain">topic → script → edge-tts → ASS karaoke → stock/local → QA → 1080×1920</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="queue-wrap">
+          <div class="section-kicker">
+            <span class="kicker-label">Review Queue</span>
+            <div class="queue-head-right">
+              <span class="kicker-meta">output/review/</span>
+              <span class="pending-chip">2 pending</span>
+            </div>
+          </div>
+
+          <ul class="queue-list" aria-label="Videos awaiting manual review">
+            <li class="q-item is-selected">
+              <div class="q-top">
+                <div class="q-tags">
+                  <span class="mode-badge">Clipper</span>
+                  <span class="q-dur">00:28.4</span>
+                </div>
+                <span class="status-pill is-pending">Awaiting Review</span>
+              </div>
+              <p class="q-title">Deep-Sea Animals &amp; Cold Light</p>
+              <p class="q-meta">clip_02 · Score 94 · 04:18–04:46 · ASS</p>
+            </li>
+
+            <li class="q-item">
+              <div class="q-top">
+                <div class="q-tags">
+                  <span class="mode-badge is-faceless">Faceless</span>
+                  <span class="q-dur">00:22.1</span>
+                </div>
+                <span class="status-pill is-pending">Awaiting Review</span>
+              </div>
+              <p class="q-title">Why Old Glass Never Flows</p>
+              <p class="q-meta">fl_14 · edge-tts · stock bg · QA pass</p>
+            </li>
+
+            <li class="q-item">
+              <div class="q-top">
+                <div class="q-tags">
+                  <span class="mode-badge is-faceless">Faceless</span>
+                  <span class="q-dur">00:25.6</span>
+                </div>
+                <span class="status-pill is-approved">Approved</span>
+              </div>
+              <p class="q-title">Why Cicadas Use Prime Cycles</p>
+              <p class="q-meta">fl_13 · edge-tts · ASS · manual post</p>
+            </li>
+
+            <li class="q-item is-rejected">
+              <div class="q-top">
+                <div class="q-tags">
+                  <span class="mode-badge">Clipper</span>
+                  <span class="q-dur">00:31.2</span>
+                </div>
+                <span class="status-pill is-rejected">Rejected</span>
+              </div>
+              <p class="q-title">Hydrothermal Ridge Plumes</p>
+              <p class="q-meta">clip_03 · Score 74 · Speaker overlap</p>
+            </li>
+          </ul>
+        </div>
+
+        <footer class="rail-foot">
+          <div class="rail-foot-line">
+            <span class="rail-foot-status">
+              <span class="dot-sage" aria-hidden="true"></span>
+              SQLite state · JSON &amp; media cache
+            </span>
+          </div>
+          <div class="rail-foot-line">
+            <span>4 queued · 2 pending · 1 ok</span>
+            <span>0 auto-posted</span>
+          </div>
+        </footer>
+      </aside>
+
+      <!-- Center Stage: 9:16 Vertical Phone Preview Monitor -->
+      <section class="stage" aria-label="9:16 vertical clip preview">
+        <div class="monitor-bar">
+          <span class="monitor-title">
+            <span class="rec-square" aria-hidden="true"></span>
+            Clip Preview · 9:16
+          </span>
+          <span class="monitor-spec">1080×1920 · 30 fps · H.264</span>
+        </div>
+
+        <div class="phone-bezel">
+          <div class="phone-screen">
+            <div class="phone-notch" aria-hidden="true"></div>
+
+            <!-- Pure Vector Science Explainer Placeholder Visual (CSS/SVG Only) -->
+            <svg class="scene-svg" viewBox="0 0 330 586" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geometric science diagram showing deep-sea bathymetric depth zones and a stylized bioluminescent pelagic organism">
+              <!-- Ocean Depth Strata (Flat Architectural Bands) -->
+              <rect x="0" y="0" width="330" height="118" fill="#182d3f" />
+              <rect x="0" y="118" width="330" height="130" fill="#132333" />
+              <rect x="0" y="248" width="330" height="156" fill="#0f1c29" />
+              <rect x="0" y="404" width="330" height="182" fill="#0b1520" />
+
+              <!-- Subtle Horizontal Bathymetric Grid Lines -->
+              <g stroke="#2a455c" stroke-width="1" opacity="0.65">
+                <line x1="0" y1="118" x2="330" y2="118" />
+                <line x1="0" y1="248" x2="330" y2="248" />
+                <line x1="0" y1="404" x2="330" y2="404" />
+              </g>
+
+              <!-- Vertical Measurement Axis & Depth Ruler on Right -->
+              <g stroke="#395b74" stroke-width="1" opacity="0.58">
+                <line x1="308" y1="84" x2="308" y2="394" />
+                <line x1="300" y1="118" x2="308" y2="118" />
+                <line x1="303" y1="183" x2="308" y2="183" />
+                <line x1="300" y1="248" x2="308" y2="248" />
+                <line x1="303" y1="326" x2="308" y2="326" />
+              </g>
+              <g fill="#739ab6" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="end">
+                <text x="296" y="121">200M</text>
+                <text x="296" y="251">1000M</text>
+              </g>
+
+              <!-- Precision Orbital Measurement Rings Behind Subject -->
+              <g fill="none" stroke="#2c4b62" stroke-width="1">
+                <circle cx="165" cy="218" r="106" stroke-dasharray="3 5" />
+                <circle cx="165" cy="218" r="76" opacity="0.88" />
+                <circle cx="165" cy="218" r="46" stroke="#3c6682" stroke-dasharray="2 4" />
+                <line x1="44" y1="218" x2="76" y2="218" opacity="0.55" />
+                <line x1="254" y1="218" x2="286" y2="218" opacity="0.55" />
+                <line x1="165" y1="98" x2="165" y2="124" opacity="0.55" />
+              </g>
+
+              <!-- Geometric Stylized Deep-Sea Pelagic Organism (Flat Crisp Vector) -->
+              <!-- Outer Bell -->
+              <path d="M102 212 C102 150, 228 150, 228 212 C210 224, 120 224, 102 212 Z" fill="#1d465b" stroke="#6eaac5" stroke-width="1.6" />
+              <!-- Inner Bell Chamber -->
+              <path d="M124 209 C124 168, 206 168, 206 209 C190 217, 140 217, 124 209 Z" fill="#275c76" stroke="#93c7de" stroke-width="1.2" />
+              <!-- Structural Radial Ribs -->
+              <g fill="none" stroke="#82bcd4" stroke-width="1.1" opacity="0.72">
+                <path d="M165 156 L165 218" />
+                <path d="M140 164 C136 183, 136 202, 138 215" />
+                <path d="M190 164 C194 183, 194 202, 192 215" />
+              </g>
+              <!-- Scalloped Margin Rim -->
+              <path d="M102 212 Q118 227 134 216 Q150 229 165 218 Q180 229 196 216 Q212 227 228 212" fill="none" stroke="#a3d4e8" stroke-width="1.5" />
+
+              <!-- Geometric Trailing Filaments (Clear of Caption Zone) -->
+              <g fill="none" stroke="#4f89a3" stroke-width="1.35" stroke-linecap="round">
+                <path d="M124 220 C118 256, 130 280, 122 316" />
+                <path d="M145 223 C141 264, 152 294, 147 336" stroke="#6ea8c2" />
+                <path d="M165 224 C169 268, 158 304, 166 350" stroke="#8bc2da" stroke-width="1.6" />
+                <path d="M185 223 C189 262, 178 294, 183 334" stroke="#6ea8c2" />
+                <path d="M206 220 C212 254, 200 280, 208 314" />
+              </g>
+
+              <!-- Crisp Flat Bioluminescent Photophore Nodes (No Blur / No Glow) -->
+              <g>
+                <circle cx="165" cy="183" r="7.2" fill="#ebb647" />
+                <circle cx="165" cy="183" r="12.5" fill="none" stroke="#ebb647" stroke-width="1.2" stroke-dasharray="3 3" />
+                <circle cx="138" cy="198" r="4" fill="#ebb647" />
+                <circle cx="192" cy="198" r="4" fill="#ebb647" />
+                <circle cx="118" cy="210" r="2.8" fill="#f5d17d" />
+                <circle cx="212" cy="210" r="2.8" fill="#f5d17d" />
+                <circle cx="165" cy="256" r="3.2" fill="#ebb647" />
+                <circle cx="147" cy="284" r="2.5" fill="#f5d17d" />
+                <circle cx="183" cy="284" r="2.5" fill="#f5d17d" />
+                <circle cx="165" cy="314" r="2.6" fill="#ebb647" />
+              </g>
+
+              <!-- Crisp Scientific Callout Positioned Cleanly on Left Margin -->
+              <g>
+                <polyline points="154,179 140,142 130,142" fill="none" stroke="#ebb647" stroke-width="1.2" />
+                <circle cx="154" cy="179" r="2.2" fill="#ebb647" />
+                <rect x="16" y="124" width="114" height="36" rx="6" fill="#0c1722" stroke="#3c5e78" stroke-width="1" />
+                <text x="25" y="139" fill="#ebb647" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="600">COLD EMISSION</text>
+                <text x="25" y="152" fill="#cde0ec" font-family="JetBrains Mono, monospace" font-size="7.8">95% LIGHT · 5% HEAT</text>
+              </g>
+
+              <!-- Subtle Ambient Pelagic Particles (Crisp Geometric Squares) -->
+              <g fill="#53819d" opacity="0.62">
+                <rect x="48" y="276" width="2.5" height="2.5" />
+                <rect x="268" y="202" width="2.5" height="2.5" />
+                <rect x="74" y="330" width="2.5" height="2.5" />
+                <rect x="252" y="320" width="2.5" height="2.5" />
+                <rect x="242" y="134" width="2" height="2" />
+              </g>
+
+              <!-- Lower Caption Legibility Scrim Band (Flat Clean Darkening Panel) -->
+              <rect x="0" y="394" width="330" height="192" fill="#091119" opacity="0.78" />
+              <line x1="0" y1="394" x2="330" y2="394" stroke="#253a4d" stroke-width="1" />
+            </svg>
+
+            <!-- Safe-Zone Framing Brackets -->
+            <span class="safe-corner safe-tl" aria-hidden="true"></span>
+            <span class="safe-corner safe-tr" aria-hidden="true"></span>
+            <span class="safe-corner safe-bl" aria-hidden="true"></span>
+            <span class="safe-corner safe-br" aria-hidden="true"></span>
+
+            <!-- In-Video Editorial Header Overlay -->
+            <div class="vid-top-hud">
+              <span class="vid-zone-tag">
+                <span class="dot-amber" aria-hidden="true"></span>
+                MIDNIGHT ZONE · 1,000 M
+              </span>
+              <span class="vid-stat-tag">76% GLOW</span>
+            </div>
+
+            <!-- Bold Karaoke Caption Frozen Mid-Word -->
+            <div class="karaoke-stage" aria-label="Karaoke caption preview">
+              <div class="karaoke-lines">
+                <div class="k-line">
+                  <span class="kw-done">THEY</span>
+                  <span class="kw-done">MAKE</span>
+                </div>
+                <div class="k-line">
+                  <span class="kw-active-wrap">
+                    <span class="kw-base">COLD</span>
+                    <span class="kw-sweep" aria-hidden="true">COLD</span>
+                    <span class="kw-sweep-cursor" aria-hidden="true"></span>
+                    <span class="kw-progress-bar" aria-hidden="true"><span class="kw-progress-fill"></span></span>
+                  </span>
+                  <span class="kw-next">LIGHT</span>
+                </div>
+              </div>
+              <span class="karaoke-cue-pill">ASS KARAOKE · WORD <strong>14/22</strong> · 00:14.18</span>
+            </div>
+
+            <!-- In-Video Scrubber Line -->
+            <div class="vid-bottom-bar" aria-hidden="true">
+              <div class="vid-scrub-track"><div class="vid-scrub-fill"></div></div>
+              <span class="vid-tc-mini">00:14 / 00:28</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transport, Waveform Scrubber & Loudness Readout -->
+        <div class="transport-card" aria-label="Playback and waveform timeline">
+          <div class="transport-top">
+            <div class="transport-controls">
+              <span class="t-btn" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 20 9 12l10-8v16Z" />
+                  <line x1="5" y1="5" x2="5" y2="19" />
+                </svg>
+              </span>
+              <span class="t-btn is-play" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="6" y="5" width="4" height="14" rx="1" />
+                  <rect x="14" y="5" width="4" height="14" rx="1" />
+                </svg>
+              </span>
+              <span class="t-btn" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m5 4 10 8-10 8V4Z" />
+                  <line x1="19" y1="5" x2="19" y2="19" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="timecode">00:14.18 <span>/ 00:28.40</span></div>
+
+            <span class="lufs-pill">
+              <span class="dot-sage" aria-hidden="true"></span>
+              -14.1 LUFS
+            </span>
+          </div>
+
+          <div class="waveform-box" aria-hidden="true">
+            <svg class="waveform-svg" viewBox="0 0 384 44" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Active Spoken Phrase Window -->
+              <rect x="156" y="0" width="74" height="44" fill="rgba(217,155,38,0.12)" />
+              <line x1="156" y1="0" x2="156" y2="44" stroke="rgba(217,155,38,0.38)" stroke-width="1" />
+              <line x1="230" y1="0" x2="230" y2="44" stroke="rgba(217,155,38,0.38)" stroke-width="1" />
+
+              <!-- Baseline -->
+              <line x1="0" y1="22" x2="384" y2="22" stroke="#242b35" stroke-width="1" />
+
+              <!-- Spoken Waveform Bars -->
+              <g fill="#5c697a">
+                <rect x="6" y="17" width="3" height="10" rx="1" />
+                <rect x="13" y="14" width="3" height="16" rx="1" />
+                <rect x="20" y="10" width="3" height="24" rx="1" />
+                <rect x="27" y="13" width="3" height="18" rx="1" />
+                <rect x="34" y="18" width="3" height="8" rx="1" />
+                <rect x="41" y="12" width="3" height="20" rx="1" />
+                <rect x="48" y="8" width="3" height="28" rx="1" />
+                <rect x="55" y="11" width="3" height="22" rx="1" />
+                <rect x="62" y="15" width="3" height="14" rx="1" />
+                <rect x="69" y="19" width="3" height="6" rx="1" />
+                <rect x="76" y="13" width="3" height="18" rx="1" />
+                <rect x="83" y="9" width="3" height="26" rx="1" />
+                <rect x="90" y="7" width="3" height="30" rx="1" />
+                <rect x="97" y="12" width="3" height="20" rx="1" />
+                <rect x="104" y="16" width="3" height="12" rx="1" />
+                <rect x="111" y="14" width="3" height="16" rx="1" />
+                <rect x="118" y="10" width="3" height="24" rx="1" />
+                <rect x="125" y="13" width="3" height="18" rx="1" />
+                <rect x="132" y="19" width="3" height="6" rx="1" />
+                <rect x="139" y="17" width="3" height="10" rx="1" />
+                <rect x="146" y="12" width="3" height="20" rx="1" />
+              </g>
+
+              <!-- Active Phrase Bars (Amber) -->
+              <g fill="#d99b26">
+                <rect x="153" y="9" width="3" height="26" rx="1" />
+                <rect x="160" y="7" width="3" height="30" rx="1" />
+                <rect x="167" y="11" width="3" height="22" rx="1" />
+                <rect x="174" y="6" width="3" height="32" rx="1" />
+                <rect x="181" y="10" width="3" height="24" rx="1" />
+                <rect x="188" y="8" width="3" height="28" rx="1" />
+              </g>
+
+              <!-- Upcoming Bars Inside Phrase & Beyond -->
+              <g fill="#816736">
+                <rect x="195" y="11" width="3" height="22" rx="1" />
+                <rect x="202" y="7" width="3" height="30" rx="1" />
+                <rect x="209" y="13" width="3" height="18" rx="1" />
+                <rect x="216" y="9" width="3" height="26" rx="1" />
+                <rect x="223" y="15" width="3" height="14" rx="1" />
+              </g>
+              <g fill="#394352">
+                <rect x="230" y="19" width="3" height="6" rx="1" />
+                <rect x="237" y="14" width="3" height="16" rx="1" />
+                <rect x="244" y="10" width="3" height="24" rx="1" />
+                <rect x="251" y="8" width="3" height="28" rx="1" />
+                <rect x="258" y="12" width="3" height="20" rx="1" />
+                <rect x="265" y="15" width="3" height="14" rx="1" />
+                <rect x="272" y="11" width="3" height="22" rx="1" />
+                <rect x="279" y="7" width="3" height="30" rx="1" />
+                <rect x="286" y="13" width="3" height="18" rx="1" />
+                <rect x="293" y="18" width="3" height="8" rx="1" />
+                <rect x="300" y="14" width="3" height="16" rx="1" />
+                <rect x="307" y="10" width="3" height="24" rx="1" />
+                <rect x="314" y="12" width="3" height="20" rx="1" />
+                <rect x="321" y="16" width="3" height="12" rx="1" />
+                <rect x="328" y="11" width="3" height="22" rx="1" />
+                <rect x="335" y="9" width="3" height="26" rx="1" />
+                <rect x="342" y="14" width="3" height="16" rx="1" />
+                <rect x="349" y="17" width="3" height="10" rx="1" />
+                <rect x="356" y="15" width="3" height="14" rx="1" />
+                <rect x="363" y="19" width="3" height="6" rx="1" />
+                <rect x="370" y="18" width="3" height="8" rx="1" />
+              </g>
+
+              <!-- Playhead Needle -->
+              <line x1="192" y1="0" x2="192" y2="44" stroke="#f2c45a" stroke-width="1.8" />
+              <polygon points="187,0 197,0 192,6" fill="#f2c45a" />
+            </svg>
+          </div>
+
+          <div class="transport-foot">
+            <span>Cut <strong>04:18–04:46</strong></span>
+            <span>Crop <strong>9:16 center</strong></span>
+            <span>Captions <strong>ASS sync</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Clipper Inspector, Step Timeline, Transcript & Approval Gate -->
+      <main class="inspector">
+        <!-- Source Header -->
+        <div class="inspector-head">
+          <div>
+            <p class="insp-eyebrow">CLIPPER VIEW · SOURCE VIA YT-DLP</p>
+            <h2 class="insp-title">Abyssal Optics — Seminar #14</h2>
+          </div>
+          <div class="source-chips">
+            <span class="src-chip">48:12 source</span>
+            <span class="src-chip">faster-whisper</span>
+            <span class="src-chip">3 clips selected</span>
+          </div>
+        </div>
+
+        <!-- Step Timeline -->
+        <section class="stepper-card" aria-label="Clipper pipeline step timeline">
+          <ol class="stepper-list">
+            <li class="step is-done">
+              <div class="step-top">
+                <span class="step-name">Transcript</span>
+                <span class="step-icon is-done" aria-label="Completed">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                </span>
+              </div>
+              <span class="step-sub">faster-whisper</span>
+            </li>
+
+            <li class="step-arrow" aria-hidden="true">→</li>
+
+            <li class="step is-done">
+              <div class="step-top">
+                <span class="step-name">Selection</span>
+                <span class="step-icon is-done" aria-label="Completed">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                </span>
+              </div>
+              <span class="step-sub">Claude · 3 hits</span>
+            </li>
+
+            <li class="step-arrow" aria-hidden="true">→</li>
+
+            <li class="step is-done">
+              <div class="step-top">
+                <span class="step-name">Cut</span>
+                <span class="step-icon is-done" aria-label="Completed">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                </span>
+              </div>
+              <span class="step-sub">04:18–04:46</span>
+            </li>
+
+            <li class="step-arrow" aria-hidden="true">→</li>
+
+            <li class="step is-done">
+              <div class="step-top">
+                <span class="step-name">9:16 Crop</span>
+                <span class="step-icon is-done" aria-label="Completed">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                </span>
+              </div>
+              <span class="step-sub">1080×1920</span>
+            </li>
+
+            <li class="step-arrow" aria-hidden="true">→</li>
+
+            <li class="step is-done">
+              <div class="step-top">
+                <span class="step-name">Captions</span>
+                <span class="step-icon is-done" aria-label="Completed">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                </span>
+              </div>
+              <span class="step-sub">ASS karaoke</span>
+            </li>
+
+            <li class="step-arrow" aria-hidden="true">→</li>
+
+            <li class="step is-current">
+              <div class="step-top">
+                <span class="step-name">Approval</span>
+                <span class="step-icon is-gate" aria-label="Pending human review">
+                  <svg width="7" height="7" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="4.5" /></svg>
+                </span>
+              </div>
+              <span class="step-sub">Human gate</span>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Timestamped Transcript with LLM-Selected Moments -->
+        <section class="transcript-panel" aria-label="Transcript with LLM selected segments">
+          <div class="transcript-head">
+            <div class="th-left">
+              <h3 class="th-title">Transcript &amp; LLM Selection</h3>
+              <span class="th-tag">faster-whisper · word timings</span>
+            </div>
+            <div class="th-right">
+              <span>2 clips in view</span>
+              <span class="sync-badge">
+                <span class="dot-amber" aria-hidden="true"></span>
+                Synced @ 04:32
+              </span>
+            </div>
+          </div>
+
+          <div class="transcript-body">
+            <!-- Unselected Context Line -->
+            <div class="t-context">
+              <span class="t-time">04:08</span>
+              <p class="t-text-muted">Past two hundred meters, solar irradiance fades quickly enough that photosynthesis stops altogether.</p>
+              <span class="t-skip-note">context</span>
+            </div>
+
+            <!-- Active LLM-Selected Segment #02 -->
+            <article class="segment-card">
+              <div class="seg-head">
+                <div class="seg-head-left">
+                  <span class="seg-id">Clip #02 · Selected</span>
+                  <span class="seg-range">04:18 – 04:46</span>
+                  <span class="seg-dur">(28.4 s)</span>
+                </div>
+                <div class="seg-head-right">
+                  <span class="reason-pill">Self-contained hook · clean breath cuts</span>
+                  <span class="score-badge">94 / 100</span>
+                </div>
+              </div>
+
+              <div class="seg-lines">
+                <div class="seg-row">
+                  <span class="seg-time">04:18</span>
+                  <p class="seg-text">People picture the midnight zone as pitch black, yet surveys found seventy-six percent of deep-sea animals generate their own light.</p>
+                </div>
+
+                <div class="seg-row is-playing">
+                  <span class="seg-time">04:32</span>
+                  <p class="seg-text">Unlike a hot bulb filament, <span class="active-phrase">they make cold light</span> through a luciferin reaction that wastes less than five percent as heat.</p>
+                  <span class="playing-pill">Previewing</span>
+                </div>
+
+                <div class="seg-row">
+                  <span class="seg-time">04:41</span>
+                  <p class="seg-text">A kilometer down, that spark works as a lure for prey and as counter-illumination to erase your own silhouette from below.</p>
+                </div>
+              </div>
+
+              <div class="seg-rationale">
+                <strong>LLM Reason (Claude):</strong>
+                <span>Opens on a misconception, backs it with a concrete ratio (76%), and closes cleanly on a natural pause for 9:16 export.</span>
+              </div>
+            </article>
+
+            <!-- Unselected Context Line -->
+            <div class="t-context">
+              <span class="t-time">04:49</span>
+              <p class="t-text-muted">Now compare those emission peaks against the spectral curve plotted on the right-hand chart of slide nine.</p>
+              <span class="t-skip-note">slide-dependent</span>
+            </div>
+
+            <!-- Secondary LLM-Selected Segment #03 -->
+            <article class="segment-card is-secondary">
+              <div class="seg-head">
+                <div class="seg-head-left">
+                  <span class="seg-id is-sec">Clip #03 · Selected</span>
+                  <span class="seg-range">05:06 – 05:30</span>
+                  <span class="seg-dur">(24.0 s)</span>
+                </div>
+                <div class="seg-head-right">
+                  <span class="reason-pill">Clear visual analogy · high retention arc</span>
+                  <span class="score-badge is-sec">88 / 100</span>
+                </div>
+              </div>
+              <div class="seg-lines">
+                <div class="seg-row">
+                  <span class="seg-time">05:06</span>
+                  <p class="seg-text">Red wavelengths vanish within the first ten meters of ocean water, so deep-sea species evolved bright crimson bodies to become invisible.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Prominent Human Approval Gate -->
+        <section class="approval-dock" aria-label="Manual approval gate">
+          <div class="approval-top">
+            <div class="approval-copy">
+              <div class="approval-eyebrow-row">
+                <span class="approval-eyebrow">Human Approval Gate</span>
+                <span class="no-auto-tag">No Auto-Upload</span>
+              </div>
+              <p class="approval-note">
+                Finished renders stop in the local review queue. Approving stages this clip for manual posting — nothing uploads automatically.
+              </p>
+            </div>
+
+            <div class="qa-strip" aria-label="Automated pre-review checks">
+              <span class="qa-pill">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                1080×1920
+              </span>
+              <span class="qa-pill">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                -14.1 LUFS
+              </span>
+              <span class="qa-pill">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                ASS Sync
+              </span>
+              <span class="qa-pill">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                Fact-Check
+              </span>
+            </div>
+          </div>
+
+          <div class="approval-actions">
+            <div class="export-target">
+              <span>Stage to: <strong>output/review/approved/clip_02.mp4</strong></span>
+              <span class="export-sub">JSON metadata + cover frame bundled for manual upload</span>
+            </div>
+
+            <div class="btn-row">
+              <span class="btn btn-reject">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+                Reject
+              </span>
+              <span class="btn btn-approve">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                Approve for Manual Post
+              </span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
