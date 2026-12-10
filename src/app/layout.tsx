@@ -23,7 +23,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 const title = "Talha Çağlar · AI Engineering Portfolio";
 const description =
-  "Final-year computer engineering student building AI tools in Python, including a bank statement analyzer and a Gemini chat app using MCP.";
+  "Final-year computer engineering student who loves building apps, tools and projects with AI, and is always open to learning something new.";
 
 export const metadata: Metadata = {
   title: { default: title, template: "%s · Talha Çağlar" },

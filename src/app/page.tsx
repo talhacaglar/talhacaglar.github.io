@@ -9,7 +9,7 @@ import { roles } from "@/data/background";
 import { certifications } from "@/data/certifications";
 import { courses } from "@/data/learning";
 import { featuredProjects, otherProjects, projectCount } from "@/data/projects";
-import { cv, EMAIL, socials } from "@/data/site";
+import { EMAIL, socials } from "@/data/site";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -61,9 +61,8 @@ export default function Home() {
             <div>
               <h1 className="hero-name rise">Talha Çağlar</h1>
               <p className="hero-lead rise">
-                I&apos;m a final-year computer engineering student building AI tools in Python. My projects include a
-                bank statement analyzer that validates model responses and a Gemini chat app that uses MCP to work with
-                sample documents from the terminal.
+                I&apos;m a final-year computer engineering student who loves building apps, tools and projects with AI,
+                and I&apos;m always open to learning something new.
               </p>
             </div>
 
@@ -246,22 +245,8 @@ export default function Home() {
           </div>
           <div>
             <p className="m-0 text-[0.9375rem] text-body-inv">
-              Based in Bursa, Türkiye. I expect to graduate in June 2027, and I&apos;m open to AI engineering
-              internships and junior roles.
+              I expect to graduate in June 2027, and I&apos;m open to AI engineering internships and junior roles.
             </p>
-            <div className="contact-pills">
-              <a href={cv.en} download className="contact-pill">
-                CV in English
-              </a>
-              <a href={cv.tr} download hrefLang="tr" className="contact-pill">
-                CV in Turkish
-              </a>
-              {socials.map((social) => (
-                <a key={social.label} href={social.href} {...external} className="contact-pill">
-                  {social.label}
-                </a>
-              ))}
-            </div>
           </div>
         </section>
       </main>

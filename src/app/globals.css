@@ -998,28 +998,9 @@
     color: var(--accent-dark);
   }
 
-  .contact-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.1rem;
-  }
 
-  .contact-pill {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    padding: 0.45rem 0.75rem;
-    border-radius: 8px;
-    border: 1px solid var(--border-dark);
-    background: var(--tile-dark-well);
-    color: var(--ink-inv);
-    transition: border-color 140ms, color 140ms;
-  }
 
-  .contact-pill:hover {
-    border-color: var(--accent-dark);
-    color: var(--accent-dark);
-  }
+
 
   /* Footer */
   .site-footer {
@@ -1040,6 +1021,21 @@
 
   .site-footer a:hover {
     color: var(--accent);
+  }
+
+  .footer-icon {
+    display: inline-flex;
+    width: 2.25rem;
+    height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: color 140ms, background-color 140ms;
+  }
+
+  .site-footer .footer-icon:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--border) 45%, transparent);
   }
 
   .rise {
@@ -1128,7 +1124,7 @@
     .btn,
     .tile,
     .tile-dark,
-    .contact-pill,
+    .footer-icon,
     .contact-email {
       transition-duration: 0.01ms;
     }
