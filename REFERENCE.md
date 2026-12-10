@@ -35,8 +35,7 @@ sticky plain top bar.
   Bento (8-col intro + 4-col status and current learning focus), Projects Bento,
   4-column horizontal Experience track, 6/6 Learning bento, 5-column Certificate
   wall, and a full-width dark Contact anchor. `/projects/` uses the same V4
-  system for Selected, hairline-divided rows in a white tile for More, and a
-  Contributions tile
+  system for Selected and hairline-divided rows in a white tile for More
 - Bento layout config (column spans and light/dark/horizontal variants) lives in
   `src/components/Projects.tsx`, keyed by `project.id`, with a 4-column light
   fallback for future additions. Both primary showcases (`akilli-ekstre` and

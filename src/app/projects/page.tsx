@@ -3,12 +3,12 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { ProjectGrid, ProjectRows } from "@/components/Projects";
-import { external, Section } from "@/components/Section";
+import { Section } from "@/components/Section";
 import { featuredProjects, otherProjects, projectCount } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "AI projects, Linux desktop apps and open-source contributions by Talha Çağlar.",
+  description: "AI projects, Linux desktop apps and developer tools by Talha Çağlar.",
   alternates: { canonical: "/projects/" },
 };
 
@@ -68,25 +68,6 @@ export default function ProjectsPage() {
           <ProjectRows projects={otherProjects} />
         </Section>
 
-        <Section title="Contributions" meta={<span className="mono">Open source</span>}>
-          <article className="tile tile-link-hover">
-            <div className="p-head">
-              <h3 className="p-title">
-                <a href="https://github.com/fornhere/orvant/pull/5" {...external}>
-                  Orvant pull request #5
-                </a>
-              </h3>
-              <div className="p-links">
-                <a href="https://github.com/fornhere/orvant/pull/5" {...external}>
-                  github
-                </a>
-              </div>
-            </div>
-            <p className="p-desc mt-2 max-w-[78ch]">
-              Submitted a fix and regression test to keep cancelled tasks from triggering project-wide warnings.
-            </p>
-          </article>
-        </Section>
       </main>
       <Footer />
     </>
