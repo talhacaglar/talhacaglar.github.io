@@ -23,8 +23,8 @@ export interface Project {
 
 /**
  * The home page, strongest first: the first three are the animated cards,
- * the rest are one line each. Every featured project has a mark (src/data/logos.ts)
- * and an animated drawing (src/lib/emblems.js).
+ * the rest are one line each. Every featured project has an animated drawing
+ * (src/lib/emblems.js, listed in src/data/emblems.ts).
  */
 export const featuredProjects: Project[] = [
   {

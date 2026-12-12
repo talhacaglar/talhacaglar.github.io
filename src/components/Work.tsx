@@ -3,20 +3,8 @@ import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
 import { Emblem } from "@/components/Emblem";
 import { GithubIcon } from "@/components/ui/icons";
-import { hasEmblem, LOGOS } from "@/data/logos";
+import { hasEmblem } from "@/data/emblems";
 import { projectHref, stackTells, type Project } from "@/data/projects";
-
-/** The project's line mark, or its initial for projects that have none. */
-export function Logo({ project }: { project: Project }) {
-  const svg = LOGOS[project.id];
-  return svg ? (
-    <span className="logo" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />
-  ) : (
-    <span className="logo" aria-hidden="true">
-      <span className="initial">{project.name[0].toUpperCase()}</span>
-    </span>
-  );
-}
 
 /** Where the code is: the AUR install command, "open source", or the status. */
 function Chip({ project }: { project: Project }) {
@@ -38,8 +26,7 @@ function Chip({ project }: { project: Project }) {
 
 /**
  * A project card: its animated drawing (or, for projects without one, its
- * picture), the mark on its edge, name, one line and the stack. The title link
- * covers the card.
+ * picture), name, one line and the stack. The title link covers the card.
  */
 export function ProjectCard({ project, offset = 0 }: { project: Project; offset?: number }) {
   const drawn = hasEmblem(project.id);
@@ -61,8 +48,7 @@ export function ProjectCard({ project, offset = 0 }: { project: Project; offset?
         )}
         {!drawn && project.visual && <span className="vis mono">{project.visual}</span>}
       </div>
-      <div className={drawn ? "body" : "body bare"}>
-        {drawn && <Logo project={project} />}
+      <div className="body">
         <div className="card-title">
           <h3>
             <Link href={projectHref(project)}>{project.name}</Link>

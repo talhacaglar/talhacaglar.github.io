@@ -6,8 +6,7 @@ import { CopyButton } from "@/components/CopyButton";
 import { Emblem } from "@/components/Emblem";
 import { external } from "@/components/links";
 import { GithubIcon } from "@/components/ui/icons";
-import { Logo } from "@/components/Work";
-import { hasEmblem } from "@/data/logos";
+import { hasEmblem } from "@/data/emblems";
 import { allProjects, projectHref } from "@/data/projects";
 
 /** Static export: only the pages listed below exist. */
@@ -60,11 +59,8 @@ export default async function ProjectPage({ params }: Props) {
       <div className="p-top">
         <div>
           <div className="p-title">
-            <Logo project={project} />
-            <div>
-              <h1>{project.name}</h1>
-              <p className="kind mono">{kind}</p>
-            </div>
+            <h1>{project.name}</h1>
+            <p className="kind mono">{kind}</p>
           </div>
           <p className="desc">{project.description}</p>
           {project.url ? (
@@ -147,14 +143,12 @@ export default async function ProjectPage({ params }: Props) {
 
       <nav className="pager" aria-label="More projects">
         <Link href={projectHref(previous)}>
-          <Logo project={previous} />
           <span>
             <small className="mono">← previous</small>
             <b>{previous.name}</b>
           </span>
         </Link>
         <Link className="next" href={projectHref(next)}>
-          <Logo project={next} />
           <span>
             <small className="mono">next →</small>
             <b>{next.name}</b>
