@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C · Split — Talha Çağlar</title>
+  <link rel="icon" type="image/svg+xml" href="../../public/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!--
+    Variant C: pure black, two columns. The left column (name, intro, section
+    links, contact) stays put while the right column scrolls. Projects are a
+    still two-up grid of screenshots instead of a moving reel. IBM Plex Sans
+    and Plex Mono.
+  -->
+  <style>
+    :root {
+      --bg: #000;
+      --card: #0e0e0e;
+      --line: #1c1c1c;
+      --text: #f0f0f0;
+      --muted: #9a9a9a;
+      --faint: #626262;
+      --blue: #4f7cff;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); color: var(--text); font: 400 15px/1.6 "IBM Plex Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+    body { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--blue); color: #000; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 3px; }
+
+    .page { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 72px; max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+    /* Left rail */
+    .rail { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; padding: 56px 0 32px; }
+    .rail h1 { margin: 0; font-size: 17px; font-weight: 500; }
+    .rail .role { margin: 2px 0 0; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+    .rail .lead { margin: 20px 0 0; color: var(--muted); font-size: 14.5px; }
+    .rail .status { margin: 14px 0 0; font-size: 13.5px; color: var(--text); }
+    .rail .status::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--blue); vertical-align: 2px; }
+    .toc { list-style: none; margin: 40px 0 0; padding: 0; font-family: var(--mono); font-size: 12.5px; }
+    .toc a { display: flex; align-items: center; gap: 10px; padding: 5px 0; color: var(--faint); transition: color .15s; }
+    .toc a::before { content: ""; width: 14px; height: 1px; background: currentColor; transition: width .2s; }
+    .toc a:hover, .toc a.on { color: var(--text); }
+    .toc a.on::before { width: 28px; background: var(--blue); }
+    .rail-foot { margin-top: auto; display: flex; align-items: center; gap: 4px; }
+    .rail-foot a { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; color: var(--muted); transition: color .15s, background .15s; }
+    .rail-foot a:hover { color: var(--text); background: #111; }
+    .rail-foot svg { width: 16px; height: 16px; }
+    .rail-foot .cv { width: auto; margin-left: auto; padding: 0 12px; font-family: var(--mono); font-size: 12px; box-shadow: inset 0 0 0 1px var(--line); }
+
+    /* Right column */
+    .main { padding: 56px 0 0; min-width: 0; }
+    section { scroll-margin-top: 40px; }
+    section + section { margin-top: 88px; }
+    .head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+    h2 { margin: 0; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--faint); text-transform: lowercase; }
+    .head a { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .head a:hover { color: var(--blue); }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+    .card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; background: var(--card); box-shadow: 0 0 0 1px var(--line); transition: filter .3s; filter: grayscale(.35) brightness(.9); }
+    .card:hover img { filter: none; }
+    .card .t { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; }
+    .card b { font-weight: 500; font-size: 14.5px; }
+    .card:hover b { color: var(--blue); }
+    .card .tag { font-family: var(--mono); font-size: 11px; color: var(--faint); }
+    .card p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+
+    .rows { list-style: none; margin: 0; padding: 0; }
+    .rows li { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 10px 0; }
+    .rows .d { font-family: var(--mono); font-size: 12px; color: var(--faint); padding-top: 2px; font-variant-numeric: tabular-nums; }
+    .rows b { font-weight: 500; }
+    .rows a:hover b { color: var(--blue); }
+    .rows p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .field { position: relative; height: 340px; margin-top: 64px; overflow: hidden; touch-action: pan-y; }
+    .field canvas { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
+
+    @media (max-width: 900px) {
+      .page { grid-template-columns: 1fr; gap: 0; padding: 0 20px; }
+      .rail { position: static; height: auto; padding-top: 40px; }
+      .toc { display: none; }
+      .rail-foot { margin-top: 24px; }
+      .main { padding-top: 56px; }
+    }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      .rows li { grid-template-columns: 1fr; gap: 0; }
+      .field { height: 240px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside class="rail">
+      <h1 id="name"></h1>
+      <p class="role">computer engineering · 2027</p>
+      <p class="lead" id="lead"></p>
+      <p class="status" id="status"></p>
+      <ul class="toc">
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#experience">experience</a></li>
+        <li><a href="#learning">learning</a></li>
+        <li><a href="#certificates">certificates</a></li>
+      </ul>
+      <div class="rail-foot" id="rail-foot"></div>
+    </aside>
+
+    <main class="main">
+      <section id="projects">
+        <div class="head"><h2>Projects</h2><a href="#">all <span id="count"></span> →</a></div>
+        <div class="grid" id="grid"></div>
+      </section>
+      <section id="experience">
+        <div class="head"><h2>Experience</h2></div>
+        <ul class="rows" id="roles"></ul>
+      </section>
+      <section id="learning">
+        <div class="head"><h2>Learning</h2></div>
+        <ul class="rows" id="learn"></ul>
+      </section>
+      <section id="certificates">
+        <div class="head"><h2>Certificates</h2></div>
+        <ul class="rows" id="certs"></ul>
+      </section>
+    </main>
+  </div>
+
+  <footer class="field" id="field"></footer>
+
+  <script src="data.js?v=2"></script>
+  <script src="field.js?v=4"></script>
+  <script>
+    const S = window.SITE, I = window.ICONS, $ = (id) => document.getElementById(id);
+    const ext = 'target="_blank" rel="noopener noreferrer"';
+    $("name").textContent = S.name;
+    $("lead").textContent = S.lead;
+    $("status").textContent = S.status;
+    $("count").textContent = S.projectCount;
+
+    $("rail-foot").innerHTML =
+      S.socials.map((s) => `<a href="${s.href}" ${ext} aria-label="${s.label}" title="${s.label}">${I[s.label]}</a>`).join("") +
+      `<a href="mailto:${S.email}" aria-label="Email" title="${S.email}">${I.Email}</a>` +
+      `<a class="cv" href="${S.cv.en}">CV</a>`;
+
+    $("grid").innerHTML = S.projects.map((p) => `
+      <a class="card" href="${p.url || "#"}" ${p.url ? ext : ""}>
+        <img src="../../public/projects/${p.img}" alt="${esc(p.name)} preview" loading="lazy">
+        <div class="t"><b>${esc(p.name)}</b><span class="tag">${p.tag ? esc(p.tag) : ""}</span></div>
+        <p>${esc(p.short)}</p>
+      </a>`).join("");
+    $("roles").innerHTML = S.roles.map((r) =>
+      `<li><span class="d">${r.date}</span><div><b>${esc(r.company)}</b><p>${esc(r.role)}</p></div></li>`).join("");
+    $("learn").innerHTML = S.learning.map((c) =>
+      `<li><span class="d">${c.status}</span><a href="${c.href}" ${ext}><b>${esc(c.title)}</b><p>${esc(c.provider)}</p></a></li>`).join("");
+    $("certs").innerHTML = S.certs.map((c) => {
+      const body = `<b>${esc(c.name)}</b><p>${esc(c.by)}</p>`;
+      return `<li><span class="d">${c.date}</span>${c.href ? `<a href="${c.href}" ${ext}>${body}</a>` : `<div>${body}</div>`}</li>`;
+    }).join("");
+
+    // Highlight the section currently in view.
+    const links = [...document.querySelectorAll(".toc a")];
+    const spy = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting)
+        links.forEach((a) => a.classList.toggle("on", a.hash === "#" + e.target.id));
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    document.querySelectorAll("main section").forEach((s) => spy.observe(s));
+
+    mountField($("field"), { palette: "dark", pitch: 5, dot: 2 });
+  </script>
+</body>
+</html>

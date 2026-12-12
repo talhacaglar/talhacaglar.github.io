@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A · Column — Talha Çağlar</title>
+  <link rel="icon" type="image/svg+xml" href="../../public/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!--
+    Variant A: one narrow dark column, close to the reference.
+    Inter for text, Geist Mono for dates and tags. Projects run as a slow,
+    pausable reel of screenshots; everything else is plain rows.
+  -->
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --raised: #161616;
+      --line: #1f1f1f;
+      --text: #ededed;
+      --muted: #a1a1a1;
+      --faint: #6b6b6b;
+      --blue: #6e8ff0;
+      --mono: "Geist Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); color: var(--text); font: 400 15px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+    body { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: #2845d6; color: #fff; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+
+    .wrap { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top bar */
+    .bar { position: sticky; top: 12px; z-index: 10; margin-top: 12px; }
+    .bar-inner { display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 8px 0 16px; border-radius: 12px; background: rgba(14,14,14,.72); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px var(--line); }
+    .bar-name { font-family: var(--mono); font-size: 14px; font-weight: 500; }
+    .bar-name::after { content: ""; display: inline-block; width: 7px; height: 14px; margin-left: 3px; vertical-align: -2px; background: var(--text); animation: caret 1.1s steps(1) infinite; }
+    @keyframes caret { 50% { opacity: 0; } }
+    .bar nav { display: flex; gap: 2px; }
+    .bar nav a { padding: 6px 10px; border-radius: 8px; font-size: 13px; color: var(--muted); transition: color .15s, background .15s; }
+    .bar nav a:hover { color: var(--text); background: rgba(255,255,255,.05); }
+
+    /* Intro */
+    .intro { padding: 88px 0 0; }
+    h1 { margin: 0; font-size: 18px; line-height: 24px; font-weight: 500; letter-spacing: -.01em; }
+    .lead { margin: 10px 0 0; color: var(--muted); max-width: 54ch; }
+    .status { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 13px; color: var(--muted); }
+    .status i { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+    .actions { display: flex; gap: 8px; margin-top: 22px; }
+    .btn { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; font-size: 13px; box-shadow: inset 0 0 0 1px var(--line); color: var(--text); transition: background .15s; }
+    .btn:hover { background: rgba(255,255,255,.05); }
+    .btn.primary { background: #2845d6; box-shadow: none; color: #fff; }
+    .btn.primary:hover { background: #3152e6; }
+
+    /* Sections */
+    section { margin-top: 72px; scroll-margin-top: 80px; }
+    .head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+    h2 { margin: 0; font-size: 14.5px; font-weight: 500; }
+    .meta { font-family: var(--mono); font-size: 11px; color: var(--faint); }
+    .meta a:hover { color: var(--text); }
+
+    /* Reel */
+    .reel { position: relative; overflow: hidden; border-radius: 10px; }
+    .track { display: flex; gap: 10px; width: max-content; padding-right: 10px; animation: reel 80s linear infinite; }
+    .reel:hover .track, .reel:focus-within .track, .reel[data-paused] .track { animation-play-state: paused; }
+    @keyframes reel { to { transform: translateX(-50%); } }
+    .tile { position: relative; flex: none; width: 360px; height: 203px; border-radius: 10px; overflow: hidden; background: var(--raised); }
+    .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,0,0,1); }
+    .tile:hover img { transform: scale(1.03); }
+    .tile span { position: absolute; left: 10px; bottom: 10px; padding: 3px 9px; border-radius: 99px; font-size: 12px; background: rgba(10,10,10,.6); backdrop-filter: blur(10px); opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .25s; }
+    .tile:hover span, .tile:focus-visible span { opacity: 1; transform: none; }
+    .toggle { position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 50%; color: var(--text); background: rgba(10,10,10,.55); backdrop-filter: blur(10px); cursor: pointer; }
+    .toggle svg { width: 12px; height: 12px; }
+    .reel:not([data-paused]) .play, .reel[data-paused] .pause { display: none; }
+
+    /* Rows */
+    .rows { list-style: none; margin: 0; padding: 0; }
+    .rows li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
+    .rows li:last-child { border-bottom: 1px solid var(--line); }
+    .rows strong { display: block; font-weight: 500; font-size: 14.5px; }
+    .rows small { display: block; font-size: 13px; color: var(--muted); }
+    .rows .date { flex: none; font-family: var(--mono); font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+    .rows a:hover strong { color: var(--blue); }
+    .tag { margin-left: 6px; padding: 0 5px; border-radius: 4px; font-family: var(--mono); font-size: 10px; color: var(--faint); box-shadow: inset 0 0 0 1px var(--line); vertical-align: 1px; }
+    .tag.now { color: var(--blue); box-shadow: inset 0 0 0 1px rgba(110,143,240,.35); }
+
+    /* Contact */
+    .contact a, .contact button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 0; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .contact > :last-child { border-bottom: 1px solid var(--line); }
+    .ico { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: var(--raised); color: var(--muted); }
+    .ico svg { width: 15px; height: 15px; }
+    .contact .grow { flex: 1; }
+    .contact strong { display: block; font-weight: 500; font-size: 14px; }
+    .contact small { display: block; font-size: 12px; color: var(--faint); }
+    .go { width: 14px; height: 14px; color: var(--faint); transition: color .15s, transform .15s; }
+    .contact a:hover .go { color: var(--text); transform: translate(1px,-1px); }
+    .copy { font-family: var(--mono); font-size: 11px; color: var(--faint); padding: 2px 8px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line); }
+
+    /* Footer field */
+    .field { position: relative; height: 320px; margin-top: 56px; overflow: hidden; touch-action: pan-y; }
+    .field canvas { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(transparent, #000 50%); mask-image: linear-gradient(transparent, #000 50%); }
+    .colophon { position: absolute; left: 0; right: 0; top: 0; z-index: 1; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: rgba(237,237,237,.55); pointer-events: none; }
+
+    .rise { animation: rise .62s cubic-bezier(.22,1,.36,1) both; }
+    .rise:nth-child(2) { animation-delay: .06s; } .rise:nth-child(3) { animation-delay: .12s; } .rise:nth-child(4) { animation-delay: .18s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+
+    @media (max-width: 560px) {
+      .bar nav a:nth-child(-n+2) { display: none; }
+      .tile { width: 280px; height: 158px; }
+      .field { height: 240px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .rise, .bar-name::after { animation: none; }
+      .track { animation: none; }
+      .reel { overflow-x: auto; }
+      .toggle { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap bar">
+    <div class="bar-inner">
+      <a class="bar-name" href="#">talha</a>
+      <nav aria-label="Primary">
+        <a href="#experience">Experience</a>
+        <a href="#learning">Learning</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <header class="intro">
+      <h1 class="rise" id="name"></h1>
+      <p class="lead rise" id="lead"></p>
+      <p class="status rise"><i></i><span id="status"></span></p>
+      <div class="actions rise">
+        <a class="btn primary" id="cv-en">CV · English</a>
+        <a class="btn" id="cv-tr">CV · Türkçe</a>
+      </div>
+    </header>
+
+    <section id="projects">
+      <div class="head"><h2>Projects</h2><span class="meta"><a href="#">All <span id="count"></span> projects →</a></span></div>
+      <div class="reel" data-reel>
+        <div class="track" id="track"></div>
+        <button class="toggle" type="button" aria-label="Pause the project reel" aria-pressed="false">
+          <svg class="pause" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1.5" width="2.6" height="9" rx=".6"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6"/></svg>
+          <svg class="play" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.8v8.4L10.2 6z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="head"><h2>Experience</h2></div>
+      <ul class="rows" id="roles"></ul>
+    </section>
+
+    <section id="learning">
+      <div class="head"><h2>Learning</h2></div>
+      <ul class="rows" id="learn"></ul>
+    </section>
+
+    <section id="certificates">
+      <div class="head"><h2>Certificates</h2><span class="meta" id="cert-count"></span></div>
+      <ul class="rows" id="certs"></ul>
+    </section>
+
+    <section id="contact">
+      <div class="head"><h2>Contact</h2></div>
+      <p class="lead" style="margin:0 0 14px">Email reaches me fastest, whether it's an internship, a project or a question.</p>
+      <div class="contact" id="contact-list"></div>
+    </section>
+  </main>
+
+  <footer class="field" id="field">
+    <div class="wrap colophon"><span>© 2026 Talha Çağlar</span><span>Bursa, Türkiye</span></div>
+  </footer>
+
+  <script src="data.js?v=2"></script>
+  <script src="field.js?v=4"></script>
+  <script>
+    const S = window.SITE, I = window.ICONS, $ = (id) => document.getElementById(id);
+    $("name").textContent = S.name;
+    $("lead").textContent = S.lead;
+    $("status").textContent = S.status;
+    $("cv-en").href = S.cv.en;
+    $("cv-tr").href = S.cv.tr;
+    $("count").textContent = S.projectCount;
+
+    // Reel: list twice so translateX(-50%) loops without a seam.
+    const tiles = S.projects.map((p) =>
+      `<a class="tile" href="${p.url || "#"}" ${p.url ? 'target="_blank" rel="noopener noreferrer"' : ""}><img src="../../public/projects/${p.img}" alt="${esc(p.name)} preview" draggable="false"><span>${esc(p.name)}</span></a>`
+    ).join("");
+    $("track").innerHTML = tiles + tiles.replaceAll('<a class="tile"', '<a class="tile" tabindex="-1" aria-hidden="true"');
+    const reel = document.querySelector("[data-reel]"), toggle = reel.querySelector(".toggle");
+    toggle.addEventListener("click", () => {
+      const paused = reel.toggleAttribute("data-paused");
+      toggle.setAttribute("aria-pressed", String(paused));
+      toggle.setAttribute("aria-label", paused ? "Play the project reel" : "Pause the project reel");
+    });
+
+    $("roles").innerHTML = S.roles.map((r) =>
+      `<li><div><strong>${esc(r.company)}</strong><small>${esc(r.role)}</small></div><span class="date">${r.date}</span></li>`).join("");
+    $("learn").innerHTML = S.learning.map((c) =>
+      `<li><a href="${c.href}" target="_blank" rel="noopener noreferrer"><strong>${esc(c.title)}<span class="tag ${c.status === "now" ? "now" : ""}">${c.status}</span></strong><small>${esc(c.provider)}</small></a></li>`).join("");
+    $("cert-count").textContent = S.certs.length;
+    $("certs").innerHTML = S.certs.map((c) => {
+      const body = `<strong>${esc(c.name)}</strong><small>${esc(c.by)}</small>`;
+      return `<li>${c.href ? `<a href="${c.href}" target="_blank" rel="noopener noreferrer">${body}</a>` : `<div>${body}</div>`}<span class="date">${c.date}</span></li>`;
+    }).join("");
+
+    $("contact-list").innerHTML =
+      S.socials.map((s) =>
+        `<a href="${s.href}" target="_blank" rel="noopener noreferrer"><span class="ico">${I[s.label]}</span><span class="grow"><strong>${s.handle}</strong><small>${s.label}</small></span><span class="go">${I.Arrow}</span></a>`).join("") +
+      `<button type="button" data-copy="${S.email}"><span class="ico">${I.Email}</span><span class="grow"><strong>${S.email}</strong><small>Email</small></span><span class="copy">Copy</span></button>`;
+    document.querySelector("[data-copy]").addEventListener("click", async (e) => {
+      const btn = e.currentTarget, label = btn.querySelector(".copy");
+      try { await navigator.clipboard.writeText(btn.dataset.copy); } catch { return; }
+      label.textContent = "Copied";
+      setTimeout(() => (label.textContent = "Copy"), 1600);
+    });
+
+    mountField($("field"), { palette: "dark" });
+  </script>
+</body>
+</html>
