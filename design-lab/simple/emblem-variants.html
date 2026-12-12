@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emblem variants — clar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet">
+  <!-- Current drawing next to three simpler ones, at the size of a home-page card. -->
+  <style>
+    :root { --font-fragment: "Fragment Mono"; --line: #202023; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0b0b0c; color: #ececee; font: 15px/1.6 "Hanken Grotesk", system-ui, sans-serif; }
+    main { max-width: 1340px; margin: 0 auto; padding: 40px 24px 80px; }
+    h1 { margin: 0; font-size: 21px; font-weight: 600; }
+    h2 { margin: 44px 0 14px; font-size: 15px; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    figure { margin: 0; }
+    .media { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: radial-gradient(circle at 50% 45%, #121726, #0c0d11 70%); box-shadow: inset 0 0 0 1px var(--line); }
+    .media::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 14px 14px; -webkit-mask-image: radial-gradient(circle at 50% 50%, #000, transparent 75%); mask-image: radial-gradient(circle at 50% 50%, #000, transparent 75%); }
+    .media canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    figcaption { margin-top: 8px; font: 12px "Fragment Mono", monospace; color: #a0a0a8; }
+    figcaption b { color: #3fd6ee; font-weight: 400; margin-right: 6px; }
+    .now figcaption b { color: #66666e; }
+    p.note { color: #a0a0a8; margin: 6px 0 0; }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Akıllı Ekstre and Short Video: simpler drawings</h1>
+    <p class="note">Left is what the site has now; A, B and C are the simpler options.</p>
+
+    <h2>Akıllı Ekstre</h2>
+    <div class="grid">
+      <figure class="now"><div class="media"><canvas data-now="akilli-ekstre"></canvas></div><figcaption><b>now</b>statement, totals and three sentences</figcaption></figure>
+      <figure><div class="media"><canvas data-v="ekstre-a"></canvas></div><figcaption><b>A</b>three totals; one drops into a sentence</figcaption></figure>
+      <figure><div class="media"><canvas data-v="ekstre-b"></canvas></div><figcaption><b>B</b>code adds it up; the LLM's sentence gets the number</figcaption></figure>
+      <figure><div class="media"><canvas data-v="ekstre-c"></canvas></div><figcaption><b>C</b>a receipt totals up; the LLM explains it</figcaption></figure>
+    </div>
+
+    <h2>Short Video Automation</h2>
+    <div class="grid">
+      <figure class="now"><div class="media"><canvas data-now="short-video"></canvas></div><figcaption><b>now</b>video, transcript and the short</figcaption></figure>
+      <figure><div class="media"><canvas data-v="video-a"></canvas></div><figcaption><b>A</b>a 9:16 window slides along and lifts out</figcaption></figure>
+      <figure><div class="media"><canvas data-v="video-b"></canvas></div><figcaption><b>B</b>the LLM picks two pieces; they become a clip</figcaption></figure>
+      <figure><div class="media"><canvas data-v="video-c"></canvas></div><figcaption><b>C</b>only the short: voice and captions</figcaption></figure>
+    </div>
+  </main>
+
+  <script type="module">
+    import { mountEmblem } from "../../src/lib/emblems.js";
+    import { mountVariant, drawVariantAt } from "./emblem-variants.js";
+    window.drawVariantAt = drawVariantAt;
+    document.querySelectorAll("[data-now]").forEach((c) => mountEmblem(c, c.dataset.now));
+    document.querySelectorAll("[data-v]").forEach((c) => mountVariant(c, c.dataset.v));
+  </script>
+</body>
+</html>
