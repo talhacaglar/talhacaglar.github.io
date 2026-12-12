@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Footer } from "@/components/Footer";
-import { Nav } from "@/components/Nav";
-import { VisualBadge } from "@/components/Projects";
-import { external } from "@/components/Section";
+import { CopyButton } from "@/components/CopyButton";
+import { Emblem } from "@/components/Emblem";
+import { external } from "@/components/links";
 import { GithubIcon } from "@/components/ui/icons";
+import { Logo } from "@/components/Work";
+import { hasEmblem } from "@/data/logos";
 import { allProjects, projectHref } from "@/data/projects";
 
 /** Static export: only the pages listed below exist. */
@@ -37,101 +38,129 @@ export default async function ProjectPage({ params }: Props) {
   const project = allProjects[index];
   const previous = allProjects[(index - 1 + allProjects.length) % allProjects.length];
   const next = allProjects[(index + 1) % allProjects.length];
-  const repo = project.url?.split("/").pop();
+  const repo = project.url?.replace("https://github.com/", "");
+  const kind = project.aur
+    ? "Open source · on the AUR"
+    : project.url
+      ? "Open source"
+      : (project.status ?? "Private");
 
   return (
-    <>
-      <Nav current="projects" />
-      <main id="main" className="wrap page-main">
-        <Link href="/projects/" className="back-link">
-          <span aria-hidden="true">←</span> All projects
-        </Link>
+    <main className="wrap" id="main">
+      <Link className="back mono" href="/#work">
+        ← all work
+      </Link>
 
-        <section className="hero-bento" aria-labelledby="project-title">
-          <div className="tile hero-main">
+      {hasEmblem(project.id) && (
+        <div className="hero">
+          <Emblem id={project.id} />
+        </div>
+      )}
+
+      <div className="p-top">
+        <div>
+          <div className="p-title">
+            <Logo project={project} />
             <div>
-              {project.status && <span className="badge">{project.status}</span>}
-              <h1 id="project-title" className="hero-name rise mt-3">
-                {project.name}
-              </h1>
-              <p className="hero-lead rise">{project.description}</p>
-            </div>
-
-            <div className="hero-btns rise">
-              {project.url ? (
-                <a href={project.url} {...external} className="btn btn-dark gap-2">
-                  <GithubIcon className="h-4 w-4" />
-                  View on GitHub
-                </a>
-              ) : (
-                <p className="m-0 text-sm text-muted">The source is in a private repository.</p>
-              )}
-              {project.aur && (
-                <a href={`https://aur.archlinux.org/packages/${project.aur}`} {...external} className="btn btn-light">
-                  AUR package
-                </a>
-              )}
+              <h1>{project.name}</h1>
+              <p className="kind mono">{kind}</p>
             </div>
           </div>
-
-          <aside className="tile-dark profile-tile hero-side" aria-label="Project details">
-            <ul className="profile-facts">
-              <li>
-                <span className="mono">Stack</span>
-                <strong>{project.stack.join(", ")}</strong>
-              </li>
-              {repo && (
-                <li>
-                  <span className="mono">Repository</span>
-                  <strong className="[overflow-wrap:anywhere]">{repo}</strong>
-                </li>
-              )}
+          <p className="desc">{project.description}</p>
+          {project.url ? (
+            <div className="actions">
+              <a className="btn primary" href={project.url} {...external}>
+                <GithubIcon />
+                View on GitHub
+              </a>
               {project.aur && (
-                <li>
-                  <span className="mono">AUR</span>
-                  <strong>{project.aur}</strong>
-                </li>
+                <CopyButton className="btn code" text={`yay -S ${project.aur}`} title="Copy install command">
+                  <span className="dollar">$</span>yay -S {project.aur}
+                </CopyButton>
               )}
-            </ul>
-          </aside>
-        </section>
-
-        {project.image && (
-          <figure className="tile project-figure">
-            <div className="p-media">
-              <Image
-                src={project.image.src}
-                alt={project.image.alt}
-                width={1600}
-                height={900}
-                sizes="(min-width: 1280px) 1240px, 94vw"
-                className="h-full w-full object-cover"
-                priority
-              />
-              <VisualBadge project={project} />
             </div>
-            <figcaption className="mono">
-              {project.visual === "concept"
-                ? "Concept prototype of the finished app. The repository is private, so this is not a screenshot of shipped software."
-                : project.visual === "illustration"
-                  ? "Illustration based on the project's README, not a screenshot."
-                  : project.image.alt}
-            </figcaption>
-          </figure>
-        )}
+          ) : (
+            <p className="private">
+              {project.status === "private repo"
+                ? "The source is in a private repository."
+                : "There is no public repository for this project."}
+            </p>
+          )}
+        </div>
 
-        <nav className="project-pager" aria-label="More projects">
-          <Link href={projectHref(previous)} className="tile tile-link-hover">
-            <span className="mono">← Previous</span>
-            <span className="p-title">{previous.name}</span>
-          </Link>
-          <Link href={projectHref(next)} className="tile tile-link-hover text-right">
-            <span className="mono">Next →</span>
-            <span className="p-title">{next.name}</span>
-          </Link>
-        </nav>
-      </main>
-      <Footer />
-    </>
+        <dl className="facts">
+          <div>
+            <dt className="mono">Stack</dt>
+            <dd>{project.stack.join(", ")}</dd>
+          </div>
+          {repo && (
+            <div>
+              <dt className="mono">Repository</dt>
+              <dd>
+                <a href={project.url} {...external}>
+                  {repo}
+                </a>
+              </dd>
+            </div>
+          )}
+          {project.aur && (
+            <div>
+              <dt className="mono">AUR</dt>
+              <dd>
+                <a href={`https://aur.archlinux.org/packages/${project.aur}`} {...external}>
+                  {project.aur}
+                </a>
+              </dd>
+            </div>
+          )}
+          {!project.url && (
+            <div>
+              <dt className="mono">Status</dt>
+              <dd>{project.status ?? "private"}</dd>
+            </div>
+          )}
+        </dl>
+      </div>
+
+      {project.image && (
+        <figure>
+          <div className="shot">
+            <Image
+              src={project.image.src}
+              alt={project.image.alt}
+              width={1600}
+              height={900}
+              sizes="(min-width: 1000px) 952px, 94vw"
+              priority={!hasEmblem(project.id)}
+            />
+            {project.visual && <span className="vis mono">{project.visual}</span>}
+          </div>
+          <figcaption className="mono">
+            {project.visual === "concept"
+              ? "Concept prototype of the finished app. The repository is private, so this is not a screenshot of shipped software."
+              : project.visual === "illustration"
+                ? "Illustration based on the project's README, not a screenshot."
+                : project.image.alt}
+          </figcaption>
+        </figure>
+      )}
+
+      <nav className="pager" aria-label="More projects">
+        <Link href={projectHref(previous)}>
+          <Logo project={previous} />
+          <span>
+            <small className="mono">← previous</small>
+            <b>{previous.name}</b>
+          </span>
+        </Link>
+        <Link className="next" href={projectHref(next)}>
+          <Logo project={next} />
+          <span>
+            <small className="mono">next →</small>
+            <b>{next.name}</b>
+          </span>
+        </Link>
+      </nav>
+    </main>
   );
 }

@@ -1,23 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, DM_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Fragment_Mono, Hanken_Grotesk } from "next/font/google";
+import { Bar } from "@/components/Bar";
+import { FieldFooter } from "@/components/FieldFooter";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const hanken = Hanken_Grotesk({
+  variable: "--font-hanken",
   subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+/** Everything that is data: dates, stacks, commands. The emblems draw with it too. */
+const fragmentMono = Fragment_Mono({
+  variable: "--font-fragment",
   subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-ibm-plex-mono",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500"],
+  weight: "400",
   display: "swap",
 });
 
@@ -67,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ecf0f1",
+  themeColor: "#0b0b0c",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -78,18 +76,17 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${bricolage.variable} ${dmSans.variable} ${ibmPlexMono.variable} antialiased`}
-    >
+    <html lang="en" className={`${hanken.variable} ${fragmentMono.variable}`}>
       <head>
         <link rel="icon" type="image/png" href="/favicon.png" />
       </head>
-      <body className="flex min-h-svh flex-col">
-        <a href="#main" className="skip-link">
+      <body>
+        <a href="#main" className="skip">
           Skip to content
         </a>
+        <Bar />
         {children}
+        <FieldFooter />
       </body>
     </html>
   );

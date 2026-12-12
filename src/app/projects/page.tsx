@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Footer } from "@/components/Footer";
-import { Nav } from "@/components/Nav";
-import { ProjectGrid, ProjectRows } from "@/components/Projects";
-import { Section } from "@/components/Section";
+import { ProjectRows } from "@/components/Work";
 import { featuredProjects, otherProjects, projectCount } from "@/data/projects";
 
 export const metadata: Metadata = {
@@ -13,63 +9,30 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  const aurCount = [...featuredProjects, ...otherProjects].filter((project) => project.aur).length;
-
   return (
-    <>
-      <Nav current="projects" />
-      <main id="main" className="wrap page-main">
-        <section className="hero-bento" aria-label="Projects overview">
-          <div className="tile hero-main">
-            <div>
-              <h1 className="hero-name rise">Projects</h1>
-              <p className="hero-lead rise">
-                AI projects, Linux desktop apps and developer tools. Each project has its own page, with GitHub
-                and Arch User Repository links where available.
-              </p>
-            </div>
+    <main className="wrap" id="main">
+      <div className="all-head">
+        <h1>All {projectCount} projects</h1>
+        <p>AI projects, Linux desktop apps and developer tools. Each one opens its own page, with GitHub and AUR links where they exist.</p>
+      </div>
 
-            <div className="hero-btns rise">
-              <Link href="/" className="btn btn-light">
-                <span aria-hidden="true">←</span>
-                Back to home
-              </Link>
-            </div>
-          </div>
+      <section>
+        <div className="head">
+          <span className="n mono">1</span>
+          <h2>Featured</h2>
+          <span className="meta mono">{featuredProjects.length}</span>
+        </div>
+        <ProjectRows projects={featuredProjects} full />
+      </section>
 
-          <aside className="tile-dark profile-tile hero-side" aria-label="Project archive summary">
-            <ul className="profile-facts">
-              <li>
-                <span className="mono">Total</span>
-                <strong>{projectCount} projects</strong>
-              </li>
-              <li>
-                <span className="mono">Selected</span>
-                <strong>{featuredProjects.length} featured</strong>
-              </li>
-              <li>
-                <span className="mono">More</span>
-                <strong>{otherProjects.length} more</strong>
-              </li>
-              <li>
-                <span className="mono">Packages</span>
-                <strong>{aurCount} on AUR</strong>
-              </li>
-            </ul>
-            <p className="profile-avail">Images that are not screenshots are labelled as concept prototypes or illustrations.</p>
-          </aside>
-        </section>
-
-        <Section title="Selected" meta={<span className="mono">{featuredProjects.length} featured</span>}>
-          <ProjectGrid projects={featuredProjects} />
-        </Section>
-
-        <Section title="More" meta={<span className="mono">{otherProjects.length} more</span>}>
-          <ProjectRows projects={otherProjects} />
-        </Section>
-
-      </main>
-      <Footer />
-    </>
+      <section>
+        <div className="head">
+          <span className="n mono">2</span>
+          <h2>More</h2>
+          <span className="meta mono">{otherProjects.length}</span>
+        </div>
+        <ProjectRows projects={otherProjects} full />
+      </section>
+    </main>
   );
 }
