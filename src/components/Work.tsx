@@ -6,13 +6,12 @@ import { LOGOS } from "@/data/logos";
 import { projectHref, stackTells, type Project } from "@/data/projects";
 
 /** The project's line mark, or its initial for projects that have none. */
-export function Logo({ project, small = false }: { project: Project; small?: boolean }) {
+export function Logo({ project }: { project: Project }) {
   const svg = LOGOS[project.id];
-  const className = small ? "logo sm" : "logo";
   return svg ? (
-    <span className={className} aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />
+    <span className="logo" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />
   ) : (
-    <span className={className} aria-hidden="true">
+    <span className="logo" aria-hidden="true">
       <span className="initial">{project.name[0].toUpperCase()}</span>
     </span>
   );
@@ -58,14 +57,13 @@ export function ProjectCard({ project, offset }: { project: Project; offset: num
   );
 }
 
-/** One line per project: mark, name, what it is, and the telling part of its stack. */
+/** One line per project: name, what it is, and the telling part of its stack. */
 export function ProjectRows({ projects, full = false }: { projects: Project[]; full?: boolean }) {
   return (
     <ul className="rows">
       {projects.map((project) => (
         <li key={project.id}>
           <Link className="row" href={projectHref(project)}>
-            <Logo project={project} small />
             <span className="nm">{project.name}</span>
             <span className={full ? "sh wrap-text" : "sh"}>{full ? project.description : (project.short ?? project.description)}</span>
             <span className="st mono">{stackTells(project)}</span>
