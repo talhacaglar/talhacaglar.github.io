@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K4 · side scroll — clar</title>
+  <link rel="icon" type="image/svg+xml" href="../../public/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="d.css?v=3">
+  <!--
+    K4: the full cards sit in one row that scrolls sideways (trackpad, shift+wheel,
+    swipe, or the arrow buttons), snapping to a card each time.
+    Everything outside the Work section is the same as d-tiling.html.
+  -->
+  <style>
+    /* Intro */
+    .intro { padding: 96px 0 0; max-width: 620px; }
+    h1 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 600; letter-spacing: -.015em; }
+    .lead { margin: 20px 0 0; color: var(--muted); }
+    .status { display: flex; align-items: center; gap: 10px; margin: 16px 0 0; font-size: 14.5px; }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--blue); }
+    .inline-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 22px; font-size: 14.5px; }
+    .inline-links a { color: var(--muted); border-bottom: 1px solid var(--line); transition: color .15s, border-color .15s; }
+    .inline-links a:hover { color: var(--text); border-color: var(--blue); }
+
+    /* Project cards */
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .card { position: relative; display: flex; flex-direction: column; border-radius: 12px; background: #101012; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .2s, transform .2s cubic-bezier(.2,0,0,1); }
+    .card:hover, .card:focus-within { box-shadow: inset 0 0 0 1px rgba(77,125,255,.55), 0 14px 36px rgba(0,0,0,.45); transform: translateY(-2px); }
+    /* The emblem: a looping drawing of what the project does (emblems.js). */
+    .media { position: relative; aspect-ratio: 16 / 10; border-radius: 12px 12px 0 0; overflow: hidden; background: radial-gradient(circle at 50% 45%, #121726, #0c0d11 70%); }
+    .media::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 14px 14px; -webkit-mask-image: radial-gradient(circle at 50% 50%, #000, transparent 75%); mask-image: radial-gradient(circle at 50% 50%, #000, transparent 75%); }
+    .media canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .body { flex: 1; display: flex; flex-direction: column; padding: 0 16px 14px; }
+    .body .logo { position: relative; margin: -22px 0 10px -2px; background: #0d1016; box-shadow: inset 0 0 0 1px #1f2a3a, 0 0 0 4px #101012; }
+    .body h3 { margin: 0; font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; }
+    /* The title link covers the whole card, image included (.card is the containing block). */
+    .body h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 12px; }
+    .card:hover h3 { color: #fff; }
+    .body p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+    .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 14px; }
+    .foot .stack { color: var(--faint); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .foot .chip { position: relative; z-index: 2; flex: none; }
+    .more-row { display: flex; justify-content: center; margin-top: 22px; }
+    .more-row a { color: var(--muted); border-bottom: 1px solid var(--line); font-size: 14px; }
+    .more-row a:hover { color: var(--text); border-color: var(--blue); }
+
+    .rail-wrap { position: relative; }
+    .cards.rail { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0; padding: 4px 2px 14px; margin: -4px -2px 0; scrollbar-width: thin; scrollbar-color: #2a2a30 transparent; overscroll-behavior-x: contain; }
+    .cards.rail .card { flex: 0 0 calc((100% - 36px) / 3.25); scroll-snap-align: start; }
+    .rail-wrap::after { content: ""; position: absolute; top: 0; right: 0; bottom: 14px; width: 60px; pointer-events: none; background: linear-gradient(to right, transparent, var(--bg)); transition: opacity .2s; }
+    .rail-wrap.end::after { opacity: 0; }
+    .arrows { display: flex; gap: 6px; margin-left: 14px; }
+    .arrows button { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); transition: color .15s, box-shadow .15s, opacity .15s; }
+    .arrows button:hover:not(:disabled) { color: var(--text); box-shadow: inset 0 0 0 1px #3a3a40; }
+    .arrows button:disabled { opacity: .35; cursor: default; }
+    @media (max-width: 900px) { .cards.rail .card { flex-basis: calc((100% - 18px) / 2.2); } }
+    @media (max-width: 560px) { .cards.rail .card { flex-basis: 82%; } .arrows { display: none; } }
+
+    /* Path */
+    .path { list-style: none; margin: 0; padding: 0; }
+    .path li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .path li:last-child { border-bottom: 1px solid var(--line); }
+    .path .d { color: var(--faint); padding-top: 2px; }
+    .path b { font-weight: 500; }
+    .path p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .sub { margin: 0 0 10px; color: var(--faint); }
+    .learn { list-style: none; margin: 0; padding: 0; }
+    .learn li + li { margin-top: 14px; }
+    .learn a b { font-weight: 500; }
+    .learn a:hover b { color: var(--blue); }
+    .learn small { display: block; font-size: 13px; color: var(--muted); }
+    .learn .st { margin-right: 6px; color: var(--blue); }
+    .certs { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+    .certs li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; }
+    .certs span:first-child { color: var(--muted); }
+    .certs a:hover { color: var(--text); }
+    .certs .d { flex: none; color: var(--faint); }
+
+    /* Contact */
+    .mail { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .mail a { font-size: clamp(20px, 3.4vw, 28px); font-weight: 500; letter-spacing: -.02em; border-bottom: 2px solid var(--blue); line-height: 1.25; }
+    .socials { display: flex; gap: 18px; margin-top: 18px; color: var(--muted); }
+    .socials a { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; }
+    .socials a:hover { color: var(--text); }
+    .socials svg { width: 15px; height: 15px; }
+
+    @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 820px) { .two { grid-template-columns: 1fr; gap: 40px; } }
+    @media (max-width: 560px) {
+      .cards { grid-template-columns: 1fr; }
+      .path li { grid-template-columns: 1fr; gap: 2px; }
+      .intro { padding-top: 64px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+  </style>
+</head>
+<body id="top">
+  <header class="wrap bar" id="bar"></header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1 id="name"></h1>
+      <p class="lead" id="lead"></p>
+      <p class="status" id="status"></p>
+      <div class="inline-links" id="links"></div>
+    </div>
+
+    <section id="work">
+      <div class="head"><span class="n mono">1</span><h2>Work</h2><span class="meta mono"><a href="#">all <span class="count"></span> projects →</a></span></div>
+      <div class="rail-wrap" id="rail-wrap"><div class="cards rail" id="cards"></div></div>
+      <div class="more-row"><a href="#">See all <span class="count"></span> projects</a></div>
+    </section>
+
+    <section id="path">
+      <div class="head"><span class="n mono">2</span><h2>Path</h2></div>
+      <ul class="path" id="roles"></ul>
+    </section>
+
+    <section id="learning">
+      <div class="head"><span class="n mono">3</span><h2>Learning</h2></div>
+      <div class="two">
+        <div><p class="sub mono">courses</p><ul class="learn" id="learn"></ul></div>
+        <div><p class="sub mono">certificates</p><ul class="certs" id="certs"></ul></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="head"><span class="n mono">4</span><h2>Contact</h2></div>
+      <div class="mail"><a id="mail"></a><button class="chip" type="button" id="copy-mail">copy</button></div>
+      <div class="socials" id="socials"></div>
+    </section>
+  </main>
+
+  <footer class="field" id="field">
+    <div class="wrap hint mono"><span>© 2026</span></div>
+  </footer>
+
+  <script src="data.js?v=4"></script>
+  <script src="logos.js?v=1"></script>
+  <script src="emblems.js?v=11"></script>
+  <script src="field.js?v=4"></script>
+  <script src="d-shared.js?v=4"></script>
+  <script>
+    const S = window.SITE, I = window.ICONS, L = window.LOGOS, $ = (id) => document.getElementById(id);
+    const { ext, copy } = window.D;
+    D.mountBar("");
+
+    $("name").textContent = S.name;
+    $("lead").textContent = S.lead;
+    $("status").textContent = S.status;
+    document.querySelectorAll(".count").forEach((el) => (el.textContent = S.projectCount));
+    $("links").innerHTML =
+      `<a href="${S.cv.en}">CV, English</a><a href="${S.cv.tr}">CV, Türkçe</a>`;
+
+    // Project cards; the title link covers the card, the chip sits above it.
+    const chip = (p) =>
+      p.aur ? `<button class="chip" type="button" data-copy="yay -S ${p.aur}" title="Copy install command"><span class="dollar">$</span>yay -S ${p.aur}</button>`
+      : p.url ? `<span class="chip">${I.GitHub}open source</span>`
+      : `<span class="chip">${esc(p.tag || "private")}</span>`;
+    const card = (p) => `
+      <article class="card">
+        <div class="media"><canvas data-emblem="${p.id}" aria-hidden="true"></canvas></div>
+        <div class="body">
+          <span class="logo">${L[p.id] || ""}</span>
+          <h3><a href="${D.href(p)}">${esc(p.name)}</a></h3>
+          <p>${esc(p.short)}</p>
+          <div class="foot"><span class="stack mono">${p.stack.slice(0, 3).map(esc).join(" · ")}</span>${chip(p)}</div>
+        </div>
+      </article>`;
+    $("cards").innerHTML = S.projects.map(card).join("");
+    document.querySelectorAll("[data-emblem]").forEach((c, i) => mountEmblem(c, c.dataset.emblem, i * 0.37));
+    document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => copy(b, b.dataset.copy)));
+
+    // Arrow buttons step one card; they and the edge fade follow the scroll position.
+    const rail = $("cards"), wrap = $("rail-wrap");
+    const head = document.querySelector("#work .head");
+    head.insertAdjacentHTML("beforeend", `<div class="arrows"><button type="button" aria-label="Previous projects">←</button><button type="button" aria-label="Next projects">→</button></div>`);
+    const [prev, next] = head.querySelectorAll(".arrows button");
+    const step = () => rail.querySelector(".card").offsetWidth + 18;
+    prev.addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: "smooth" }));
+    next.addEventListener("click", () => rail.scrollBy({ left: step(), behavior: "smooth" }));
+    const sync = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      prev.disabled = rail.scrollLeft < 4;
+      next.disabled = rail.scrollLeft > max - 4;
+      wrap.classList.toggle("end", next.disabled);
+    };
+    rail.addEventListener("scroll", sync, { passive: true });
+    addEventListener("resize", sync);
+    sync();
+
+    $("roles").innerHTML = S.roles.map((r) =>
+      `<li><span class="d mono">${r.date}</span><div><b>${esc(r.company)}</b><p>${esc(r.role)}</p></div></li>`).join("");
+    $("learn").innerHTML = S.learning.map((c) =>
+      `<li><a href="${c.href}" ${ext}><b>${esc(c.title)}</b><small><span class="st mono">${c.status}</span>${esc(c.provider)}</small></a></li>`).join("");
+    $("certs").innerHTML = S.certs.map((c) =>
+      `<li>${c.href ? `<a href="${c.href}" ${ext}>${esc(c.name)}</a>` : `<span>${esc(c.name)}</span>`}<span class="d mono">${c.date}</span></li>`).join("");
+
+    $("mail").href = `mailto:${S.email}`;
+    $("mail").textContent = S.email;
+    $("copy-mail").addEventListener("click", (e) => copy(e.currentTarget, S.email));
+    $("socials").innerHTML = S.socials.map((s) => `<a href="${s.href}" ${ext}>${I[s.label]}${s.label}</a>`).join("");
+
+    // Brighten the bar link of the section in view.
+    const links = [...document.querySelectorAll(".bar-links a")];
+    const spy = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.hash === "#" + e.target.id));
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    document.querySelectorAll("main section").forEach((s) => spy.observe(s));
+
+    D.mountFooter();
+  </script>
+</body>
+</html>
