@@ -109,6 +109,13 @@ a.chip:hover, button.chip:hover { color: var(--text); box-shadow: inset 0 0 0 1p
 .media { position: relative; aspect-ratio: 16 / 10; border-radius: 12px 12px 0 0; overflow: hidden; background: radial-gradient(circle at 50% 45%, #121726, #0c0d11 70%); }
 .media::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 14px 14px; -webkit-mask-image: radial-gradient(circle at 50% 50%, #000, transparent 75%); mask-image: radial-gradient(circle at 50% 50%, #000, transparent 75%); }
 .media canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Projects without a drawing show their picture, which fills the frame. */
+.media.pic::before { display: none; }
+.media.pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.media .vis { position: absolute; right: 10px; top: 10px; padding: 2px 8px; border-radius: 6px; background: rgba(11,11,12,.72); backdrop-filter: blur(8px); color: var(--muted); font-size: 11px; }
+.body.bare { padding-top: 14px; }
+/* Long descriptions stop at three lines; the full text is on the project page. */
+.body .line { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .body { flex: 1; display: flex; flex-direction: column; padding: 0 16px 14px; }
 .body .logo { position: relative; margin: -22px 0 10px -2px; background: #0d1016; box-shadow: inset 0 0 0 1px #1f2a3a, 0 0 0 4px #101012; }
 /* The repo badge sits level with the title, so the stack line below has the full width. */
@@ -251,6 +258,5 @@ figcaption { margin-top: 12px; color: var(--faint); max-width: 80ch; line-height
 .all-head h1 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
 .all-head p { margin: 12px 0 0; color: var(--muted); }
 .all-head + section { margin-top: 48px; }
-.rows .sh.wrap-text { white-space: normal; }
 .logo .initial { font-family: var(--mono); font-size: 14px; color: var(--cyan); }
 
