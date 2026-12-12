@@ -2,6 +2,8 @@ export interface Project {
   id: string;
   name: string;
   description: string;
+  /** One line for the home page, where there is no room for the description. */
+  short?: string;
   stack: string[];
   /** Public repository. Private projects have no link to show. */
   url?: string;
@@ -19,11 +21,29 @@ export interface Project {
   visual?: "concept" | "illustration";
 }
 
-/** The home page bento grid. AI projects first (rebalanced for dual 7-col showcases), then desktop apps. */
+/**
+ * The home page, strongest first: the first three are the animated cards,
+ * the rest are one line each. Every featured project has a mark (src/data/logos.ts)
+ * and an animated drawing (src/lib/emblems.js).
+ */
 export const featuredProjects: Project[] = [
+  {
+    id: "burun-3d",
+    name: "3D Nose Simulation",
+    short: "Textured 3D head from phone photos, nose edited in millimetres. 24h hackathon.",
+    description:
+      "Built with a 4-person team at the 24-hour Marmara Region AI Hackathon: a textured 3D head from phone photos, with the nose edited in millimetres and degrees. I wrote the multi-view FLAME fit and camera alignment. Demo head: Lee Perry-Smith scan, CC BY 3.0.",
+    stack: ["Python", "PyTorch", "FLAME", "MediaPipe", "FastAPI", "three.js"],
+    url: "https://github.com/talhacaglar/Marmara-Bolgesi-Hackathon",
+    image: {
+      src: "/projects/burun-3d.webp",
+      alt: "Before and after views of a reconstructed 3D head with a reduced nose, profile measurement lines and an anthropometric table",
+    },
+  },
   {
     id: "akilli-ekstre",
     name: "Akıllı Ekstre",
+    short: "Bank statement analyzer with an LLM that can't write numbers.",
     description:
       "Bank statement analyzer. Calculations stay in deterministic code, and an optional LLM explains them by choosing from approved copy, so it writes no numbers or free text.",
     stack: ["Python", "FastAPI", "Pydantic", "OpenAI API", "Next.js"],
@@ -35,20 +55,9 @@ export const featuredProjects: Project[] = [
     visual: "concept",
   },
   {
-    id: "mcp-chat-gemini",
-    name: "MCP Chat for Gemini",
-    description:
-      "A terminal chat app that lets Gemini read and edit sample documents through an MCP server. Adapted from Claude Academy's API course project.",
-    stack: ["Python", "Gemini API", "MCP", "prompt_toolkit"],
-    status: "learning project",
-    image: {
-      src: "/projects/mcp-chat-gemini.webp",
-      alt: "Terminal demo of Gemini answering questions about sample documents and handling a missing file",
-    },
-  },
-  {
     id: "short-video",
     name: "Short Video Automation",
+    short: "Topic to voiced, captioned vertical video; long video to LLM-picked clips.",
     description:
       "Turns a topic into a voiced, captioned vertical video, and a long video into short clips an LLM selects from the transcript. Four providers sit behind one layer.",
     stack: ["Python", "Gemini", "Claude", "OpenRouter", "faster-whisper", "FFmpeg"],
@@ -60,20 +69,9 @@ export const featuredProjects: Project[] = [
     visual: "concept",
   },
   {
-    id: "burun-3d",
-    name: "3D Nose Simulation",
-    description:
-      "Built with a 4-person team at the 24-hour Marmara Region AI Hackathon: a textured 3D head from phone photos, with the nose edited in millimetres and degrees. I wrote the multi-view FLAME fit and camera alignment. Demo head: Lee Perry-Smith scan, CC BY 3.0.",
-    stack: ["Python", "PyTorch", "FLAME", "MediaPipe", "FastAPI", "three.js"],
-    url: "https://github.com/talhacaglar/Marmara-Bolgesi-Hackathon",
-    image: {
-      src: "/projects/burun-3d.webp",
-      alt: "Before and after views of a reconstructed 3D head with a reduced nose, profile measurement lines and an anthropometric table",
-    },
-  },
-  {
     id: "lexis",
     name: "Lexis",
+    short: "Local-first dictionary with SM-2 spaced repetition and schema-checked Gemini help.",
     description:
       "Local-first dictionary app with SM-2 spaced repetition. Optional Gemini assistance returns JSON against a Pydantic schema, with backoff retries.",
     stack: ["Python", "PyQt6", "Gemini", "SQLite"],
@@ -85,8 +83,22 @@ export const featuredProjects: Project[] = [
     },
   },
   {
+    id: "mcp-chat-gemini",
+    name: "MCP Chat for Gemini",
+    short: "Terminal chat where Gemini reads and edits documents through MCP.",
+    description:
+      "A terminal chat app that lets Gemini read and edit sample documents through an MCP server. Adapted from Claude Academy's API course project.",
+    stack: ["Python", "Gemini API", "MCP", "prompt_toolkit"],
+    status: "learning project",
+    image: {
+      src: "/projects/mcp-chat-gemini.webp",
+      alt: "Terminal demo of Gemini answering questions about sample documents and handling a missing file",
+    },
+  },
+  {
     id: "omarchy-focus",
     name: "Omarchy Focus",
+    short: "Pomodoro, task queue and site blocker living in the Omarchy bar.",
     description:
       "Pomodoro timer, task queue and site blocker that live in the Omarchy bar. Click the pill for focus, tasks, sites and stats; a CLI shares the same SQLite database.",
     stack: ["Python", "QML", "SQLite"],
@@ -100,6 +112,7 @@ export const featuredProjects: Project[] = [
   {
     id: "pritingo",
     name: "Pritingo",
+    short: "Reliable printing on Canon PIXMA E400-series printers from Linux.",
     description:
       "Print on Canon PIXMA E400-series printers from Linux: one page per job so nothing gets dropped, with guided two-sided printing, many files as one document and a preview of each sheet.",
     stack: ["C++", "Qt", "QML"],
@@ -111,20 +124,9 @@ export const featuredProjects: Project[] = [
     },
   },
   {
-    id: "ceviribro",
-    name: "ceviribro",
-    description: "Keyboard-first terminal translator powered by DeepL.",
-    stack: ["Python", "Textual", "DeepL"],
-    url: "https://github.com/talhacaglar/ceviribro",
-    aur: "ceviribro",
-    image: {
-      src: "/projects/ceviribro.webp",
-      alt: "ceviribro translating an English sentence into Turkish in the terminal",
-    },
-  },
-  {
     id: "stretch-buddies",
     name: "Stretch Buddies",
+    short: "Pixel-art buddies lead a one-minute desk stretch every 20 minutes.",
     description:
       "Stardew-style stretch breaks for Omarchy. Twelve pixel-art buddies take turns popping up every 20 minutes to lead a one-minute desk stretch, in eight languages.",
     stack: ["QML"],
@@ -132,6 +134,19 @@ export const featuredProjects: Project[] = [
     image: {
       src: "/projects/stretch-buddies.webp",
       alt: "Stretch Buddies dialog with pixel-art characters leading a seated twist stretch",
+    },
+  },
+  {
+    id: "ceviribro",
+    name: "ceviribro",
+    short: "Keyboard-first terminal translator powered by DeepL.",
+    description: "Keyboard-first terminal translator powered by DeepL.",
+    stack: ["Python", "Textual", "DeepL"],
+    url: "https://github.com/talhacaglar/ceviribro",
+    aur: "ceviribro",
+    image: {
+      src: "/projects/ceviribro.webp",
+      alt: "ceviribro translating an English sentence into Turkish in the terminal",
     },
   },
 ];
@@ -246,3 +261,7 @@ export const projectCount = featuredProjects.length + otherProjects.length;
 export const allProjects: Project[] = [...featuredProjects, ...otherProjects];
 
 export const projectHref = (project: Project) => `/projects/${project.id}/`;
+
+/** The two most telling parts of a stack, for one-line lists ("Python" alone says little). */
+export const stackTells = (project: Project) =>
+  project.stack.filter((tool) => tool !== "Python").slice(0, 2).join(" · ") || project.stack[0];
