@@ -10,7 +10,7 @@ import { cv, EMAIL, socials } from "@/data/site";
 const sections = [
   { id: "work", label: "Work" },
   { id: "path", label: "Path" },
-  { id: "learning", label: "Learning" },
+  { id: "certificates", label: "Certificates" },
 ];
 
 /**
@@ -24,7 +24,7 @@ export function Bar() {
 
   // Section spy, only where the sections exist (the home page).
   useEffect(() => {
-    // Contact is watched too, so no link stays lit once the reader is past Learning.
+    // Contact is watched too, so no link stays lit once the reader is past Certificates.
     const targets = [...document.querySelectorAll<HTMLElement>("main section[id]")];
     if (!targets.length) return;
     const spy = new IntersectionObserver(

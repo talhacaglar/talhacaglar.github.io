@@ -21,7 +21,7 @@ const fragmentMono = Fragment_Mono({
 
 const title = "Talha Çağlar · AI Engineering Portfolio";
 const description =
-  "Final-year computer engineering student who loves building apps, tools and projects with AI, and is always open to learning something new.";
+  "Final-year computer engineering student building AI applications with Python, FastAPI and structured language model outputs.";
 
 export const metadata: Metadata = {
   title: { default: title, template: "%s · Talha Çağlar" },

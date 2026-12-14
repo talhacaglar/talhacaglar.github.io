@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ShortPlayer } from "@/components/ShortPlayer";
 import { CopyButton } from "@/components/CopyButton";
 import { Emblem } from "@/components/Emblem";
 import { external } from "@/components/links";
 import { GithubIcon } from "@/components/ui/icons";
 import { hasEmblem } from "@/data/emblems";
+import cases from "@/data/cases.json";
 import { allProjects, projectHref } from "@/data/projects";
 
 /** Static export: only the pages listed below exist. */
@@ -31,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectPage({ params }: Props) {
   const { id } = await params;
+  const study = Object.hasOwn(cases, id) ? cases[id as keyof typeof cases] : null;
   const index = allProjects.findIndex((item) => item.id === id);
   if (index === -1) notFound();
 
@@ -50,7 +53,7 @@ export default async function ProjectPage({ params }: Props) {
         ← all work
       </Link>
 
-      {hasEmblem(project.id) && (
+      {!study && hasEmblem(project.id) && (
         <div className="hero">
           <Emblem id={project.id} />
         </div>
@@ -74,6 +77,13 @@ export default async function ProjectPage({ params }: Props) {
                   <span className="dollar">$</span>yay -S {project.aur}
                 </CopyButton>
               )}
+            </div>
+          ) : project.showcase ? (
+            <div className="actions">
+              <a className="btn primary" href={project.showcase} {...external}>
+                <GithubIcon />
+                Technical overview on GitHub
+              </a>
             </div>
           ) : (
             <p className="private">
@@ -118,7 +128,29 @@ export default async function ProjectPage({ params }: Props) {
         </dl>
       </div>
 
-      {project.image && (
+      {study && (
+        <section className="case" aria-label="Engineering notes">
+          <ol className="steps">{study.steps.map(step => <li key={step}>{step}</li>)}</ol>
+          <div className="evidence">
+            <div>
+              <h2>Problem</h2><p>{study.problem}</p>
+              <h2>My contribution</h2><p>{study.work}</p>
+              <h2>Design decision</h2><p>{study.trade}</p>
+              <h2>{"youtube" in study ? "Published example" : "What I checked"}</h2><p>{study.result}</p>
+              {"link" in study ? <a className="proof" href={study.link} {...external}>{study.evidence} ↗</a> : <span className="proof">{study.evidence}</span>}
+            </div>
+            {"youtube" in study && (
+              <ShortPlayer videoId={study.youtube} label={study.note} />
+            )}
+            {"clip" in study && <figure>
+              <video aria-label={study.title + " silent demo"} playsInline controls preload="none"
+                poster={project.image?.src} src={`/projects/${study.clip}`} />
+              <figcaption>{study.note}</figcaption>
+            </figure>}
+          </div>
+        </section>
+      )}
+      {project.image && !(study && "clip" in study) && (
         <figure>
           <div className="shot">
             <Image

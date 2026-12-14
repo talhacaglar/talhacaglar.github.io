@@ -1,0 +1,90 @@
+{
+  "akilli-ekstre": {
+    "title": "Akıllı Ekstre",
+    "summary": "A bank statement analyzer that keeps the arithmetic in Python. The language model can select a reviewed explanation, but it cannot change a total.",
+    "steps": [
+      "CSV / XLSX",
+      "Reconcile",
+      "Calculate",
+      "Select text",
+      "Validate"
+    ],
+    "problem": "A transfer between two accounts can look like new spending. Even a fluent explanation is misleading if it starts with the wrong total.",
+    "work": "I separated statement parsing and reconciliation from the explanation service. Python computes the figures. The optional model chooses entries from an approved catalog. I check the response against a Pydantic schema before display or caching.",
+    "trade": "Restricting the model to catalog entries limits how freely it can explain a result. In return, a rejected response leaves the calculated values intact. Account names, IBANs and transaction descriptions stay outside the model request.",
+    "result": "In the recorded example, the dashboard shows a savings estimate of ₺80–120. Requesting an explanation on the recommendations page keeps the same range. The interface runs against synthetic API responses.",
+    "evidence": "105 explanation tests passed with simulated providers",
+    "clip": "ledger.mp4",
+    "note": "Chrome recording of the actual interface with synthetic test data. No customer statements or live model calls."
+  },
+  "short-video": {
+    "title": "Short Video Automation",
+    "summary": "I built two workflows for vertical video. One turns a script into a narrated short. The other selects clips from a longer recording using its transcript.",
+    "steps": [
+      "Topic / recording",
+      "Script / transcript",
+      "Review",
+      "Word timing",
+      "FFmpeg"
+    ],
+    "problem": "A generated script can contain an unsupported claim, and a good transcript can still produce captions that lag behind the speaker.",
+    "work": "I built a shared interface for Gemini, Claude, OpenRouter and Claude Code CLI. For original scripts, a second model checks claims before human approval. For existing recordings, the model selects passages from the transcript. Word timestamps drive ASS subtitles and FFmpeg renders the final frames.",
+    "trade": "Human review adds a manual step before rendering. It gives the editor a chance to reject unsupported claims. Keeping word timing separate also lets me test caption rendering without another model call.",
+    "result": "For the Honda NSX short, I matched a Three.js wireframe to the camera angles of real photos and timed the transitions to the narration. I checked the final render for frame rate, audio levels and playback.",
+    "evidence": "34 editorial checks and 2 assembly tests passed locally",
+    "note": "1990 Honda NSX · Rölanti · 21.5 s",
+    "youtube": "cAa7b0g7oU0"
+  },
+  "burun-3d": {
+    "title": "3D Nose Simulation",
+    "summary": "At the 24-hour Marmara Region AI Hackathon, our four-person team built a local editor that reconstructs a textured head from photos. I worked on geometry, profile alignment and video frame selection.",
+    "steps": [
+      "Five views",
+      "Landmarks",
+      "FLAME fit",
+      "Profile check",
+      "3D editor"
+    ],
+    "problem": "A face can match frontal landmarks but still miss the contour of the nose in profile. Small camera errors can also look like changes in shape.",
+    "work": "I fitted one shared head shape across views using 105 landmarks, aligned profile cameras and refined only the nose region. My teammates built the texture and backend, the editing tools and the interface.",
+    "trade": "I kept the initial mesh as a fallback. If a profile points the wrong way, the contour is too noisy or the fit fails to improve, the refinement can be discarded.",
+    "result": "The team recorded a drop in 3D midline error in one synthetic profile test from 1.94 to 0.73 mm, a 62% reduction. The original GTX 1650 runs took 5.1–6.0 seconds for the geometry stage on five photos. This controlled test cannot establish clinical accuracy. The video frame selection test also passed locally.",
+    "evidence": "Geometry measurements and test conditions",
+    "link": "https://github.com/talhacaglar/Marmara-Bolgesi-Hackathon/blob/main/geometry/DURUM.md"
+  },
+  "lexis": {
+    "title": "Lexis",
+    "summary": "A desktop dictionary with local storage and spaced repetition. Users can review saved words offline and opt into Gemini for new definitions.",
+    "steps": [
+      "Look up",
+      "Choose source",
+      "Check schema",
+      "Save locally",
+      "Review"
+    ],
+    "problem": "An unknown word and an unavailable provider need different responses. Retrying both wastes time and risks saving a guessed definition.",
+    "work": "I used a typed Pydantic response with a found flag and checked JSON when the SDK did not return a parsed object. I separated unknown terms from service failures and implemented backoff for transient errors.",
+    "trade": "The schema validates structure. Definition accuracy still depends on the source. Open dictionary services keep the app usable without a Gemini key.",
+    "result": "31 AI service tests passed locally. They cover invalid JSON, missing words, blocked outputs, timeouts and retry behavior using test doubles.",
+    "evidence": "Read the AI service tests",
+    "link": "https://github.com/talhacaglar/Lexis/blob/main/tests/test_ai_service.py"
+  },
+  "mcp-chat-gemini": {
+    "title": "MCP Chat for Gemini",
+    "summary": "I adapted an Anthropic Academy course project to let Gemini read and edit sample documents through the Model Context Protocol.",
+    "steps": [
+      "Terminal",
+      "Gemini",
+      "Tool call",
+      "MCP server",
+      "Document"
+    ],
+    "problem": "The course example targeted a different model API. I wanted to see how a tool request moves between a chat client and a document server.",
+    "work": "I replaced the model integration with Gemini and completed the client and server exercises. The original course supplied the chat design and sample document collection.",
+    "trade": "The server uses six in-memory samples, so edits are temporary. Keeping them in memory also limits what the tools can access.",
+    "result": "This 22-second excerpt shows a document reference, a lookup and a missing file. The replay shortens model wait times.",
+    "evidence": "Course adaptation · terminal replay",
+    "clip": "mcp.mp4",
+    "note": "Replayed terminal session using the course examples. The client does not display the underlying tool calls."
+  }
+}

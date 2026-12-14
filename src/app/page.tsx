@@ -5,7 +5,6 @@ import { linkIcons } from "@/components/ui/icons";
 import { ProjectCard, ProjectRows } from "@/components/Work";
 import { roles } from "@/data/background";
 import { certifications } from "@/data/certifications";
-import { courses } from "@/data/learning";
 import { featuredProjects, otherProjects, projectCount } from "@/data/projects";
 import { cv, EMAIL, socials } from "@/data/site";
 
@@ -42,8 +41,6 @@ const jsonLd = {
 /** The three strongest projects get animated cards; the rest of the featured list is one line each. */
 const TOP = 3;
 
-const courseStatus = { "current focus": "now", planned: "next", completed: "done" } as const;
-
 function Head({ n, title, meta }: { n: number; title: string; meta?: React.ReactNode }) {
   return (
     <div className="head">
@@ -55,8 +52,6 @@ function Head({ n, title, meta }: { n: number; title: string; meta?: React.React
 }
 
 export default function Home() {
-  const upcoming = courses.filter((course) => course.status !== "completed");
-
   return (
     <>
       <script
@@ -67,16 +62,15 @@ export default function Home() {
         <div className="intro">
           <h1>Talha Çağlar</h1>
           <p className="lead">
-            I&apos;m a final-year computer engineering student who loves building apps, tools and projects with AI,
-            and I&apos;m always open to learning something new.
+            I build AI applications with Python and FastAPI. My projects use language models to explain bank statements, look up words and select video clips. I’m a final-year computer engineering student at Sakarya University of Applied Sciences.
           </p>
-          <p className="status">Open to AI engineering internships and junior roles.</p>
+          <p className="status">Seeking a 16-week, full-time AI engineering internship starting in February 2027.</p>
           <div className="inline-links">
             <a href={cv.en} {...external}>
-              CV, English
+              CV · English
             </a>
             <a href={cv.tr} {...external}>
-              CV, Türkçe
+              CV · Türkçe
             </a>
           </div>
         </div>
@@ -103,52 +97,32 @@ export default function Home() {
                 <div>
                   <b>{role.company}</b>
                   <p>{role.role}</p>
+                  {role.id === "isbir" && <p>{role.summary}</p>}
                 </div>
               </li>
             ))}
           </ul>
         </section>
 
-        <section id="learning">
-          <Head n={3} title="Learning" />
-          <div className="two">
-            <div>
-              <p className="sub mono">courses</p>
-              <ul className="learn">
-                {upcoming.map((course) => (
-                  <li key={course.id}>
-                    <a href={course.href} {...external}>
-                      <b>{course.title}</b>
-                      <small>
-                        <span className="st mono">{courseStatus[course.status]}</span>
-                        {course.provider}
-                      </small>
+        <section id="certificates">
+          <Head n={3} title="Certificates" />
+          <ul className="certs">
+            {certifications.map((cert) => {
+              const href = cert.url ?? cert.files?.[0]?.href;
+              return (
+                <li key={cert.id}>
+                  {href ? (
+                    <a href={href} {...external}>
+                      {cert.name}
                     </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="sub mono">certificates</p>
-              <ul className="certs">
-                {certifications.map((cert) => {
-                  const href = cert.url ?? cert.files?.[0]?.href;
-                  return (
-                    <li key={cert.id}>
-                      {href ? (
-                        <a href={href} {...external}>
-                          {cert.name}
-                        </a>
-                      ) : (
-                        <span>{cert.name}</span>
-                      )}
-                      <span className="d mono">{cert.date}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </div>
+                  ) : (
+                    <span>{cert.name}</span>
+                  )}
+                  <span className="d mono">{cert.date}</span>
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
         <section id="contact">

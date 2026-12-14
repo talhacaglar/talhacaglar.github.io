@@ -7,6 +7,8 @@ export interface Project {
   stack: string[];
   /** Public repository. Private projects have no link to show. */
   url?: string;
+  /** Public technical overview for projects with private source code. */
+  showcase?: string;
   /** Shown when there is no public repository. */
   status?: "private repo" | "in development" | "learning project";
   /** AUR package name, where one exists. */
@@ -28,52 +30,20 @@ export interface Project {
  */
 export const featuredProjects: Project[] = [
   {
-    id: "burun-3d",
-    name: "3D Nose Simulation",
-    short: "Textured 3D head from phone photos, nose edited in millimetres. 24h hackathon.",
-    description:
-      "Built with a 4-person team at the 24-hour Marmara Region AI Hackathon: a textured 3D head from phone photos, with the nose edited in millimetres and degrees. I wrote the multi-view FLAME fit and camera alignment. Demo head: Lee Perry-Smith scan, CC BY 3.0.",
-    stack: ["Python", "PyTorch", "FLAME", "MediaPipe", "FastAPI", "three.js"],
-    url: "https://github.com/talhacaglar/Marmara-Bolgesi-Hackathon",
-    image: {
-      src: "/projects/burun-3d.webp",
-      alt: "Before and after views of a reconstructed 3D head with a reduced nose, profile measurement lines and an anthropometric table",
-    },
-  },
-  {
     id: "akilli-ekstre",
+    showcase: "https://github.com/talhacaglar/akilli-ekstre-showcase",
     name: "Akıllı Ekstre",
-    short: "Bank statement analyzer with an LLM that can't write numbers.",
-    description:
-      "Bank statement analyzer. Calculations stay in deterministic code, and an optional LLM explains them by choosing from approved copy, so it writes no numbers or free text.",
+    short: "Python calculates spending. A language model selects a reviewed explanation.",
+    description: "A bank statement analyzer that keeps the arithmetic in Python. The language model can select a reviewed explanation, but it cannot change a total.",
     stack: ["Python", "FastAPI", "Pydantic", "OpenAI API", "Next.js"],
     status: "private repo",
-    image: {
-      src: "/projects/akilli-ekstre-concept.webp",
-      alt: "Concept prototype of Akıllı Ekstre showing Turkish monthly spending summaries, a category spending comparison chart, and a validated explanation panel",
-    },
-    visual: "concept",
-  },
-  {
-    id: "short-video",
-    name: "Short Video Automation",
-    short: "Topic to voiced, captioned vertical video; long video to LLM-picked clips.",
-    description:
-      "Turns a topic into a voiced, captioned vertical video, and a long video into short clips an LLM selects from the transcript. Four providers sit behind one layer.",
-    stack: ["Python", "Gemini", "Claude", "OpenRouter", "faster-whisper", "FFmpeg"],
-    status: "private repo",
-    image: {
-      src: "/projects/short-video-concept.webp",
-      alt: "Concept prototype of a review app for Short Video Automation: a vertical video preview with karaoke captions, a transcript with LLM-selected clips and an approval step",
-    },
-    visual: "concept",
+    image: { src: "/projects/ledger.png", alt: "Chrome recording of the actual interface with synthetic test data. No customer statements or live model calls." },
   },
   {
     id: "lexis",
     name: "Lexis",
     short: "Local-first dictionary with SM-2 spaced repetition and schema-checked Gemini help.",
-    description:
-      "Local-first dictionary app with SM-2 spaced repetition. Optional Gemini assistance returns JSON against a Pydantic schema, with backoff retries.",
+    description: "A desktop dictionary with local storage and spaced repetition. Users can review saved words offline and opt into Gemini for new definitions.",
     stack: ["Python", "PyQt6", "Gemini", "SQLite"],
     url: "https://github.com/talhacaglar/Lexis",
     aur: "lexis-git",
@@ -83,16 +53,37 @@ export const featuredProjects: Project[] = [
     },
   },
   {
+    id: "short-video",
+    showcase: "https://github.com/talhacaglar/short-video-automation-showcase",
+    name: "Short Video Automation",
+    short: "Turn scripts into narrated shorts or extract captioned clips from transcripts.",
+    description: "I built two workflows for vertical video. One turns a script into a narrated short. The other selects clips from a longer recording using its transcript.",
+    stack: ["Python", "Gemini", "Claude", "OpenRouter", "faster-whisper", "FFmpeg"],
+    status: "private repo",
+  },
+  {
     id: "mcp-chat-gemini",
+    showcase: "https://github.com/talhacaglar/mcp-chat-gemini",
     name: "MCP Chat for Gemini",
     short: "Terminal chat where Gemini reads and edits documents through MCP.",
-    description:
-      "A terminal chat app that lets Gemini read and edit sample documents through an MCP server. Adapted from Claude Academy's API course project.",
+    description: "I adapted an Anthropic Academy course project to let Gemini read and edit sample documents through the Model Context Protocol.",
     stack: ["Python", "Gemini API", "MCP", "prompt_toolkit"],
     status: "learning project",
     image: {
       src: "/projects/mcp-chat-gemini.webp",
       alt: "Terminal demo of Gemini answering questions about sample documents and handling a missing file",
+    },
+  },
+  {
+    id: "burun-3d",
+    name: "3D Nose Simulation",
+    short: "Textured 3D head from phone photos, nose edited in millimetres. 24h hackathon.",
+    description: "At the 24-hour Marmara Region AI Hackathon, our four-person team built a local editor that reconstructs a textured head from photos. I worked on geometry, profile alignment and video frame selection.",
+    stack: ["Python", "PyTorch", "FLAME", "MediaPipe", "FastAPI", "three.js"],
+    url: "https://github.com/talhacaglar/Marmara-Bolgesi-Hackathon",
+    image: {
+      src: "/projects/burun-3d.webp",
+      alt: "Before and after views of a reconstructed 3D head with a reduced nose, profile measurement lines and an anthropometric table",
     },
   },
   {

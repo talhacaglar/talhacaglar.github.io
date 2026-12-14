@@ -23,6 +23,7 @@ render() {
 
 render cv-ai.html tr public/resume/Talha-Caglar-CV.pdf
 render cv-ai.html en public/resume/Talha-Caglar-CV-EN.pdf
+if [[ "${CV_ONLY:-0}" = 1 ]]; then exit 0; fi
 if [[ -f print/portfolio.html ]]; then
   render portfolio.html tr public/portfolio/Talha-Caglar-Portfolyo.pdf
   render portfolio.html en public/portfolio/Talha-Caglar-Portfolio-EN.pdf
