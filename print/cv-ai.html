@@ -26,14 +26,18 @@
   }
   a { color: inherit; text-decoration: none; }
 
-  header { text-align: center; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 5mm; }
+  .portrait { width: 26mm; height: 26mm; object-fit: cover; border-radius: 1.5mm; }
+  .internship { margin-top: 0.9mm; font-weight: bold; color: var(--navy); }
+  .coach { white-space: nowrap; color: var(--navy); text-decoration: underline; text-underline-offset: 1.5pt; }
   h1 { font-size: 23pt; letter-spacing: 0.08em; line-height: 1; font-weight: 700; color: var(--navy); }
   .headline { margin-top: 1.6mm; font-size: 11.4pt; color: var(--navy); }
-  .contact { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 1.3mm; font-size: 8.9pt; color: var(--soft); }
+  .contact { display: flex; flex-wrap: wrap; margin-top: 1.5mm; font-size: 9.4pt; color: var(--soft); }
+  .contact + .contact { margin-top: 0.5mm; }
   .contact span { white-space: nowrap; }
   .contact span + span::before { content: "·"; margin: 0 1mm; }
 
-  section { margin-top: 2.1mm; }
+  section { margin-top: 3.2mm; }
   h2 {
     margin-bottom: 1.1mm;
     padding-bottom: 0.4mm;
@@ -55,7 +59,7 @@
   .more { margin-top: 1.2mm; color: var(--soft); }
   .more b { color: var(--ink); }
 
-  dl.skills { display: grid; grid-template-columns: 28.5mm 1fr; column-gap: 2.5mm; row-gap: 0.45mm; }
+  dl.skills { display: grid; grid-template-columns: 36mm 1fr; column-gap: 2.5mm; row-gap: 0.45mm; }
   dl.skills dt { font-weight: 700; }
   dl.skills dd { color: var(--soft); }
 
@@ -78,12 +82,11 @@ const contact = [
   ["linkedin.com/in/talhacaglarr", "https://www.linkedin.com/in/talhacaglarr/"],
 ];
 
-const repo = (name, note = "") => ({ label: `github.com/talhacaglar/${name}${note}`, href: `https://github.com/talhacaglar/${name}` });
+const contactRow = (items) => `<div class="contact">${items.map(([label, href]) => `<span><a href="${href}">${esc(label)}</a></span>`).join("")}</div>`;
 
 const T = {
   "tr": {
     "headline": "Yapay Zekâ Mühendisliği · Python · FastAPI · LLM",
-    "location": "Bursa, Türkiye",
     "h": {
       "profile": "Profil",
       "projects": "AI Projeleri",
@@ -92,7 +95,7 @@ const T = {
       "skills": "Teknik Yetkinlikler",
       "certs": "Sertifikalar ve Başarılar"
     },
-    "profile": "Bilgisayar Mühendisliği son sınıf öğrencisiyim. Python ve FastAPI ile dil modellerini uygulamalara entegre ediyor, model yanıtlarını doğrulayan ve hatalı çıktıları yöneten servisler geliştiriyorum. Şubat 2027’de başlayacak 16 haftalık tam zamanlı yapay zekâ mühendisliği stajı arıyorum.",
+    "profile": "Bilgisayar Mühendisliği son sınıf öğrencisiyim. Python ve FastAPI ile dil modeli tabanlı uygulamalar geliştiriyorum. Gemini’yi MCP üzerinden belge okuma ve düzenleme araçlarına bağladım. Claude Code için yanlış yanıtları tekrar kartlarına dönüştüren bir ajan becerisi yazdım.",
     "projects": [
       {
         "title": "Akıllı Ekstre",
@@ -102,20 +105,8 @@ const T = {
           "label": "Özel depo · proje ve demo"
         },
         "points": [
-          "CSV ve XLSX ekstrelerindeki tutarları Python ile hesapladım. Dil modelini, yalnızca önceden onaylanmış açıklamalar arasından seçim yapacak şekilde yapılandırdım.",
-          "İsim, IBAN ve işlem açıklamalarını model isteklerinden çıkardım. Pydantic doğrulamasından geçmeyen yanıtların kullanıcıya ve önbelleğe ulaşmasını engelledim. Açıklama servisi 105 çevrimdışı testten geçti."
-        ]
-      },
-      {
-        "title": "Lexis",
-        "role": "Python, Gemini API, Pydantic, PyQt6, SQLite",
-        "link": {
-          "label": "github.com/talhacaglar/Lexis",
-          "href": "https://github.com/talhacaglar/Lexis"
-        },
-        "points": [
-          "Masaüstü sözlüğünde kelimeleri ve tekrar geçmişini SQLite’ta tutarak çevrimdışı çalışmayı sağladım. Gemini’den gelen tanımları Pydantic ile doğruladım.",
-          "Kelime bulunamadığında sorguyu sonlandırdım, geçici servis hatalarında ise yeniden denedim. Geçersiz JSON ve engellenen yanıtları da kapsayan 31 testin tamamı geçti."
+          "CSV ve XLSX ekstrelerinin toplamlarını Python ile hesapladım. Dil modeli yalnızca onaylı açıklamaları seçebiliyor.",
+          "İsim, IBAN ve işlem açıklamalarını model isteklerinden çıkardım. Yanıtları Pydantic ile doğruladım. Açıklama servisi 105 çevrimdışı testten geçti."
         ]
       },
       {
@@ -126,19 +117,8 @@ const T = {
           "label": "Özel depo · proje ve demo"
         },
         "points": [
-          "Metinden seslendirmeli video üreten ve uzun videoların dökümlerinden dil modeliyle kısa klipler seçen iki iş akışı geliştirdim. Altyazı vurgularını kelimelerin zaman damgalarıyla eşleştirdim.",
-          "Gemini, Claude, OpenRouter ve Claude Code CLI için ortak bir arayüz yazdım. Video oluşturulmadan önce senaryodaki iddiaların ikinci bir model tarafından denetlenmesini ve editör onayını zorunlu kıldım."
-        ]
-      },
-      {
-        "title": "MCP Chat for Gemini",
-        "role": "Python, Gemini API, Model Context Protocol",
-        "link": {
-          "href": "https://talhacaglar.github.io/projects/mcp-chat-gemini/",
-          "label": "Kurs projesi · demo"
-        },
-        "points": [
-          "Anthropic Academy’nin sohbet uygulamasını Gemini’ye uyarladım. MCP istemcisi ve sunucusu üzerinden modelin altı örnek belgeyi bellekte okuyup düzenlemesini sağladım."
+          "Metinden seslendirmeli video üreten ve uzun videoların dökümlerinden kısa klipler seçen iki iş akışı geliştirdim.",
+          "Gemini, Claude, OpenRouter ve Claude Code CLI için ortak bir arayüz yazdım. Video üretimini ikinci bir modelin iddia denetimine ve editör onayına bağladım."
         ]
       },
       {
@@ -149,13 +129,36 @@ const T = {
           "href": "https://github.com/talhacaglar/Marmara-Bolgesi-Hackathon"
         },
         "points": [
-          "Marmara Bölgesi Yapay Zekâ Hackathonu’nda dört kişilik ekipte, 3B yüz modelini fotoğraflara uyarlayan ve kameraları hizalayan kodu yazdım. Tek bir sentetik testte burun orta çizgisi hatası 1,94 mm’den 0,73 mm’ye düştü (%62)."
+          "Marmara Bölgesi Yapay Zekâ Hackathonu’nda dört kişilik ekipte 3B yüz modelini fotoğraflara uyarlayan ve kameraları hizalayan kodu yazdım. Bir sentetik testte burun orta çizgisi hatası 1,94 mm’den 0,73 mm’ye düştü (%62)."
+        ]
+      },
+      {
+        "title": "Lexis",
+        "role": "Python, Gemini API, Pydantic, PyQt6, SQLite",
+        "link": {
+          "label": "github.com/talhacaglar/Lexis",
+          "href": "https://github.com/talhacaglar/Lexis"
+        },
+        "points": [
+          "SQLite tabanlı sözlüğe çevrimdışı aralıklı tekrar ekledim. Gemini’nin ürettiği tanımları Pydantic ile doğruladım.",
+          "Yalnızca geçici hatalarda isteği yineledim. Geçersiz JSON ve engellenen yanıtlar dâhil 31 testin tamamı geçti."
+        ]
+      },
+      {
+        "title": "MCP Chat for Gemini",
+        "role": "Python, Gemini API, Model Context Protocol",
+        "link": {
+          "href": "https://talhacaglar.github.io/projects/mcp-chat-gemini/",
+          "label": "Kurs projesi · demo"
+        },
+        "points": [
+          "Anthropic Academy’nin sohbet uygulamasını Gemini’ye uyarladım. MCP istemcisi ve sunucusuyla modelin bellekteki altı örnek belgeyi okumasını ve düzenlemesini sağladım."
         ]
       }
     ],
     "more": [
       "Açık kaynak",
-      "Lexis, Omarchy Focus, Pritingo ve ceviribro uygulamalarını Arch Linux AUR’da paketledim."
+      "Lexis, Omarchy Focus, Pritingo ve ceviribro için AUR paketleri"
     ],
     "exp": [
       {
@@ -198,7 +201,11 @@ const T = {
       ],
       [
         "AI ajanları",
-        "MCP istemci ve sunucuları, araç çağırma, Claude Code, Codex"
+        "MCP istemci ve sunucuları, araç çağırma, Claude Code Skills, Codex"
+      ],
+      [
+        "ML ve bilgisayarlı görü",
+        "PyTorch, MediaPipe, FLAME"
       ],
       [
         "Yazılım",
@@ -206,7 +213,7 @@ const T = {
       ],
       [
         "Araçlar",
-        "Git, Linux, Bash, FFmpeg, faster-whisper, PyTorch, MediaPipe"
+        "Git, Linux, Bash, FFmpeg, faster-whisper"
       ],
       [
         "Dil",
@@ -229,11 +236,12 @@ const T = {
         "id": "AllSpark takımı · arayüz tasarımı",
         "meta": "Eki 2024"
       }
-    ]
+    ],
+    "internship": "Şubat 2027’de başlayacak 16 haftalık tam zamanlı yapay zekâ mühendisliği stajı arıyorum.",
+    "coach": "Sertifika Koçu"
   },
   "en": {
     "headline": "AI Engineering · Python · FastAPI · LLMs",
-    "location": "Bursa, Türkiye",
     "h": {
       "profile": "Profile",
       "projects": "AI Projects",
@@ -242,7 +250,7 @@ const T = {
       "skills": "Technical Skills",
       "certs": "Certifications & Achievements"
     },
-    "profile": "Final-year Computer Engineering student seeking a 16-week, full-time AI engineering internship starting in February 2027. I use Python and FastAPI to connect language models to external tools. My projects focus on validating model outputs and handling API failures in financial and media applications.",
+    "profile": "I’m a final-year Computer Engineering student building LLM applications with Python and FastAPI. I connected Gemini to document tools via MCP and built a Claude Code agent skill that turns incorrect answers into spaced repetition flashcards.",
     "projects": [
       {
         "title": "Akıllı Ekstre (Bank Statement Analyzer)",
@@ -252,20 +260,8 @@ const T = {
           "label": "Private repo · case study"
         },
         "points": [
-          "Built a Python service to calculate totals from CSV and XLSX statements. Restricted the language model to selecting approved explanations so it could not alter the amounts.",
-          "Excluded names, IBANs and transaction descriptions from model requests. Validated responses with Pydantic before display or caching. The explanation service passed 105 offline tests."
-        ]
-      },
-      {
-        "title": "Lexis",
-        "role": "Python, Gemini API, Pydantic, PyQt6, SQLite",
-        "link": {
-          "label": "github.com/talhacaglar/Lexis",
-          "href": "https://github.com/talhacaglar/Lexis"
-        },
-        "points": [
-          "Built a desktop dictionary with offline spaced repetition in SQLite and optional Gemini lookups. Validated definitions against a Pydantic schema.",
-          "Separated missing words from service failures and retried only transient errors. All 31 offline AI service tests passed, covering invalid JSON, blocked responses and retry behavior."
+          "Calculated statement totals in Python from CSV and XLSX files. The model could only select approved explanations.",
+          "Excluded names, IBANs and transaction descriptions from prompts. Validated responses with Pydantic. The explanation service passed 105 offline tests."
         ]
       },
       {
@@ -276,19 +272,8 @@ const T = {
           "label": "Private repo · case study"
         },
         "points": [
-          "Built two pipelines to turn scripts into narrated videos and select clips from long transcripts using an LLM. Synchronized caption highlights with word timestamps.",
-          "Integrated Gemini, Claude, OpenRouter and Claude Code CLI behind one interface. Required a second model to review script claims and an editor to approve them before rendering."
-        ]
-      },
-      {
-        "title": "MCP Chat for Gemini",
-        "role": "Python, Gemini API, Model Context Protocol",
-        "link": {
-          "href": "https://talhacaglar.github.io/projects/mcp-chat-gemini/",
-          "label": "Course project · demo"
-        },
-        "points": [
-          "Adapted an Anthropic Academy command-line chat project to Gemini. Implemented MCP client and server tools so the model could read and edit six sample documents in memory."
+          "Built two workflows to narrate scripts and extract short clips from long videos using transcripts.",
+          "Unified Gemini, Claude, OpenRouter and Claude Code CLI behind one interface. Required a second model to check claims and an editor to approve the script before rendering."
         ]
       },
       {
@@ -299,13 +284,36 @@ const T = {
           "href": "https://github.com/talhacaglar/Marmara-Bolgesi-Hackathon"
         },
         "points": [
-          "Implemented multi-view face fitting and camera alignment on a four-person team at the Marmara Region AI Hackathon. In one synthetic test, refinement reduced 3D nose midline error from 1.94 mm to 0.73 mm (62%)."
+          "Implemented 3D face fitting and camera alignment on a four-person team at the Marmara Region AI Hackathon. In one synthetic test, nose midline error fell 62%, from 1.94 mm to 0.73 mm."
+        ]
+      },
+      {
+        "title": "Lexis",
+        "role": "Python, Gemini API, Pydantic, PyQt6, SQLite",
+        "link": {
+          "label": "github.com/talhacaglar/Lexis",
+          "href": "https://github.com/talhacaglar/Lexis"
+        },
+        "points": [
+          "Built an offline vocabulary trainer with SQLite and validated Gemini definitions with Pydantic.",
+          "Retried only transient failures. All 31 tests passed, covering retries, invalid JSON and blocked responses."
+        ]
+      },
+      {
+        "title": "MCP Chat for Gemini",
+        "role": "Python, Gemini API, Model Context Protocol",
+        "link": {
+          "href": "https://talhacaglar.github.io/projects/mcp-chat-gemini/",
+          "label": "Course project · demo"
+        },
+        "points": [
+          "Adapted an Anthropic Academy chat app to Gemini. Implemented an MCP client and server so Gemini could read and edit six in-memory sample documents."
         ]
       }
     ],
     "more": [
       "Open source",
-      "Packaged Lexis, Omarchy Focus, Pritingo and ceviribro for the Arch User Repository (AUR)."
+      "AUR packages for Lexis, Omarchy Focus, Pritingo and ceviribro"
     ],
     "exp": [
       {
@@ -348,7 +356,11 @@ const T = {
       ],
       [
         "AI agents",
-        "MCP clients and servers, tool calling, Claude Code, Codex"
+        "MCP clients and servers, tool calling, Claude Code Skills, Codex"
+      ],
+      [
+        "ML & computer vision",
+        "PyTorch, MediaPipe, FLAME"
       ],
       [
         "Engineering",
@@ -356,7 +368,7 @@ const T = {
       ],
       [
         "Tools",
-        "Git, Linux, Bash, FFmpeg, faster-whisper, PyTorch, MediaPipe"
+        "Git, Linux, Bash, FFmpeg, faster-whisper"
       ],
       [
         "Languages",
@@ -379,7 +391,9 @@ const T = {
         "id": "Team AllSpark · interface design",
         "meta": "Oct 2024"
       }
-    ]
+    ],
+    "internship": "Seeking a 16-week, full-time AI engineering internship starting in February 2027.",
+    "coach": "Certification Coach"
   }
 }[lang];
 
@@ -398,16 +412,24 @@ const entry = (e) => `
 
 document.getElementById("cv").innerHTML = `
   <header>
-    <h1>TALHA ÇAĞLAR</h1>
-    <div class="headline">${esc(T.headline)}</div>
-    <div class="contact"><span>${esc(T.location)}</span>${contact.map(([label, href]) => `<span><a href="${href}">${esc(label)}</a></span>`).join("")}</div>
+    <div>
+      <h1>TALHA ÇAĞLAR</h1>
+      <div class="headline">${esc(T.headline)}</div>
+      ${contactRow(contact.slice(0, 3))}
+      ${contactRow(contact.slice(3))}
+    </div>
+    <img class="portrait" src="assets/talha-linkedin.png" alt="">
   </header>
 
-  <section><h2>${T.h.profile}</h2><p class="entry-text">${esc(T.profile)}</p></section>
+  <section>
+    <h2>${T.h.profile}</h2>
+    <p class="entry-text">${esc(T.profile)}</p>
+    <p class="internship">${esc(T.internship)}</p>
+  </section>
 
   <section><h2>${T.h.projects}</h2>
     ${T.projects.map(entry).join("")}
-    <p class="more"><b>${esc(T.more[0])}</b> · ${esc(T.more[1])}</p>
+    <p class="more"><b>${esc(T.more[0])}</b> · ${esc(T.more[1])} · <a class="coach" href="https://github.com/talhacaglar/claude-skill-certification-coach">${esc(T.coach)}</a></p>
   </section>
 
   <section><h2>${T.h.exp}</h2>${T.exp.map(entry).join("")}</section>
