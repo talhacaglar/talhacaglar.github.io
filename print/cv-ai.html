@@ -37,7 +37,7 @@
   .contact span { white-space: nowrap; }
   .contact span + span::before { content: "·"; margin: 0 1mm; }
 
-  section { margin-top: 3.2mm; }
+  section { margin-top: 3mm; }
   h2 {
     margin-bottom: 1.1mm;
     padding-bottom: 0.4mm;
@@ -86,7 +86,7 @@ const contactRow = (items) => `<div class="contact">${items.map(([label, href]) 
 
 const T = {
   "tr": {
-    "headline": "Yapay Zekâ Mühendisliği · Python · FastAPI · LLM",
+    "headline": "Yapay Zekâ Mühendisliği · AI Agents · MCP · LLM · Python · FastAPI",
     "h": {
       "profile": "Profil",
       "projects": "AI Projeleri",
@@ -95,7 +95,7 @@ const T = {
       "skills": "Teknik Yetkinlikler",
       "certs": "Sertifikalar ve Başarılar"
     },
-    "profile": "Bilgisayar Mühendisliği son sınıf öğrencisiyim. Python ve FastAPI ile dil modeli tabanlı uygulamalar geliştiriyorum. Gemini’yi MCP üzerinden belge okuma ve düzenleme araçlarına bağladım. Claude Code için yanlış yanıtları tekrar kartlarına dönüştüren bir ajan becerisi yazdım.",
+    "profile": "Python ve FastAPI ile finansal analiz ve video üretimi için yapay zekâ uygulamaları geliştiriyorum. Gemini’yi MCP üzerinden belge araçlarına bağladım. Claude Code için öğrenme eksiklerini belirleyip kişiselleştirilmiş tekrar planı hazırlayan bir beceri geliştirdim. Bilgisayar Mühendisliği son sınıf öğrencisiyim.",
     "projects": [
       {
         "title": "Akıllı Ekstre",
@@ -105,8 +105,8 @@ const T = {
           "label": "Özel depo · proje ve demo"
         },
         "points": [
-          "CSV ve XLSX ekstrelerinin toplamlarını Python ile hesapladım. Dil modeli yalnızca onaylı açıklamaları seçebiliyor.",
-          "İsim, IBAN ve işlem açıklamalarını model isteklerinden çıkardım. Yanıtları Pydantic ile doğruladım. Açıklama servisi 105 çevrimdışı testten geçti."
+          "CSV ve XLSX ekstreleri için hesaplamaları Python’da tutarak dil modelinden ayırdım. Modeli onaylı açıklamalarla sınırlayarak tutarları değiştirmesini engelledim.",
+          "İsim, IBAN ve işlem açıklamalarını model isteklerinden çıkardım. Pydantic doğrulamasından geçmeyen yanıtları engelledim. Açıklama servisi 105 çevrimdışı testten geçti."
         ]
       },
       {
@@ -117,8 +117,8 @@ const T = {
           "label": "Özel depo · proje ve demo"
         },
         "points": [
-          "Metinden seslendirmeli video üreten ve uzun videoların dökümlerinden kısa klipler seçen iki iş akışı geliştirdim.",
-          "Gemini, Claude, OpenRouter ve Claude Code CLI için ortak bir arayüz yazdım. Video üretimini ikinci bir modelin iddia denetimine ve editör onayına bağladım."
+          "Metinden seslendirmeli ve altyazılı video üretimini otomatikleştirdim. Uzun videolardan kısa klipler seçmek için dil modeliyle konuşma dökümlerini analiz eden ikinci bir iş akışı geliştirdim.",
+          "Gemini, Claude, OpenRouter ve Claude Code CLI için ortak bir arayüz geliştirdim. Senaryodaki iddiaları ikinci bir modele denetlettim ve video üretimi için editör onayını zorunlu kıldım."
         ]
       },
       {
@@ -129,7 +129,7 @@ const T = {
           "href": "https://github.com/talhacaglar/Marmara-Bolgesi-Hackathon"
         },
         "points": [
-          "Marmara Bölgesi Yapay Zekâ Hackathonu’nda dört kişilik ekipte 3B yüz modelini fotoğraflara uyarlayan ve kameraları hizalayan kodu yazdım. Bir sentetik testte burun orta çizgisi hatası 1,94 mm’den 0,73 mm’ye düştü (%62)."
+          "Marmara Bölgesi Yapay Zekâ Hackathonu’nda dört kişilik ekiple çalışarak 3B yüz uyarlama ve kamera hizalama kodunu geliştirdim. Tek bir sentetik testte burun orta çizgisi hatasını 1,94 mm’den 0,73 mm’ye düşürdüm (%62)."
         ]
       },
       {
@@ -140,7 +140,7 @@ const T = {
           "href": "https://github.com/talhacaglar/Lexis"
         },
         "points": [
-          "SQLite tabanlı sözlüğe çevrimdışı aralıklı tekrar ekledim. Gemini’nin ürettiği tanımları Pydantic ile doğruladım.",
+          "Çevrimdışı çalışan, aralıklı tekrara dayalı bir sözlük geliştirdim. Gemini’nin ürettiği tanımları Pydantic ile doğruladım.",
           "Yalnızca geçici hatalarda isteği yineledim. Geçersiz JSON ve engellenen yanıtlar dâhil 31 testin tamamı geçti."
         ]
       },
@@ -152,7 +152,7 @@ const T = {
           "label": "Kurs projesi · demo"
         },
         "points": [
-          "Anthropic Academy’nin sohbet uygulamasını Gemini’ye uyarladım. MCP istemcisi ve sunucusuyla modelin bellekteki altı örnek belgeyi okumasını ve düzenlemesini sağladım."
+          "Anthropic Academy’nin sohbet uygulamasını Gemini’ye uyarladım. MCP istemcisi ve sunucusu üzerinden Gemini’nin araç seçmesini, bellekteki altı örnek belgeyi okuyup düzenlemesini ve sonuçları bir sonraki adımda kullanmasını sağladım."
         ]
       }
     ],
@@ -174,7 +174,7 @@ const T = {
         "role": "Bilgi Teknolojileri Stajyeri · Balıkesir",
         "meta": "Tem 2026 – Ağu 2026",
         "points": [
-          "PrintHub (github.com/talhacaglar/PrintHub) uygulamasını Electron, Express ve SQLite ile geliştirdim. Ağdaki yazıcıları SNMP ile otomatik tespit ederek toner stoklarını takip ettim.",
+          "PrintHub (github.com/talhacaglar/PrintHub) ile ağdaki yazıcıların keşfini otomatikleştirdim ve toner stok takibini tek uygulamada topladım (Electron, Express, SQLite, SNMP).",
           "Active Directory ile oturum açma, rol tabanlı yetkilendirme ve denetim kayıtları ekledim."
         ]
       },
@@ -241,7 +241,7 @@ const T = {
     "coach": "Sertifika Koçu"
   },
   "en": {
-    "headline": "AI Engineering · Python · FastAPI · LLMs",
+    "headline": "AI Engineering · AI Agents · MCP · LLMs · Python · FastAPI",
     "h": {
       "profile": "Profile",
       "projects": "AI Projects",
@@ -250,7 +250,7 @@ const T = {
       "skills": "Technical Skills",
       "certs": "Certifications & Achievements"
     },
-    "profile": "I’m a final-year Computer Engineering student building LLM applications with Python and FastAPI. I connected Gemini to document tools via MCP and built a Claude Code agent skill that turns incorrect answers into spaced repetition flashcards.",
+    "profile": "I build AI applications for financial analysis and video production with Python and FastAPI. I connected Gemini to document tools via MCP and built a Claude Code skill that identifies knowledge gaps and schedules personalized reviews. I’m in my final year of Computer Engineering.",
     "projects": [
       {
         "title": "Akıllı Ekstre (Bank Statement Analyzer)",
@@ -260,8 +260,8 @@ const T = {
           "label": "Private repo · case study"
         },
         "points": [
-          "Calculated statement totals in Python from CSV and XLSX files. The model could only select approved explanations.",
-          "Excluded names, IBANs and transaction descriptions from prompts. Validated responses with Pydantic. The explanation service passed 105 offline tests."
+          "Isolated financial calculations from the LLM. Python computes statement totals, and the model can only select approved explanations without changing the amounts.",
+          "Removed names, IBANs and transaction descriptions from model requests. Blocked invalid responses with Pydantic validation. The explanation service passed 105 offline tests."
         ]
       },
       {
@@ -272,8 +272,8 @@ const T = {
           "label": "Private repo · case study"
         },
         "points": [
-          "Built two workflows to narrate scripts and extract short clips from long videos using transcripts.",
-          "Unified Gemini, Claude, OpenRouter and Claude Code CLI behind one interface. Required a second model to check claims and an editor to approve the script before rendering."
+          "Automated the creation of narrated, captioned videos from scripts. Built a second pipeline that uses an LLM to select short clips from long video transcripts.",
+          "Integrated Gemini, Claude, OpenRouter and Claude Code CLI through a single interface. Required a second model to review script claims and an editor to approve each script before rendering."
         ]
       },
       {
@@ -284,7 +284,7 @@ const T = {
           "href": "https://github.com/talhacaglar/Marmara-Bolgesi-Hackathon"
         },
         "points": [
-          "Implemented 3D face fitting and camera alignment on a four-person team at the Marmara Region AI Hackathon. In one synthetic test, nose midline error fell 62%, from 1.94 mm to 0.73 mm."
+          "Implemented multi-view 3D face fitting and camera alignment on a four-person team at the 24-hour Marmara Region AI Hackathon. In one synthetic test, refinement reduced nose midline error by 62%, from 1.94 mm to 0.73 mm."
         ]
       },
       {
@@ -295,7 +295,7 @@ const T = {
           "href": "https://github.com/talhacaglar/Lexis"
         },
         "points": [
-          "Built an offline vocabulary trainer with SQLite and validated Gemini definitions with Pydantic.",
+          "Built an offline dictionary with SQLite-backed spaced repetition and Pydantic validation for Gemini definitions.",
           "Retried only transient failures. All 31 tests passed, covering retries, invalid JSON and blocked responses."
         ]
       },
@@ -307,7 +307,7 @@ const T = {
           "label": "Course project · demo"
         },
         "points": [
-          "Adapted an Anthropic Academy chat app to Gemini. Implemented an MCP client and server so Gemini could read and edit six in-memory sample documents."
+          "Adapted an Anthropic Academy chat app to Gemini. Implemented an MCP client and server so Gemini could choose tools, read and edit six in-memory documents, and use the results to decide its next action."
         ]
       }
     ],
